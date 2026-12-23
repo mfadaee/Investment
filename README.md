@@ -14,5 +14,10 @@ It is a screening tool, not financial advice.
 python3 scripts/snapshot.py data/scores.json data/history.json out.png "23 Dec 2026"
 ```
 
+- `ENGINE.md`: how the whole engine works and who controls what. Read this first.
+- `model/`: the live weights, the frozen v1 baseline and the learning log.
+- `scripts/record.py` and `scripts/learn.py`: the daily forecast record and the feedback loop.
+- `data/forecasts.json`, `data/bench.json`, `data/learning.json`: forecast memory, index prices and the report card.
+
 Moat, survivor and safety scores are judgments and can be wrong.
 ANT is Anthropic, which makes Claude, the AI that writes the daily update.

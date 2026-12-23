@@ -106,6 +106,21 @@ for t,n,p,d,tg,pe,pen,g,gn in S+W:
       trend=TREND.get(t,(0,""))[0],trend_note=TREND.get(t,(0,""))[1],
       score_1y=round(min(100,max(0,0.35*us+0.2*vs+0.15*rk+0.3*mo+4*TREND.get(t,(0,""))[0]))),survivor=max(0,min(100,SURV[t][0]+RADJ[ROLE[t]])),survivor_note=SURV[t][1],role=ROLE[t],
       score_5y=round(0.3*gs+0.2*vs+0.1*rk+0.3*mo+0.1*max(0,min(100,SURV[t][0]+RADJ[ROLE[t]]))),score_10y=round(0.35*mo+0.15*gs+0.1*vs+0.15*rk+0.25*max(0,min(100,SURV[t][0]+RADJ[ROLE[t]])))))
+# --- Model weights live in model/weights.json (the self-learning engine edits that file, never this one). ---
+import os
+_wp=os.environ.get("WEIGHTS") or os.path.join(os.path.dirname(os.path.abspath(__file__)),"..","model","weights.json")
+if os.path.exists(_wp):
+    MW=json.load(open(_wp))
+    _sh=MW.get("upside_shrink",1.0)
+    for x in rows:
+        _f={"upside_score":clamp((x["target"]/x["price"]-1)*100*_sh/80)*100,
+            "value_score":0 if x["pe"] is None else clamp((40-x["pe"])/30)*100,
+            "growth_score":clamp(x["growth"]/60)*100,"safety":x["safety"],"moat":x["moat"],"survivor":x["survivor"]}
+        x["upside_score"]=round(_f["upside_score"])
+        for k,ws in MW["lists"].items():
+            v=sum(w*_f[f] for f,w in ws.items())+MW.get("trend_points",{}).get(k,0)*x["trend"]
+            x[k]=round(min(100,max(0,v)))
+    print("weights", _wp, "version", MW.get("version"))
 WT={w[0] for w in W}
 watch=[x for x in rows if x["ticker"] in WT]; rows=[x for x in rows if x["ticker"] not in WT]
 for x in watch:

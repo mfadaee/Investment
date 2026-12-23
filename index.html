@@ -67,6 +67,18 @@ input.n{width:100%;min-width:160px;padding:6px 8px;border-radius:8px;border:1.5p
 </div></section>
 
 <section class="band"><div class="wrap">
+  <h2><button class="t" data-term="shortlist">Your payday shortlist</button></h2>
+  <p class="soft" id="paynote"></p>
+  <div class="grid g2" style="margin-top:12px">
+    <div class="card"><div id="short"></div></div>
+    <div class="grid" style="gap:16px">
+      <div class="card"><h3 style="font-size:18px;margin-bottom:6px"><button class="t" data-term="trust">How much to trust the engine</button></h3><div id="trust"></div></div>
+      <div class="card"><h3 style="font-size:18px;margin-bottom:6px"><button class="t" data-term="taiwan">Eggs in one basket?</button></h3><div id="basket"></div></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
   <h2><button class="t" data-term="winners">Top 3 winners so far</button></h2>
   <p class="soft">Who keeps finishing near the top, day after day. Each day in each list: #1 earns 3 points, #2 earns 2, #3 earns 1.</p>
   <div class="grid g3" id="winners" style="margin-top:12px"></div>
@@ -140,6 +152,17 @@ input.n{width:100%;min-width:160px;padding:6px 8px;border-radius:8px;border:1.5p
 </div></section>
 
 <section class="band"><div class="wrap">
+  <h2><button class="t" data-term="engine">Is the engine getting smarter?</button></h2>
+  <p class="soft" id="lstatus">Loading the report card…</p>
+  <div class="grid g2">
+    <div class="card"><h3 style="font-size:20px;margin-bottom:6px">Report card</h3><p class="soft" style="font-size:14px;margin:0 0 8px">Did each list's top 5 beat the average of all 20? Filled in as results come due.</p><div class="scroll"><table id="lcard"></table></div></div>
+    <div class="card"><h3 style="font-size:20px;margin-bottom:6px">What predicts best</h3><p class="soft" style="font-size:14px;margin:0 0 8px">How well each ingredient lined up with the next month's returns (<button class="t" data-term="ic">rank IC</button>, −1 to +1).</p><div id="lic"></div></div>
+    <div class="card"><h3 style="font-size:20px;margin-bottom:6px">Current recipe</h3><p class="soft" style="font-size:14px;margin:0 0 8px">Live weights, with the frozen v1 baseline in brackets.</p><div class="scroll"><table id="lw"></table></div></div>
+    <div class="card"><h3 style="font-size:20px;margin-bottom:6px">Learning log</h3><div id="llog" style="font-size:14px"></div></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
   <h2>Full breakdown, all 20</h2>
   <p class="soft">Every number behind the scores. Tap a stock for its notes.</p>
   <div class="card scroll"><table id="full"></table></div>
@@ -176,6 +199,11 @@ const G = {
   back: ['Back to high', 'The share-price gain if a stock simply returned to its old high. A 50% fall needs a 100% rise to get back. Room to recover, not a forecast: old highs are sometimes never reached again.'],
   payday: ['Payday tally', 'How many days each stock ranked #1 or #2 in each list. On payday it shows which stocks kept looking good all month, not just today.'],
   myview: ['Your view', 'Your own score from inside the industry. Ask: do customers want it, are the best people staying, do they ship what they promise, is leadership disciplined with money, who wins in the field? Use judgment, never confidential information. Big gaps with the crowd are your possible edge, or a blind spot.'],
+  shortlist: ['Payday shortlist', 'Five stocks worth your closest look this payday. Conviction = 50% all-rounder score, 30% steadiness (share of the last 30 days spent in any list\u2019s top 5) and 20% safety. It is a short list to study with your own inside knowledge, not an order to buy.'],
+  trust: ['How much to trust the engine', 'A gauge built from the engine\u2019s own track record: how often its top 5 beat the average of all 20, and over how many days. Until there are enough results it stays at \u201ctoo early\u201d. Trust it more only as the evidence grows.'],
+  taiwan: ['Eggs in one basket', 'How many shortlist stocks depend on chips made in Taiwan by TSMC (as maker, designer, customer or supplier). A conflict or blockade would hit them all at once, so spreading across them gives less protection than it looks. The list of who depends on Taiwan is a judgment.'],
+  engine: ['A self-improving engine', 'Every day the engine saves its forecast (each stock\u2019s ingredients and scores). As weeks pass it checks what prices really did, scores itself, and learns which ingredients predict best. Changes are small, tried in the shadow for a month first, and kept only if they beat the current recipe on days they had not seen. A frozen v1 baseline shows whether learning helped at all. It can still be wrong: markets are noisy.'],
+  ic: ['Rank IC', 'Rank correlation between an ingredient on a day and the returns that followed. +1 = it ranked stocks perfectly, 0 = no link, −1 = backwards. In stock picking, a steady +0.05 to +0.10 is already useful.'],
   neocloud: ['Neocloud', 'New cloud companies that rent out GPUs for AI. Fast growth, but most borrow heavily, lose money and compete on price.'],
   y1: ['1-year score', 'Leans on analyst upside (how far their 12-month price target is above today\u2019s price), plus moat, value and safety. It jumps when a price falls, so treat one-day moves with care.'],
   y5: ['5-year score', 'Leans on moat and sales growth, plus value, safety and a little survivor.'],
@@ -373,6 +401,59 @@ Promise.all(['scores', 'history', 'watch'].map((n) => fetch('data/' + n + '.json
     rows.slice().sort((a, b) => b.score_1y - a.score_1y).map((r) => '<tr data-tk="' + esc(r.ticker) + '" style="cursor:pointer"><td class="tick">' + esc(r.ticker) + '</td>' +
       ['score_1y', 'score_5y', 'score_10y'].map((k) => '<td style="color:' + col(r[k]) + ';font-weight:600">' + r[k] + '</td>').join('') +
       '<td>' + esc(r.price) + '</td><td>' + esc(r.target) + '</td><td>' + (r.upside >= 0 ? '+' : '') + esc(r.upside) + '%</td><td>' + (r.down_from_high == null ? '–' : esc(r.down_from_high) + '%') + '</td><td>' + (r.pe == null ? '–' : esc(r.pe)) + '</td><td>' + esc(r.growth) + '%</td><td>' + r.moat + '</td><td>' + r.survivor + '</td><td>' + r.safety + '</td><td class="note">' + esc(r.risk_note) + '</td></tr>').join('');
+
+  // payday shortlist
+  const now = new Date(), pay = new Date(now.getFullYear(), now.getMonth() + (now.getDate() > 15 ? 1 : 0), 15), dl = Math.round((pay - new Date(now.getFullYear(), now.getMonth(), now.getDate())) / 864e5);
+  $('paynote').textContent = (dl === 0 ? 'Payday is today.' : 'Next payday in ' + dl + ' day' + (dl === 1 ? '' : 's') + ' (the 15th).') + ' The five stocks that look best on every measure at once, with the reason in plain words.';
+  const cut30 = new Date(new Date(last + 'T00:00:00Z').getTime() - 30 * 864e5).toISOString().slice(0, 10);
+  const r30 = hist.filter((h) => h.date > cut30), d30 = [...new Set(r30.map((h) => h.date))];
+  const top5d = {}; r30.filter((h) => h.rank <= 5).forEach((h) => { (top5d[h.ticker] = top5d[h.ticker] || new Set()).add(h.date); });
+  rows.forEach((r) => { r.steady = Math.round(100 * ((top5d[r.ticker] || new Set()).size) / Math.max(1, d30.length)); r.conv = Math.round(0.5 * r.mixed + 0.3 * r.steady + 0.2 * r.safety); });
+  const why = (r) => { const w = [];
+    const best = ['score_1y', 'score_5y', 'score_10y'].map((k) => [k, rank[k][r.ticker]]).sort((a, b) => a[1] - b[1])[0];
+    w.push('#' + best[1] + ' in the ' + ({score_1y: '1-year', score_5y: '5-year', score_10y: '10-year'})[best[0]] + ' list');
+    if (r.steady >= 60) w.push('top 5 on ' + r.steady + '% of days');
+    if (r.moat >= 85) w.push('very hard to copy (moat ' + r.moat + ')'); else if (r.moat >= 70) w.push('strong moat ' + r.moat);
+    if (r.down_from_high != null && r.down_from_high <= -25) w.push(-r.down_from_high + '% below its high');
+    if (r.upside >= 40) w.push('analysts see +' + Math.round(r.upside) + '%');
+    if (r.survivor >= 85) w.push('built to survive a crash');
+    return w.slice(0, 3).join(' · '); };
+  const SL = rows.slice().sort((a, b) => b.conv - a.conv).slice(0, 5);
+  $('short').innerHTML = SL.map((r, i) => '<div data-tk="' + esc(r.ticker) + '" style="display:grid;grid-template-columns:40px 1fr 56px;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer">' +
+    '<span class="big" style="font-size:28px;color:var(--soft)">' + (i + 1) + '</span><div><div><span class="tick" style="font-size:18px">' + esc(r.ticker) + '</span> <span class="soft">' + esc(r.name) + '</span></div><div class="soft" style="font-size:14px">' + esc(why(r)) + '</div>' +
+    '<div class="soft" style="font-size:13px">Watch: ' + esc(r.risk_note) + '</div></div><div style="text-align:center"><div class="num" style="font-size:22px;text-align:center;color:' + col(r.conv) + '">' + r.conv + '</div><div class="soft" style="font-size:11px">conviction</div></div></div>').join('') +
+    '<p class="soft" style="font-size:13px;margin:10px 0 0">Conviction = 50% all-rounder, 30% steadiness, 20% safety. A list to study, not a buy order.</p>';
+  const TW = new Set(['TSM', 'NVDA', 'AVGO', 'AMD', 'AAPL', 'MRVL', 'ASML', 'ARM', 'ANET']);
+  const tw = SL.filter((r) => TW.has(r.ticker)), nb = SL.filter((r) => r.role === 'Builder');
+  $('basket').innerHTML = '<div style="display:flex;gap:6px;margin:6px 0 10px">' + SL.map((r) => '<span data-tk="' + esc(r.ticker) + '" class="chip" style="cursor:pointer;color:#fff;background:' + (TW.has(r.ticker) ? 'var(--pink)' : '#2a9fd6') + '">' + esc(r.ticker) + '</span>').join('') + '</div>' +
+    '<p style="margin:0"><b>' + tw.length + ' of 5</b> depend on chips made in Taiwan' + (tw.length >= 4 ? ', so spreading across them protects less than it looks. Consider a slice outside chips too.' : '.') + '</p>' +
+    '<p class="soft" style="font-size:14px;margin:6px 0 0">' + nb.length + ' of 5 are AI builders; ' + (5 - nb.length) + ' use AI or do both. Your salary is in tech as well.</p>';
+
+  // learning report card
+  fetch('data/learning.json').then((r) => r.ok ? r.json() : null).then((lj) => {
+    const ld1 = (((lj || {}).lists || {}).score_1y || {})['1 month'] || {}, lw1 = (((lj || {}).lists || {}).score_1y || {})['1 week'] || {};
+    const ev = ld1.days ? ld1 : lw1, evn = ld1.days ? '1 month' : '1 week';
+    const lvl = !ev.days ? 0 : ev.days < 20 ? 1 : ev.hit_rate >= 0.55 ? 3 : 2;
+    $('trust').innerHTML = '<div style="display:flex;gap:4px;margin:4px 0 8px">' + [0, 1, 2, 3].map((i) => '<span style="flex:1;height:10px;border-radius:5px;background:' + (i <= lvl ? ['var(--bad)', 'var(--mid)', '#2a9fd6', 'var(--good)'][lvl] : 'var(--track)') + '"></span>').join('') + '</div>' +
+      '<p style="margin:0"><b>' + ['Too early', 'Early signs', 'Building a record', 'Proven so far'][lvl] + '.</b> ' + (!ev.days ? 'No pick has reached its first check yet, so treat every score as an educated guess.' :
+      'Over ' + evn + ', the 1-year top 5 beat the average ' + Math.round(100 * ev.hit_rate) + '% of the time across ' + ev.days + ' days (' + (ev.excess_pct > 0 ? '+' : '') + ev.excess_pct + '% vs the 20).') + '</p>';
+    if (!lj) { $('lstatus').textContent = 'The report card starts with tomorrow\u2019s update.'; return; }
+    $('lstatus').textContent = lj.status || '';
+    const LN = [['score_1y', '1-year'], ['score_5y', '5-year'], ['score_10y', '10-year']], HN = ['1 week', '1 month', '3 months', '6 months', '1 year'];
+    const cell = (x) => !x || !x.days ? '<td class="soft">waiting</td>' : '<td class="' + (x.excess_pct >= 0 ? 'pos' : 'neg') + '">' + (x.excess_pct > 0 ? '+' : '') + x.excess_pct + '% <span class="soft" style="font-weight:400">· ' + Math.round(100 * x.hit_rate) + '% hit · ' + x.days + 'd</span></td>';
+    $('lcard').innerHTML = '<tr><th>List</th>' + HN.map((h) => '<th>' + h + '</th>').join('') + '</tr>' + LN.map(([k, n]) => '<tr><td class="tick">' + n + '</td>' + HN.map((h) => cell(((lj.lists || {})[k] || {})[h])).join('') + '</tr>').join('');
+    const fic = (lj.factor_ic || {})['1 month'] || {}, fw = (lj.factor_ic || {})['1 week'] || {};
+    const src = Object.values(fic).some((v) => v.days) ? fic : fw, lab = src === fic ? '1 month' : '1 week';
+    const nm = {upside_score: 'Analyst upside', value_score: 'Value (P/E)', growth_score: 'Sales growth', safety: 'Safety', moat: 'Moat', survivor: 'Survivor', trend: 'Analyst trend', down_from_high: 'Distance from high'};
+    const items = Object.entries(src).filter(([, v]) => v.days);
+    $('lic').innerHTML = items.length ? items.sort((a, b) => b[1].ic - a[1].ic).map(([f, v]) => '<div class="row" style="grid-template-columns:130px minmax(0,1fr) 56px;cursor:default"><span>' + esc(nm[f] || f) + '</span><div class="bar" style="position:relative"><i style="position:absolute;left:50%;width:' + Math.min(50, Math.abs(v.ic) * 50) + '%;' + (v.ic < 0 ? 'transform:translateX(-100%);' : '') + 'background:' + (v.ic >= 0 ? 'var(--good)' : 'var(--bad)') + '"></i></div><span class="num">' + (v.ic > 0 ? '+' : '') + v.ic + '</span></div>').join('') + '<p class="soft" style="font-size:13px;margin:6px 0 0">Over ' + lab + ', ' + items[0][1].days + ' days.</p>'
+      : '<p class="soft">Waiting for the first results.</p>';
+    const W = lj.weights || {}, lv = (W.live || {}).lists || {}, bs = (W.baseline || {}).lists || {};
+    $('lw').innerHTML = '<tr><th>Ingredient</th>' + LN.map(([, n]) => '<th>' + n + '</th>').join('') + '</tr>' + Object.keys(nm).filter((f) => LN.some(([k]) => (lv[k] || {})[f] != null)).map((f) => '<tr><td>' + esc(nm[f]) + '</td>' + LN.map(([k]) => { const a = (lv[k] || {})[f], b = (bs[k] || {})[f];
+      return '<td>' + (a == null ? '' : Math.round(a * 100) + '%' + (b != null && Math.abs(a - b) > 0.001 ? ' <span class="soft">(' + Math.round(b * 100) + ')</span>' : '')) + '</td>'; }).join('') + '</tr>').join('') +
+      '<tr><td>Model version</td><td colspan="3">v' + esc((W.live || {}).version || 1) + (lj.candidate ? ' · candidate on trial since ' + esc(lj.candidate.start) : '') + '</td></tr>';
+    $('llog').innerHTML = (lj.log || []).slice().reverse().slice(0, 8).map((l) => '<p style="margin:0 0 8px"><b>' + esc(l.date) + '</b> · v' + esc(l.version) + ' · ' + esc(l.change) + '</p>').join('');
+  }).catch(() => { $('lstatus').textContent = 'The report card could not load.'; });
 
   // neocloud
   const neo = rows.filter((r) => r.ticker === 'CRWV').concat(watch);

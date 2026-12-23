@@ -1,0 +1,526 @@
+{
+ "as_of": "2026-12-23",
+ "days_recorded": 5,
+ "forecast_days": 1,
+ "lists": {
+  "score_1y": {
+   "1 week": {
+    "days": 0,
+    "excess_pct": null,
+    "hit_rate": null,
+    "rank_ic": null,
+    "vs_qqq_pct": null
+   },
+   "1 month": {
+    "days": 0,
+    "excess_pct": null,
+    "hit_rate": null,
+    "rank_ic": null,
+    "vs_qqq_pct": null
+   },
+   "3 months": {
+    "days": 0,
+    "excess_pct": null,
+    "hit_rate": null,
+    "rank_ic": null,
+    "vs_qqq_pct": null
+   },
+   "6 months": {
+    "days": 0,
+    "excess_pct": null,
+    "hit_rate": null,
+    "rank_ic": null,
+    "vs_qqq_pct": null
+   },
+   "1 year": {
+    "days": 0,
+    "excess_pct": null,
+    "hit_rate": null,
+    "rank_ic": null,
+    "vs_qqq_pct": null
+   }
+  },
+  "score_5y": {
+   "1 week": {
+    "days": 0,
+    "excess_pct": null,
+    "hit_rate": null,
+    "rank_ic": null,
+    "vs_qqq_pct": null
+   },
+   "1 month": {
+    "days": 0,
+    "excess_pct": null,
+    "hit_rate": null,
+    "rank_ic": null,
+    "vs_qqq_pct": null
+   },
+   "3 months": {
+    "days": 0,
+    "excess_pct": null,
+    "hit_rate": null,
+    "rank_ic": null,
+    "vs_qqq_pct": null
+   },
+   "6 months": {
+    "days": 0,
+    "excess_pct": null,
+    "hit_rate": null,
+    "rank_ic": null,
+    "vs_qqq_pct": null
+   },
+   "1 year": {
+    "days": 0,
+    "excess_pct": null,
+    "hit_rate": null,
+    "rank_ic": null,
+    "vs_qqq_pct": null
+   }
+  },
+  "score_10y": {
+   "1 week": {
+    "days": 0,
+    "excess_pct": null,
+    "hit_rate": null,
+    "rank_ic": null,
+    "vs_qqq_pct": null
+   },
+   "1 month": {
+    "days": 0,
+    "excess_pct": null,
+    "hit_rate": null,
+    "rank_ic": null,
+    "vs_qqq_pct": null
+   },
+   "3 months": {
+    "days": 0,
+    "excess_pct": null,
+    "hit_rate": null,
+    "rank_ic": null,
+    "vs_qqq_pct": null
+   },
+   "6 months": {
+    "days": 0,
+    "excess_pct": null,
+    "hit_rate": null,
+    "rank_ic": null,
+    "vs_qqq_pct": null
+   },
+   "1 year": {
+    "days": 0,
+    "excess_pct": null,
+    "hit_rate": null,
+    "rank_ic": null,
+    "vs_qqq_pct": null
+   }
+  }
+ },
+ "baseline_vs_live": {
+  "score_1y": {
+   "1 week": {
+    "live": {
+     "days": 0,
+     "excess_pct": null,
+     "hit_rate": null,
+     "rank_ic": null,
+     "vs_qqq_pct": null
+    },
+    "baseline": {
+     "days": 0,
+     "excess_pct": null,
+     "hit_rate": null,
+     "rank_ic": null,
+     "vs_qqq_pct": null
+    }
+   },
+   "1 month": {
+    "live": {
+     "days": 0,
+     "excess_pct": null,
+     "hit_rate": null,
+     "rank_ic": null,
+     "vs_qqq_pct": null
+    },
+    "baseline": {
+     "days": 0,
+     "excess_pct": null,
+     "hit_rate": null,
+     "rank_ic": null,
+     "vs_qqq_pct": null
+    }
+   },
+   "3 months": {
+    "live": {
+     "days": 0,
+     "excess_pct": null,
+     "hit_rate": null,
+     "rank_ic": null,
+     "vs_qqq_pct": null
+    },
+    "baseline": {
+     "days": 0,
+     "excess_pct": null,
+     "hit_rate": null,
+     "rank_ic": null,
+     "vs_qqq_pct": null
+    }
+   }
+  },
+  "score_5y": {
+   "1 week": {
+    "live": {
+     "days": 0,
+     "excess_pct": null,
+     "hit_rate": null,
+     "rank_ic": null,
+     "vs_qqq_pct": null
+    },
+    "baseline": {
+     "days": 0,
+     "excess_pct": null,
+     "hit_rate": null,
+     "rank_ic": null,
+     "vs_qqq_pct": null
+    }
+   },
+   "1 month": {
+    "live": {
+     "days": 0,
+     "excess_pct": null,
+     "hit_rate": null,
+     "rank_ic": null,
+     "vs_qqq_pct": null
+    },
+    "baseline": {
+     "days": 0,
+     "excess_pct": null,
+     "hit_rate": null,
+     "rank_ic": null,
+     "vs_qqq_pct": null
+    }
+   },
+   "3 months": {
+    "live": {
+     "days": 0,
+     "excess_pct": null,
+     "hit_rate": null,
+     "rank_ic": null,
+     "vs_qqq_pct": null
+    },
+    "baseline": {
+     "days": 0,
+     "excess_pct": null,
+     "hit_rate": null,
+     "rank_ic": null,
+     "vs_qqq_pct": null
+    }
+   }
+  },
+  "score_10y": {
+   "1 week": {
+    "live": {
+     "days": 0,
+     "excess_pct": null,
+     "hit_rate": null,
+     "rank_ic": null,
+     "vs_qqq_pct": null
+    },
+    "baseline": {
+     "days": 0,
+     "excess_pct": null,
+     "hit_rate": null,
+     "rank_ic": null,
+     "vs_qqq_pct": null
+    }
+   },
+   "1 month": {
+    "live": {
+     "days": 0,
+     "excess_pct": null,
+     "hit_rate": null,
+     "rank_ic": null,
+     "vs_qqq_pct": null
+    },
+    "baseline": {
+     "days": 0,
+     "excess_pct": null,
+     "hit_rate": null,
+     "rank_ic": null,
+     "vs_qqq_pct": null
+    }
+   },
+   "3 months": {
+    "live": {
+     "days": 0,
+     "excess_pct": null,
+     "hit_rate": null,
+     "rank_ic": null,
+     "vs_qqq_pct": null
+    },
+    "baseline": {
+     "days": 0,
+     "excess_pct": null,
+     "hit_rate": null,
+     "rank_ic": null,
+     "vs_qqq_pct": null
+    }
+   }
+  }
+ },
+ "factor_ic": {
+  "1 week": {
+   "upside_score": {
+    "ic": null,
+    "days": 0
+   },
+   "value_score": {
+    "ic": null,
+    "days": 0
+   },
+   "growth_score": {
+    "ic": null,
+    "days": 0
+   },
+   "safety": {
+    "ic": null,
+    "days": 0
+   },
+   "moat": {
+    "ic": null,
+    "days": 0
+   },
+   "survivor": {
+    "ic": null,
+    "days": 0
+   },
+   "trend": {
+    "ic": null,
+    "days": 0
+   },
+   "down_from_high": {
+    "ic": null,
+    "days": 0
+   }
+  },
+  "1 month": {
+   "upside_score": {
+    "ic": null,
+    "days": 0
+   },
+   "value_score": {
+    "ic": null,
+    "days": 0
+   },
+   "growth_score": {
+    "ic": null,
+    "days": 0
+   },
+   "safety": {
+    "ic": null,
+    "days": 0
+   },
+   "moat": {
+    "ic": null,
+    "days": 0
+   },
+   "survivor": {
+    "ic": null,
+    "days": 0
+   },
+   "trend": {
+    "ic": null,
+    "days": 0
+   },
+   "down_from_high": {
+    "ic": null,
+    "days": 0
+   }
+  },
+  "3 months": {
+   "upside_score": {
+    "ic": null,
+    "days": 0
+   },
+   "value_score": {
+    "ic": null,
+    "days": 0
+   },
+   "growth_score": {
+    "ic": null,
+    "days": 0
+   },
+   "safety": {
+    "ic": null,
+    "days": 0
+   },
+   "moat": {
+    "ic": null,
+    "days": 0
+   },
+   "survivor": {
+    "ic": null,
+    "days": 0
+   },
+   "trend": {
+    "ic": null,
+    "days": 0
+   },
+   "down_from_high": {
+    "ic": null,
+    "days": 0
+   }
+  },
+  "6 months": {
+   "upside_score": {
+    "ic": null,
+    "days": 0
+   },
+   "value_score": {
+    "ic": null,
+    "days": 0
+   },
+   "growth_score": {
+    "ic": null,
+    "days": 0
+   },
+   "safety": {
+    "ic": null,
+    "days": 0
+   },
+   "moat": {
+    "ic": null,
+    "days": 0
+   },
+   "survivor": {
+    "ic": null,
+    "days": 0
+   },
+   "trend": {
+    "ic": null,
+    "days": 0
+   },
+   "down_from_high": {
+    "ic": null,
+    "days": 0
+   }
+  },
+  "1 year": {
+   "upside_score": {
+    "ic": null,
+    "days": 0
+   },
+   "value_score": {
+    "ic": null,
+    "days": 0
+   },
+   "growth_score": {
+    "ic": null,
+    "days": 0
+   },
+   "safety": {
+    "ic": null,
+    "days": 0
+   },
+   "moat": {
+    "ic": null,
+    "days": 0
+   },
+   "survivor": {
+    "ic": null,
+    "days": 0
+   },
+   "trend": {
+    "ic": null,
+    "days": 0
+   },
+   "down_from_high": {
+    "ic": null,
+    "days": 0
+   }
+  }
+ },
+ "analyst": {
+  "days": 0,
+  "implied_month_pct": null,
+  "actual_month_pct": null,
+  "ratio": null
+ },
+ "weights": {
+  "live": {
+   "version": 1,
+   "since": "2026-12-23",
+   "lists": {
+    "score_1y": {
+     "upside_score": 0.35,
+     "value_score": 0.2,
+     "safety": 0.15,
+     "moat": 0.3
+    },
+    "score_5y": {
+     "growth_score": 0.3,
+     "value_score": 0.2,
+     "safety": 0.1,
+     "moat": 0.3,
+     "survivor": 0.1
+    },
+    "score_10y": {
+     "moat": 0.35,
+     "growth_score": 0.15,
+     "value_score": 0.1,
+     "safety": 0.15,
+     "survivor": 0.25
+    }
+   },
+   "trend_points": {
+    "score_1y": 4,
+    "score_5y": 0,
+    "score_10y": 0
+   },
+   "upside_shrink": 1.0,
+   "note": "Live model. Factor weights per list sum to 1. trend_points adds or subtracts points for the analyst target trend. upside_shrink scales analyst upside before scoring (learned from how optimistic targets prove to be)."
+  },
+  "baseline": {
+   "version": 1,
+   "since": "2026-12-23",
+   "lists": {
+    "score_1y": {
+     "upside_score": 0.35,
+     "value_score": 0.2,
+     "safety": 0.15,
+     "moat": 0.3
+    },
+    "score_5y": {
+     "growth_score": 0.3,
+     "value_score": 0.2,
+     "safety": 0.1,
+     "moat": 0.3,
+     "survivor": 0.1
+    },
+    "score_10y": {
+     "moat": 0.35,
+     "growth_score": 0.15,
+     "value_score": 0.1,
+     "safety": 0.15,
+     "survivor": 0.25
+    }
+   },
+   "trend_points": {
+    "score_1y": 4,
+    "score_5y": 0,
+    "score_10y": 0
+   },
+   "upside_shrink": 1.0,
+   "note": "Frozen v1 baseline. Never changed; every new model is compared with it."
+  },
+  "candidate": null
+ },
+ "candidate": null,
+ "log": [
+  {
+   "date": "2026-12-23",
+   "version": 1,
+   "change": "Model v1 recorded as the live model and the frozen baseline. Learning starts collecting outcomes."
+  }
+ ],
+ "status": "Collecting: 5 days recorded. First 1-week results from 2026-12-26, first 1-month results from 2027-01-18. The model can change only after 20 days have a 1-month result."
+}

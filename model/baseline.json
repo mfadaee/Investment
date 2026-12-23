@@ -1,0 +1,33 @@
+{
+ "version": 1,
+ "since": "2026-12-23",
+ "lists": {
+  "score_1y": {
+   "upside_score": 0.35,
+   "value_score": 0.2,
+   "safety": 0.15,
+   "moat": 0.3
+  },
+  "score_5y": {
+   "growth_score": 0.3,
+   "value_score": 0.2,
+   "safety": 0.1,
+   "moat": 0.3,
+   "survivor": 0.1
+  },
+  "score_10y": {
+   "moat": 0.35,
+   "growth_score": 0.15,
+   "value_score": 0.1,
+   "safety": 0.15,
+   "survivor": 0.25
+  }
+ },
+ "trend_points": {
+  "score_1y": 4,
+  "score_5y": 0,
+  "score_10y": 0
+ },
+ "upside_shrink": 1.0,
+ "note": "Frozen v1 baseline. Never changed; every new model is compared with it."
+}
