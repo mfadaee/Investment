@@ -170,7 +170,7 @@ input.n{width:100%;min-width:160px;padding:6px 8px;border-radius:8px;border:1.5p
 
 <section class="band"><div class="wrap">
   <h2><button class="t" data-term="neocloud">Neocloud watch</button></h2>
-  <p class="soft">GPU cloud companies, scored the same way. "#N" is where each would rank among the 20 (out of 21).</p>
+  <p class="soft">GPU cloud companies, scored the same way. "#N" is where each would rank among the 20 (out of 21). ▲▼ = places moved since yesterday, <span class="dot" style="background:var(--good)"></span>/<span class="dot" style="background:var(--bad)"></span> = <button class="t" data-term="trend">analyst trend</button>.</p>
   <div class="card scroll"><table class="stack" id="neo"></table></div>
 </div></section>
 
@@ -457,9 +457,19 @@ Promise.all(['scores', 'history', 'watch'].map((n) => fetch('data/' + n + '.json
 
   // neocloud
   const neo = rows.filter((r) => r.ticker === 'CRWV').concat(watch);
-  $('neo').innerHTML = '<tr><th>Stock</th><th>1-yr</th><th>5-yr</th><th>10-yr</th><th>Survivor</th><th>Price $</th><th>From high</th><th>Main risk</th></tr>' +
-    neo.map((r) => '<tr data-tk="' + esc(r.ticker) + '" style="cursor:pointer"><td class="tick">' + esc(r.ticker) + ' · ' + esc(r.name) + '</td>' + ['score_1y', 'score_5y', 'score_10y'].map((k) => '<td>' + r[k] + ' (#' + rank[k][r.ticker] + ')</td>').join('') +
-      '<td>' + r.survivor + '</td><td>' + esc(r.price) + '</td><td style="color:var(--bad)">' + esc(r.down_from_high) + '%</td><td class="note">' + esc(r.risk_note) + '</td></tr>').join('');
+  const drawNeo = (wh) => {
+    const wd = [...new Set(wh.map((x) => x.date))].sort().filter((x) => x < last), wprev = wd[wd.length - 1];
+    const pw = {}; wh.filter((x) => x.date === wprev).forEach((x) => { pw[x.ticker] = x; });
+    const prevOf = (t) => { if (pw[t]) return pw[t];
+      const o = {}; hist.filter((h) => h.date === prev && h.ticker === t).forEach((h) => { o.price = h.price; o[{'1-year': 'rank_1y', '5-year': 'rank_5y', '10-year': 'rank_10y'}[h.horizon]] = h.rank; }); return Object.keys(o).length ? o : null; };
+    const arrow = (m) => m > 0 ? ' <span class="mv" style="color:var(--good)">▲' + m + '</span>' : m < 0 ? ' <span class="mv" style="color:var(--bad)">▼' + (-m) + '</span>' : '';
+    $('neo').innerHTML = '<tr><th>Stock</th><th>1-yr</th><th>5-yr</th><th>10-yr</th><th>Survivor</th><th>Price $</th><th>Since yesterday</th><th>From high</th><th>Main risk</th></tr>' +
+      neo.map((r) => { const p = prevOf(r.ticker), ch = p && p.price ? (r.price / p.price - 1) * 100 : null;
+        return '<tr data-tk="' + esc(r.ticker) + '" style="cursor:pointer"><td class="tick">' + esc(r.ticker) + (r.trend ? '<span class="dot" style="background:var(--' + (r.trend > 0 ? 'good' : 'bad') + ')" title="analyst trend"></span>' : '') + ' · ' + esc(r.name) + '</td>' +
+          [['score_1y', 'rank_1y'], ['score_5y', 'rank_5y'], ['score_10y', 'rank_10y']].map(([k, rk]) => '<td>' + r[k] + ' (#' + rank[k][r.ticker] + ')' + (p && p[rk] ? arrow(p[rk] - rank[k][r.ticker]) : '') + '</td>').join('') +
+          '<td>' + r.survivor + '</td><td>' + esc(r.price) + '</td><td class="' + (ch == null ? 'soft' : ch >= 0 ? 'pos' : 'neg') + '">' + (ch == null ? '–' : (ch > 0 ? '+' : '') + ch.toFixed(1) + '%') + '</td><td style="color:var(--bad)">' + esc(r.down_from_high) + '%</td><td class="note">' + esc(r.risk_note) + '</td></tr>'; }).join('');
+  };
+  fetch('data/watch_history.json').then((r) => r.ok ? r.json() : []).catch(() => []).then(drawNeo);
   $('asof').textContent = 'Data: ' + (sc.meta || []).filter((m) => m.label === 'Inputs').map((m) => m.value).join('');
 }).catch(() => { $('headline').textContent = 'Moat Watch'; $('date').textContent = 'Today\u2019s data could not load. Try again later.'; });
 }
