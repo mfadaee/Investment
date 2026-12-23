@@ -1,7 +1,7 @@
 {
- "as_of": "2026-12-23",
- "days_recorded": 5,
- "forecast_days": 1,
+ "as_of": "2026-12-24",
+ "days_recorded": 6,
+ "forecast_days": 2,
  "lists": {
   "score_1y": {
    "1 week": {
@@ -522,5 +522,5 @@
    "change": "Model v1 recorded as the live model and the frozen baseline. Learning starts collecting outcomes."
   }
  ],
- "status": "Collecting: 5 days recorded. First 1-week results from 2026-12-26, first 1-month results from 2027-01-18. The model can change only after 20 days have a 1-month result."
+ "status": "Collecting: 6 days recorded. First 1-week results from 2026-12-26, first 1-month results from 2027-01-18. The model can change only after 20 days have a 1-month result."
 }
