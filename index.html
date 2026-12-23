@@ -1,0 +1,280 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<meta charset="utf-8">
+<title>Moat Watch</title>
+<meta name="claude:search" content="Moat Watch is a visual daily screen of 20 tech and AI stocks for a long-term, Buffett-style investor. It shows today's best all-rounders, 1-, 5- and 10-year rankings as bar charts, a pie of AI builders versus users, a moat-versus-survivor map, out-of-favour stocks and a neocloud watch list. Tap any score or term for a plain-English explanation. A stock screener, not financial advice.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--ink:light-dark(#06222e,#dff1f7);--soft:light-dark(#3d5f6c,#9cc3d0);--card:light-dark(#ffffff,#0c3242);--line:light-dark(#b9dbe6,#1b4a5c);--pink:#ff2e7e;--good:light-dark(#0f8a5f,#3ddc97);--mid:light-dark(#b7791f,#f2b84b);--bad:light-dark(#d1344a,#ff6b81);--track:light-dark(#cbe6ef,#123d4d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;margin:0;overflow-x:clip}
+h1,h2,h3,.big{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,5.4vw,52px)}h2{font-size:clamp(24px,3vw,32px);margin-bottom:6px}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{background:var(--ink);color:var(--bg)}
+.hero .soft{color:light-dark(#9cc3d0,#3d5f6c)}
+.soft{color:var(--soft)}.lede{font-size:17px;max-width:62ch;margin:10px 0 0}
+.grid{display:grid;gap:16px}
+.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));align-items:start}
+.card{background:var(--card);border-radius:18px;padding:20px}
+.hero .card{background:light-dark(#0c3242,#ffffff);color:light-dark(#dff1f7,#06222e)}
+.pod{display:flex;gap:16px;align-items:center}
+.ring{flex:none;width:92px;height:92px}
+.big{font-size:40px}
+.tick{font-weight:600}
+button.t{all:unset;cursor:pointer;border-bottom:1.5px dotted currentColor;border-radius:2px}
+button.t:focus-visible,button:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.tabs button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 18px;border-radius:22px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+.row{display:grid;grid-template-columns:28px 64px minmax(0,1fr) 40px 54px;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.row:hover{background:color-mix(in srgb,var(--card) 60%,transparent)}
+.bar{height:14px;border-radius:7px;background:var(--track);overflow:hidden}.bar i{display:block;height:100%;border-radius:7px}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-left:5px;vertical-align:1px}
+.mv{font-size:13px;font-weight:600;text-align:right}
+.num{font-variant-numeric:tabular-nums;font-weight:600;text-align:right}
+svg text{font:12px Inter,sans-serif;fill:var(--ink)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;margin-top:10px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}th:first-child,td:first-child{text-align:left}td.note{white-space:normal;text-align:left;min-width:220px}
+.chip{display:inline-block;padding:2px 10px;border-radius:12px;font-size:13px;font-weight:600;background:var(--track)}
+dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px 28px;margin:0}dt{font-weight:600;margin-top:6px}dd{margin:0;color:var(--soft)}
+#sheet{position:fixed;left:0;right:0;bottom:0;z-index:9;padding:20px max(5vw,16px) calc(20px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);border-radius:20px 20px 0 0;box-shadow:0 -10px 40px #0005;max-height:60vh;overflow:auto}
+#sheet .in{max-width:720px;margin:0 auto}#sheet h3{font-size:24px;margin-bottom:8px}#sheet p{margin:6px 0}
+#sheet button{float:right;font:600 15px Inter;min-height:44px;padding:0 16px;border-radius:22px;border:0;background:var(--pink);color:#fff;cursor:pointer}
+footer{font-size:14px}
+@media(max-width:600px){.row{grid-template-columns:22px 58px minmax(0,1fr) 34px 40px;gap:6px}.big{font-size:32px}}
+</style>
+
+<section class="band hero"><div class="wrap">
+  <p class="soft" id="date">Loading today's scores…</p>
+  <h1 id="headline">Moat Watch</h1>
+  <p class="lede soft">A daily screen of 20 tech and AI stocks for a long-term, buy-every-payday investor. Tap any underlined word or any stock for a plain-English explanation.</p>
+  <h2 style="margin-top:28px;font-size:20px">Today's best <button class="t" data-term="mixed">all-rounders</button></h2>
+  <div class="grid g3" id="podium" style="margin-top:12px"></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>The three lists</h2>
+  <p class="soft">Each stock gets a score out of 100 for three time frames. Longer frames weigh <button class="t" data-term="moat">moat</button> and <button class="t" data-term="survivor">survivor</button> more. <span class="dot" style="background:var(--good)"></span>/<span class="dot" style="background:var(--bad)"></span> = <button class="t" data-term="trend">analyst trend</button>, ▲▼ = places moved since yesterday.</p>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div class="card" id="bars"></div>
+</div></section>
+
+<section class="band"><div class="wrap grid g2">
+  <div class="card">
+    <h2>Who builds AI, who uses it</h2>
+    <p class="soft">After a boom, <button class="t" data-term="role">users of AI</button> tend to come through better than builders running on debt.</p>
+    <svg id="pie" viewBox="0 0 400 220" width="100%" role="img" aria-label="Pie chart of AI roles"></svg>
+    <div class="legend" id="pieleg"></div>
+  </div>
+  <div class="card">
+    <h2>Who could ride out a crash</h2>
+    <p class="soft"><button class="t" data-term="moat">Moat</button> across, <button class="t" data-term="survivor">survivor</button> up. Top right = hard to copy and hard to kill.</p>
+    <svg id="map" width="100%" height="300" role="img" aria-label="Moat versus survivor map"></svg>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap grid g2">
+  <div class="card">
+    <h2><button class="t" data-term="oof">Out of favour</button></h2>
+    <p class="soft">Strong businesses whose price has fallen a long way while sales keep growing. Cheap is a reason to ask why, not to buy: watch for a <button class="t" data-term="trap">value trap</button>.</p>
+    <div id="oof"></div>
+  </div>
+  <div class="card">
+    <h2>This month's steadiest</h2>
+    <p class="soft">Days in each list's top 3 over the last 30 days. Staying near the top beats a one-day jump.</p>
+    <div id="steady"></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2><button class="t" data-term="picks">Were our picks good?</button></h2>
+  <p class="soft" id="pickline"></p>
+  <div class="card scroll"><table class="stack" id="picks"></table></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2><button class="t" data-term="neocloud">Neocloud watch</button></h2>
+  <p class="soft">GPU cloud companies, scored the same way. "#N" is where each would rank among the 20 (out of 21).</p>
+  <div class="card scroll"><table class="stack" id="neo"></table></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Words to know</h2>
+  <div class="card"><dl id="gloss"></dl></div>
+</div></section>
+
+<footer class="band soft"><div class="wrap">A screen, not financial advice. Scores are rules applied to public data plus judgments (moat, survivor, safety) that can be wrong. ANT is Anthropic, which makes Claude, the AI that builds this page. <span id="asof"></span></div></footer>
+
+<div id="sheet" hidden role="dialog" aria-modal="false" aria-labelledby="sh-t"><div class="in"><button id="sh-x">Close</button><h3 id="sh-t"></h3><div id="sh-b"></div></div></div>
+
+<script>
+{
+const G = {
+  mixed: ['All-rounder (mixed score)', 'One number per stock: 60% the average of its 1-, 5- and 10-year scores, 20% moat and 20% survivor. It favours strong, steady businesses that could ride out a crash.'],
+  moat: ['Moat', 'What protects a business from competitors, like a castle moat: a famous brand, millions of locked-in users, or being the only company that can make something. 95 = close to a monopoly, 15 = anyone can compete. It is a judgment.'],
+  survivor: ['Survivor score', 'Could the company come through a long crash? It looks at how spread out sales are, cash versus debt, how much revenue repeats every year, and whether it has reinvented itself before. AI users get +5, AI builders −5. It is a quarter of the 10-year score.'],
+  trend: ['Analyst trend dot', 'Green: over the past 30 days analysts raised at least two more price targets than they cut. Red: they cut at least two more. It shows which way their mood is moving, not a buy or sell call. It moves the 1-year score by 4 points.'],
+  role: ['AI builder, user or both', 'Builders sell the chips, gear or computing power for AI. Users run a profitable business and use AI on top. Jeff Bezos calls AI an "industrial bubble": many builders may lose money, but what they build gets cheap, and users win, as Amazon and Google did with cheap internet cables after 2000.'],
+  oof: ['Out of favour', 'A stock with a solid moat (55+), at least 25% below its high, with sales still growing 15%+ a year.'],
+  trap: ['Value trap', 'A stock that looks cheap but stays cheap or gets cheaper, because the business really is getting worse. Before liking a fallen stock, ask why it fell.'],
+  picks: ['Were our picks good?', 'Every stock in any list\u2019s top 5 on a day is a pick. A week, a month and six months later we check: did its price beat the average of all 20 over the same time? Good = yes, poor = no. This is how we learn whether the scores work.'],
+  neocloud: ['Neocloud', 'New cloud companies that rent out GPUs for AI. Fast growth, but most borrow heavily, lose money and compete on price.'],
+  y1: ['1-year score', 'Leans on analyst upside (how far their 12-month price target is above today\u2019s price), plus moat, value and safety. It jumps when a price falls, so treat one-day moves with care.'],
+  y5: ['5-year score', 'Leans on moat and sales growth, plus value, safety and a little survivor.'],
+  y10: ['10-year score', 'Leans on moat and survivor: over a decade, being hard to copy and able to ride out a crash matter most.'],
+  upside: ['Analyst upside', 'How far analysts\u2019 average 12-month price target sits above today\u2019s price. Targets lag behind news, so big upside after a fall can be stale.'],
+  growth: ['Sales growth', 'How fast the company\u2019s revenue is expected to grow next year. About the business, not the share price.'],
+  dd: ['% from high', 'How far the price is below its highest point of the past year. A 50% fall needs a 100% rise to get back.'],
+  pe: ['P/E (price to earnings)', 'How many years of profit you pay for at today\u2019s price. Lower is cheaper. Loss-making companies have none.'],
+  safety: ['Safety score', 'A judgment of known risks from the news: debt, lawsuits, cash burn, politics. 100 = few known risks.'],
+  etf: ['ETF / index fund', 'One purchase that holds hundreds of companies. Cheap and spread out, and hard to beat over 10 years.'],
+  dca: ['Buying every payday', 'Investing a fixed amount on a schedule whatever the price. You buy more shares when prices are low and fewer when high, and you never need to time the market.'],
+  bubble: ['Industrial bubble', 'A boom where too much gets built and many builders lose money, but what they built stays useful and cheap for others.'],
+  bull: ['Bull and bear', 'A bull expects prices to rise; a bear expects them to fall.'],
+  fx: ['Exchange rate (AUD/USD)', 'These stocks are priced in US dollars. If the Aussie dollar rises, your shares are worth a bit less in Aussie dollars, and the other way round. It matters over years, not for picking the day to buy.']
+};
+const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const col = (s) => s >= 75 ? 'var(--good)' : s >= 50 ? 'var(--mid)' : 'var(--bad)';
+const $ = (id) => document.getElementById(id);
+const sheet = $('sheet');
+const open = (title, html) => { $('sh-t').textContent = title; $('sh-b').innerHTML = html; sheet.hidden = false; $('sh-x').focus(); };
+$('sh-x').onclick = () => { sheet.hidden = true; };
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') sheet.hidden = true; });
+document.addEventListener('click', (e) => {
+  const t = e.target.closest('[data-term]'); if (t) { const g = G[t.dataset.term]; if (g) open(g[0], '<p>' + esc(g[1]) + '</p>'); return; }
+  const s = e.target.closest('[data-tk]'); if (s && window.ST) showStock(s.dataset.tk);
+});
+$('gloss').innerHTML = Object.entries(G).map(([k, [t, d]]) => '<div><dt>' + esc(t) + '</dt><dd>' + esc(d) + '</dd></div>').join('');
+
+function showStock(tk) {
+  const r = ST.by[tk]; if (!r) return;
+  const rk = (k) => ST.rank[k][tk];
+  open(r.ticker + ' · ' + r.name,
+    '<p><b>Scores:</b> 1-year ' + r.score_1y + ' (#' + rk('score_1y') + '), 5-year ' + r.score_5y + ' (#' + rk('score_5y') + '), 10-year ' + r.score_10y + ' (#' + rk('score_10y') + ').</p>' +
+    '<p><b>Price</b> $' + esc(r.price) + ' (' + esc(r.asof) + '), ' + esc(r.down_from_high) + '% from its high. Analysts\u2019 average target $' + esc(r.target) + ' (' + (r.upside >= 0 ? '+' : '') + esc(r.upside) + '%).</p>' +
+    '<p><b>Moat ' + r.moat + ':</b> ' + esc(r.moat_note) + '</p>' +
+    '<p><b>Survivor ' + r.survivor + ' (AI ' + esc(String(r.role).toLowerCase()) + '):</b> ' + esc(r.survivor_note) + '</p>' +
+    '<p><b>Safety ' + r.safety + ':</b> ' + esc(r.risk_note) + '</p>' +
+    (r.trend_note ? '<p><b>Analysts:</b> ' + esc(r.trend_note) + '.</p>' : '') +
+    '<p><b>Sales growth</b> ' + esc(r.growth) + '% next year · <b>P/E</b> ' + (r.pe == null ? 'none (loss-making)' : esc(r.pe)) + '</p>');
+}
+
+const ring = (v) => { const c = 2 * Math.PI * 38, o = c * (1 - v / 100);
+  return '<svg class="ring" viewBox="0 0 92 92"><circle cx="46" cy="46" r="38" fill="none" stroke="currentColor" stroke-opacity=".15" stroke-width="9"/><circle cx="46" cy="46" r="38" fill="none" stroke="#ff2e7e" stroke-width="9" stroke-linecap="round" stroke-dasharray="' + c + '" stroke-dashoffset="' + o + '" transform="rotate(-90 46 46)"/><text x="46" y="53" text-anchor="middle" style="font:600 22px Space Grotesk,sans-serif;fill:currentColor">' + v + '</text></svg>'; };
+
+Promise.all(['scores', 'history', 'watch'].map((n) => fetch('data/' + n + '.json').then((r) => r.json()))).then(([sc, hist, wa]) => {
+  const rows = sc.rows, watch = (wa && wa.rows) || [];
+  const by = {}; rows.forEach((r) => { by[r.ticker] = r; r.mixed = Math.round(0.6 * (r.score_1y + r.score_5y + r.score_10y) / 3 + 0.2 * r.moat + 0.2 * r.survivor); });
+  const rank = {}; ['score_1y', 'score_5y', 'score_10y'].forEach((k) => { rank[k] = {}; rows.slice().sort((a, b) => b[k] - a[k]).forEach((r, i) => { rank[k][r.ticker] = i + 1; }); });
+  window.ST = {by, rank};
+  const dates = [...new Set(hist.map((h) => h.date))].sort(), last = dates[dates.length - 1], prev = dates[dates.length - 2];
+  const d = new Date(last + 'T12:00:00');
+  $('date').textContent = d.toLocaleDateString('en-AU', {weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'}) + ' · prices from ' + rows[0].asof + ' US close · day ' + dates.length + ' of tracking';
+  const top = rows.slice().sort((a, b) => b.mixed - a.mixed);
+  $('headline').textContent = top[0].name + ' leads today\u2019s all-rounders';
+  $('podium').innerHTML = top.slice(0, 3).map((r, i) => '<div class="card pod" data-tk="' + esc(r.ticker) + '" style="cursor:pointer">' + ring(r.mixed) +
+    '<div><div class="soft" style="color:inherit;opacity:.7">' + ['1st', '2nd', '3rd'][i] + '</div><div class="big">' + esc(r.ticker) + '</div><div>' + esc(r.name) + '</div><div style="opacity:.75;font-size:14px">moat ' + r.moat + ' · survivor ' + r.survivor + '</div></div></div>').join('');
+
+  // lists
+  const prevRank = {}; hist.filter((h) => h.date === prev).forEach((h) => { prevRank[h.ticker + h.horizon] = h.rank; });
+  const L = [['score_1y', '1-year', '1 year', 'upside', '% upside', 'y1'], ['score_5y', '5-year', '5 years', 'growth', '% growth', 'y5'], ['score_10y', '10-year', '10 years', 'growth', '% growth', 'y10']];
+  const draw = (i) => {
+    const [k, hz, , rk, rl, term] = L[i];
+    [...$('tabs').children].forEach((b, j) => b.setAttribute('aria-selected', j === i));
+    $('bars').innerHTML = '<p class="soft" style="margin:0 0 8px">Tap a stock for details. Right column: <button class="t" data-term="' + (rk === 'upside' ? 'upside' : 'growth') + '">' + rl + '</button>. What goes into this score: <button class="t" data-term="' + term + '">how it works</button>.</p>' +
+      rows.slice().sort((a, b) => b[k] - a[k]).map((r, n) => {
+        const p = prevRank[r.ticker + hz], m = p ? p - (n + 1) : 0;
+        return '<div class="row" data-tk="' + esc(r.ticker) + '"><span class="soft">' + (n + 1) + '</span><span class="tick">' + esc(r.ticker) + (r.trend ? '<span class="dot" style="background:var(--' + (r.trend > 0 ? 'good' : 'bad') + ')"></span>' : '') + '</span>' +
+          '<div class="bar"><i style="width:' + r[k] + '%;background:' + col(r[k]) + '"></i></div><span class="num">' + r[k] + '</span>' +
+          '<span class="mv" style="color:var(--' + (m > 0 ? 'good' : 'bad') + ')">' + (m > 0 ? '▲' + m : m < 0 ? '▼' + (-m) : '') + '</span></div>';
+      }).join('');
+  };
+  $('tabs').innerHTML = L.map((l, i) => '<button role="tab" id="tab' + i + '">' + l[2] + '</button>').join('');
+  [...$('tabs').children].forEach((b, i) => { b.onclick = () => draw(i); });
+  draw(0);
+
+  // pie
+  const roles = [['User', 'var(--good)'], ['Both', '#2a9fd6'], ['Builder', 'var(--pink)']];
+  const cnt = roles.map(([r]) => rows.filter((x) => x.role === r));
+  let a0 = -Math.PI / 2, svg = '';
+  cnt.forEach((list, i) => {
+    const a1 = a0 + 2 * Math.PI * list.length / rows.length, la = a1 - a0 > Math.PI ? 1 : 0;
+    const P = (a, rr) => [110 + rr * Math.cos(a), 110 + rr * Math.sin(a)];
+    const [x0, y0] = P(a0, 95), [x1, y1] = P(a1, 95), [x2, y2] = P(a1, 52), [x3, y3] = P(a0, 52);
+    svg += '<path d="M' + x0 + ' ' + y0 + 'A95 95 0 ' + la + ' 1 ' + x1 + ' ' + y1 + 'L' + x2 + ' ' + y2 + 'A52 52 0 ' + la + ' 0 ' + x3 + ' ' + y3 + 'Z" fill="' + roles[i][1] + '" data-term="role" style="cursor:pointer"/>';
+    a0 = a1;
+  });
+  svg += '<text x="110" y="106" text-anchor="middle" style="font:600 26px Space Grotesk">' + cnt[2].length + '/' + rows.length + '</text><text x="110" y="126" text-anchor="middle">builders</text>';
+  svg += roles.map(([r], i) => '<text x="222" y="' + (52 + i * 62) + '" style="font-weight:600">' + r + ' (' + cnt[i].length + ')</text><text x="222" y="' + (70 + i * 62) + '" class="soft" style="font-size:11px">' + esc(cnt[i].map((x) => x.ticker).slice(0, 5).join(' ')) + (cnt[i].length > 5 ? ' …' : '') + '</text>').join('');
+  $('pie').innerHTML = svg;
+  $('pieleg').innerHTML = roles.map(([r, c]) => '<span style="--c:' + c + '">' + r + '</span>').join('');
+
+  // moat vs survivor map
+  const map = $('map');
+  const drawMap = () => {
+    const W = map.clientWidth || 360, H = 300, pl = 34, pb = 30, x = (v) => pl + (W - pl - 12) * v / 100, y = (v) => H - pb - (H - pb - 12) * v / 100;
+    let s = '<line x1="' + x(50) + '" x2="' + x(50) + '" y1="' + y(0) + '" y2="' + y(100) + '" stroke="currentColor" stroke-opacity=".15"/><line x1="' + x(0) + '" x2="' + x(100) + '" y1="' + y(50) + '" y2="' + y(50) + '" stroke="currentColor" stroke-opacity=".15"/>';
+    s += '<text x="' + x(100) + '" y="' + (H - 8) + '" text-anchor="end">moat →</text><text x="4" y="14">survivor ↑</text>';
+    s += '<text x="' + x(52) + '" y="' + y(96) + '" style="fill:var(--good);font-weight:600">safe harbour ↗</text><text x="' + x(3) + '" y="' + y(4) + '" style="fill:var(--bad);font-weight:600">fragile</text>';
+    const placed = [];
+    rows.concat(watch).forEach((r) => {
+      const cx = x(r.moat), cy = y(r.survivor), w = !by[r.ticker] || r.ticker === 'CRWV';
+      let ly = cy - 9; while (placed.some((p) => Math.abs(p[0] - cx) < 34 && Math.abs(p[1] - ly) < 12)) ly -= 12; placed.push([cx, ly]);
+      s += '<g data-tk="' + esc(r.ticker) + '" style="cursor:pointer"><circle cx="' + cx + '" cy="' + cy + '" r="6" fill="' + (w ? 'var(--pink)' : 'var(--ink)') + '" fill-opacity=".85"/><text x="' + cx + '" y="' + ly + '" text-anchor="middle" style="font-size:11px">' + esc(r.ticker) + '</text></g>';
+    });
+    map.innerHTML = s;
+  };
+  watch.forEach((w) => { by[w.ticker] = w; ['score_1y', 'score_5y', 'score_10y'].forEach((k) => { rank[k][w.ticker] = 1 + rows.filter((y) => y[k] > w[k]).length; }); });
+  const ro = new ResizeObserver(drawMap); ro.observe(map);
+
+  // out of favour
+  const oof = rows.filter((r) => r.moat >= 55 && r.down_from_high <= -25 && r.growth >= 15)
+    .map((r) => ({r, s: 0.5 * r.moat + 0.3 * Math.min(-r.down_from_high, 60) / 60 * 100 + 0.2 * Math.min(r.growth, 60) / 60 * 100})).sort((a, b) => b.s - a.s);
+  $('oof').innerHTML = oof.map(({r}) => '<div class="row" style="grid-template-columns:64px minmax(0,1fr) 52px" data-tk="' + esc(r.ticker) + '"><span class="tick">' + esc(r.ticker) + '</span><div class="bar"><i style="width:' + Math.min(100, -r.down_from_high) + '%;background:var(--pink)"></i></div><span class="num">' + r.down_from_high + '%</span></div>').join('') +
+    '<p class="soft" style="font-size:14px;margin:8px 0 0">Bar = <button class="t" data-term="dd">% below the 52-week high</button>.</p>';
+
+  // steadiest
+  const cut = new Date(new Date(last + 'T00:00:00Z').getTime() - 30 * 864e5).toISOString().slice(0, 10);
+  const recent = hist.filter((h) => h.date > cut), days = new Set(recent.map((h) => h.date)).size;
+  $('steady').innerHTML = L.map(([, hz, lab]) => {
+    const n = {}; recent.filter((h) => h.horizon === hz && h.rank <= 3).forEach((h) => { n[h.ticker] = (n[h.ticker] || 0) + 1; });
+    return '<h3 style="font-size:17px;margin:12px 0 6px">' + lab + '</h3>' + Object.entries(n).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([t, c]) =>
+      '<div class="row" style="grid-template-columns:64px minmax(0,1fr) 70px" data-tk="' + esc(t) + '"><span class="tick">' + esc(t) + '</span><div class="bar"><i style="width:' + (100 * c / days) + '%;background:#2a9fd6"></i></div><span class="num">' + c + ' of ' + days + '</span></div>').join('');
+  }).join('');
+
+  // picks
+  const px = {}; hist.forEach((h) => { if (h.price != null) (px[h.date] = px[h.date] || {})[h.ticker] = h.price; });
+  const pd = Object.keys(px).sort(), checks = [['1 week', 7], ['1 month', 30], ['6 months', 182]], tally = checks.map(() => [0, 0]);
+  const res = {};
+  pd.forEach((dd) => {
+    const P = {}; hist.filter((h) => h.date === dd && h.rank <= 5).forEach((h) => { (P[h.ticker] = P[h.ticker] || []).push(h.horizon.replace('-year', 'y') + ' #' + h.rank); });
+    res[dd] = Object.entries(P).map(([t, l]) => ({t, l: l.join(' · '), then: px[dd][t], now: px[pd[pd.length - 1]][t], v: checks.map(([, n], i) => {
+      const tg = new Date(new Date(dd + 'T00:00:00Z').getTime() + n * 864e5).toISOString().slice(0, 10), e = pd.find((x) => x >= tg);
+      if (!e) return 'due ' + tg;
+      const ch = (s) => px[e][s] / px[dd][s] - 1, avg = rows.reduce((a, r) => a + ch(r.ticker), 0) / rows.length, g = ch(t) > avg; tally[i][g ? 0 : 1]++; return g ? 'Good' : 'Poor'; })}));
+  });
+  $('pickline').textContent = checks.map(([c], i) => c + ': ' + (tally[i][0] + tally[i][1] ? tally[i][0] + ' good, ' + tally[i][1] + ' poor' : 'waiting')).join(' · ');
+  const showDay = pd.slice().reverse().find((dd) => res[dd].some((p) => p.v[0] === 'Good' || p.v[0] === 'Poor')) || pd[0];
+  $('picks').innerHTML = '<tr><th>Picked ' + esc(showDay) + '</th><th>In top 5</th><th>Then $</th><th>Now $</th><th>Change</th><th>1 week</th><th>1 month</th><th>6 months</th></tr>' +
+    res[showDay].map((p) => '<tr data-tk="' + esc(p.t) + '" style="cursor:pointer"><td class="tick">' + esc(p.t) + '</td><td>' + esc(p.l) + '</td><td>' + esc(p.then) + '</td><td>' + esc(p.now) + '</td><td style="color:var(--' + (p.now >= p.then ? 'good' : 'bad') + ')">' + ((p.now / p.then - 1) * 100).toFixed(1) + '%</td>' +
+      p.v.map((v) => '<td>' + (v === 'Good' ? '<span class="chip" style="color:var(--good)">Good</span>' : v === 'Poor' ? '<span class="chip" style="color:var(--bad)">Poor</span>' : esc(v)) + '</td>').join('') + '</tr>').join('');
+
+  // neocloud
+  const neo = rows.filter((r) => r.ticker === 'CRWV').concat(watch);
+  $('neo').innerHTML = '<tr><th>Stock</th><th>1-yr</th><th>5-yr</th><th>10-yr</th><th>Survivor</th><th>Price $</th><th>From high</th><th>Main risk</th></tr>' +
+    neo.map((r) => '<tr data-tk="' + esc(r.ticker) + '" style="cursor:pointer"><td class="tick">' + esc(r.ticker) + ' · ' + esc(r.name) + '</td>' + ['score_1y', 'score_5y', 'score_10y'].map((k) => '<td>' + r[k] + ' (#' + rank[k][r.ticker] + ')</td>').join('') +
+      '<td>' + r.survivor + '</td><td>' + esc(r.price) + '</td><td style="color:var(--bad)">' + esc(r.down_from_high) + '%</td><td class="note">' + esc(r.risk_note) + '</td></tr>').join('');
+  $('asof').textContent = 'Data: ' + (sc.meta || []).filter((m) => m.label === 'Inputs').map((m) => m.value).join('');
+}).catch(() => { $('headline').textContent = 'Moat Watch'; $('date').textContent = 'Today\u2019s data could not load. Try again later.'; });
+}
+</script>
+
+</body></html>
