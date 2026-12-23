@@ -1,0 +1,125 @@
+import json
+clamp=lambda x:max(0,min(1,x))
+S=[
+# ticker,name,price,asof,target,pe,pe_note,growth,growth_note
+('NVDA', 'Nvidia', 134.93, 'Dec 22', 231.21, 9.3, 'forward P/E (StockAnalysis)', 69, 'FY28 revenue consensus'),
+('MSFT', 'Microsoft', 458.91, 'Dec 22', 634.14, 19.0, 'price / FY27 EPS est.', 19, 'FY27 revenue est.'),
+('AAPL', 'Apple', 341.54, 'Dec 22', 350.33, 36.3, 'price / FY27 EPS est.', 8.5, 'Dec-qtr revenue guide midpoint'),
+('GOOGL', 'Alphabet', 289.92, 'Dec 22', 391.76, 18.8, 'price / 2027 EPS est.', 27, '2027 revenue est.'),
+('AMZN', 'Amazon', 272.83, 'Dec 22', 327.2, 25.5, 'price / 2027 EPS est.', 16, '2027 revenue est.'),
+('META', 'Meta', 732.04, 'Dec 22', 840.88, 20.6, 'price / 2027 EPS est.', 23, '2027 revenue (JPMorgan)'),
+('AVGO', 'Broadcom', 388.94, 'Dec 22', 502.07, 19.7, 'forward P/E', 100, 'next-qtr revenue guide'),
+('TSM', 'TSMC', 347.09, 'Dec 22', 592.09, 14.6, 'price / 2027 EPS est.', 51, 'recent revenue growth'),
+('ORCL', 'Oracle', 118.06, 'Dec 22', 204.25, 14.5, 'price / (latest-qtr EPS x4)', 38, 'next-qtr revenue guide'),
+('ANT', 'Anthropic', 137.85, 'Dec 22', 149.08, None, 'loss-making: no P/E', 149, '2027 revenue est.'),
+('AMD', 'AMD', 475.64, 'Dec 22', 643.33, 26.9, 'price / 2027 EPS est.', 84, '2027 revenue consensus'),
+('MU', 'Micron', 773.92, 'Dec 22', 1298.69, 4.5, 'price / FY27 EPS est.', 107, 'FY27 revenue consensus'),
+('ASML', 'ASML', 1350.0, 'Dec 22', 1968.75, 24.1, 'est. from 2027 profit forecast', 29.7, '2027 sales est.'),
+('ARM', 'Arm', 187.13, 'Dec 22', 264.9, 62.2, 'price / FY28 EPS est.', 37, 'FY28 revenue est.'),
+('MRVL', 'Marvell', 161.53, 'Dec 22', 254.86, 21.48, 'forward P/E', 80, 'FY28 company guide'),
+('PLTR', 'Palantir', 205.75, 'Dec 22', 224.84, 74.3, 'forward P/E', 96, 'latest-quarter growth'),
+('CRWV', 'CoreWeave', 52.27, 'Dec 22', 105.68, None, 'loss-making: no P/E', 86, 'avg/yr 2026-28 est.'),
+('VRT', 'Vertiv', 181.71, 'Dec 22', 306.89, 25.4, 'price / 2026 EPS guide', 61, 'latest-quarter growth'),
+('CRM', 'Salesforce', 154.69, 'Dec 22', 244.93, 10.3, 'forward P/E', 8, 'guided floor ~8%'),
+('ANET', 'Arista', 226.3, 'Dec 22', 249.65, 37.5, 'price / 2027 EPS est.', 39, '2027 company guide'),
+]
+# Safety score 0-100 (higher = fewer known risks). Judgment from news, reason shown.
+RISK={"NVDA":(35,"SEC probe, CEO change; chip-export bill passed Congress; S&P cut credit rating"),
+"MSFT":(80,"Strong cash; OpenAI exposure and heavy capex"),
+"AAPL":(85,"$136B free cash flow; slow growth"),
+"GOOGL":(75,"$561B backlog; Q3 EPS miss, heavy capex"),
+"AMZN":(75,"AWS speeding up; ~$220B capex"),
+"META":(60,"$16.8B teen-safety settlement, negative Q3 free cash flow, capex"),
+"AVGO":(60,"Depends on a few AI-lab customers"),
+"TSM":(60,"Taiwan geopolitical risk; margin dilution"),
+"ORCL":(30,"Negative free cash flow, debt; FT: ~$13B customer refunds on chip export rules"),
+"ANT":(30,"New listing; state AG lawsuit; losses expected 2027; share unlocks Jan 5 & 19"),
+"AMD":(65,"Rack deliveries must land on time; PC market slump"),
+"MU":(45,"Memory prices may peak in 2027; boom-bust industry"),
+"ASML":(65,"Congress passed MATCH Act curbing China sales; possible order pause"),
+"ARM":(60,"Phone royalties stalling; very high valuation"),
+"MRVL":(45,"All-stock Lumentum deal: dilution and integration risk"),
+"PLTR":(55,"Very expensive (~65x earnings); stock-based pay"),
+"CRWV":(15,"Losing money, heavy debt; analyst bankruptcy warning; dropped from Nasdaq 100"),
+"VRT":(55,"Down 54% from May high; analyst downgrades"),
+"CRM":(65,"Guidance cut; AI could disrupt software seats"),
+"ANET":(75,"Few big customers; margin pressure")}
+# WATCH: neocloud stocks the user follows (CoreWeave is already in the 20). Scored with the same formulas but NOT part of the 20-stock lists or
+# history; watch.json shows each one's scores and the rank it would have if added to each list (out of 21).
+W=[
+('IREN', 'IREN', 12.34, 'Dec 22', 48.15, None, 'loss-making FY27', 100, 'FY28 revenue est. +211%; score capped'),
+('SHAZ', 'Sharon AI', 29.15, 'Dec 22', 64.14, None, 'loss-making', 100, 'revenue up 748% (TTM); score capped'),
+]
+rows=[]
+# Moat score 0-100: how hard the business is to copy (Buffett-style). Judgment, reason shown.
+MOAT={"MSFT":(90,"Wide: Windows, Office, Azure lock-in"),"GOOGL":(90,"Wide: Search, YouTube, Android"),
+"AAPL":(90,"Wide: brand and device ecosystem"),"AMZN":(85,"Wide: AWS scale, logistics network"),
+"NVDA":(90,"Wide: CUDA software lock-in"),"TSM":(95,"Wide: only maker of the most advanced chips"),
+"ASML":(95,"Wide: only maker of EUV machines"),"AVGO":(75,"Narrow-wide: custom AI chips, networking"),
+"META":(75,"Narrow-wide: 3B+ users, ad network"),"ARM":(75,"Narrow-wide: chip design standard"),
+"ANET":(55,"Narrow: strong in AI networking, rivals exist"),"AMD":(55,"Narrow: No. 2 to Nvidia and Intel"),
+"CRM":(55,"Narrow: sticky CRM software, AI threat"),"ORCL":(55,"Narrow: database lock-in; cloud is new"),
+"PLTR":(55,"Narrow: sticky government contracts"),"ANT":(50,"Unclear: AI models compete closely"),
+"MRVL":(45,"Narrow-none: customers can switch designs"),"VRT":(35,"Little: power gear others can make"),
+"MU":(25,"None: memory is close to a commodity"),"CRWV":(15,"None: rents others' GPUs, price competition")}
+# % below 52-week/record high (negative), with the high used. None = not found.
+DD={"NVDA":(-42,"52-wk high $243.37"),"MSFT":(-18,"52-wk high $559.15"),"AAPL":(-5,"52-wk high $360.83"),"GOOGL":(-29,"52-wk high $408.61"),"AMZN":(-6,"52-wk high $287.20"),"META":(-7,"52-wk high $779.82"),"AVGO":(-19,"52-wk high $495"),"TSM":(-27,"52-wk high $487.47"),"ORCL":(-52,"52-wk high $250.25"),"ANT":(-5,"record $155.99"),"AMD":(-23,"52-wk high $658.52"),"MU":(-36,"52-wk high $1,255"),"ASML":(-30,"52-wk high $1,999.96"),"ARM":(-56,"52-wk high $452.70"),"MRVL":(-47,"52-wk high $329.88"),"PLTR":(-3,"52-wk high $212.94"),"CRWV":(-60,"52-wk high $138.25"),"VRT":(-49,"52-wk high $379.94"),"CRM":(-42,"52-wk high $269.11"),"ANET":(-2,"52-wk high $231.83")}
+# Analyst target trend: over the past 30 days, did analysts raise (+1) or cut (-1) more price targets? 0 = mixed/none.
+# Source: StockAnalysis ratings page (old -> new target). Dot and 4-point nudge only when raises and cuts differ by 2 or more.
+TREND={'NVDA': (-1, '0 target raises, 3 cuts in 30 days'), 'MSFT': (0, '0 target raises, 1 cuts in 30 days'), 'AAPL': (0, '1 target raises, 0 cuts in 30 days'), 'GOOGL': (0, '1 target raises, 1 cuts in 30 days'), 'AMZN': (1, '2 target raises, 0 cuts in 30 days'), 'META': (-1, '0 target raises, 2 cuts in 30 days'), 'AVGO': (0, '2 target raises, 3 cuts in 30 days'), 'TSM': (0, '0 target raises, 0 cuts in 30 days'), 'ORCL': (-1, '0 target raises, 3 cuts in 30 days'), 'ANT': (0, '0 target raises, 0 cuts in 30 days'), 'AMD': (0, '1 target raises, 2 cuts in 30 days'), 'MU': (-1, '0 target raises, 2 cuts in 30 days'), 'ASML': (0, '0 target raises, 1 cuts in 30 days'), 'ARM': (0, '0 target raises, 1 cuts in 30 days'), 'MRVL': (0, '2 target raises, 3 cuts in 30 days'), 'PLTR': (0, '0 target raises, 1 cuts in 30 days'), 'CRWV': (0, '1 target raises, 2 cuts in 30 days'), 'VRT': (-1, '0 target raises, 6 cuts in 30 days'), 'CRM': (-1, '0 target raises, 3 cuts in 30 days'), 'ANET': (0, '0 target raises, 0 cuts in 30 days')}
+# SURVIVOR: could the company come through a long crash? 0-100, judged from: how spread out sales are
+# (business lines and customers), cash versus debt, how much revenue repeats every year, and whether it has
+# reinvented itself before. 25% of the 10-year score, 10% of the 5-year. Change only on a real structural change.
+SURV={"MSFT":(95,"Many businesses, lots of cash, mostly repeat subscriptions"),"GOOGL":(90,"Huge cash pile; ads, cloud, YouTube, Android"),
+"AAPL":(88,"Cash-rich, loyal users, growing services income"),"AMZN":(88,"Shops, cloud and ads; survived the dot-com crash"),
+"TSM":(85,"Essential maker of chips, net cash; Taiwan risk"),"ASML":(78,"Only maker of top chip machines, net cash; orders swing"),
+"NVDA":(75,"Big net cash, reinvented from games to AI; now mostly AI"),"META":(75,"Cash-rich ads giant, but mostly one business"),
+"AVGO":(72,"Many chip lines plus VMware software; carries debt"),"CRM":(70,"Repeat subscriptions, cash; one main market"),
+"AMD":(65,"Net cash, CPUs and GPUs; has turned itself around before"),"ARM":(65,"Repeat royalties, little debt; small and SoftBank-owned"),
+"ANET":(65,"Net cash; few big customers"),"PLTR":(60,"Net cash, sticky government deals; one main product"),
+"ORCL":(55,"Repeat database income, but heavy new debt for AI data centres"),"VRT":(50,"Cyclical power gear, some debt"),
+"ANT":(45,"Young, spends heavily on computing; few products"),"MU":(45,"Memory prices boom and bust"),
+"MRVL":(45,"Some debt, a few big customers"),"CRWV":(15,"Heavy debt, losing money, few customers")}
+# ROLE (Bezos's "industrial bubble" idea): if AI gets cheap after a boom, the users of AI tend to win and builders
+# on borrowed money get hurt. User = mainly buys/uses AI on top of a profitable business (+5 to survivor);
+# Both = builds AI capacity and uses it (0); Builder = mainly sells chips, gear or capacity for AI (-5).
+ROLE={"AAPL":"User","META":"User","CRM":"User","PLTR":"User","MSFT":"Both","GOOGL":"Both","AMZN":"Both","ANT":"Both",
+"NVDA":"Builder","AMD":"Builder","AVGO":"Builder","TSM":"Builder","MU":"Builder","ASML":"Builder","ARM":"Builder",
+"MRVL":"Builder","ANET":"Builder","VRT":"Builder","CRWV":"Builder","ORCL":"Builder"}
+RADJ={"User":5,"Both":0,"Builder":-5}
+RISK.update({"IREN":(25,"Loss-making; shares down 83% from high; big build-out to fund"),"SHAZ":(15,"Tiny revenue, large losses; new $400M GPU-backed debt")})
+MOAT.update({"IREN":(25,"Some: owns grid-connected power sites"),"SHAZ":(15,"None: small GPU rental, price competition")})
+DD.update({"IREN":(-83,"52-wk high $70.71"),"SHAZ":(-70,"52-wk high $97.48")})
+TREND.update({"IREN":(-1,"0 target raises, 2 cuts in 30 days"),"SHAZ":(0,"0 target raises, 1 cut in 30 days")})
+SURV.update({"IREN":(30,"Owns power and land; loss-making, heavy spending"),"SHAZ":(15,"Small, loss-making, borrowing against GPUs")})
+ROLE.update({"IREN":"Builder","SHAZ":"Builder"})
+for t,n,p,d,tg,pe,pen,g,gn in S+W:
+    up=(tg/p-1)*100
+    us=clamp(up/80)*100
+    vs=0 if pe is None else clamp((40-pe)/30)*100
+    gs=clamp(g/60)*100
+    rk,rr=RISK[t]
+    mo,mn=MOAT[t]
+    dd,ddn=DD.get(t,(None,"not found"))
+    rows.append(dict(down_from_high=dd,high_note=ddn,moat=mo,moat_note=mn,safety=rk,risk_note=rr,ticker=t,name=n,price=p,asof=d,target=tg,upside=round(up,1),pe=pe,pe_note=pen,growth=g,growth_note=gn,
+      upside_score=round(us),value_score=round(vs),growth_score=round(gs),
+      trend=TREND.get(t,(0,""))[0],trend_note=TREND.get(t,(0,""))[1],
+      score_1y=round(min(100,max(0,0.35*us+0.2*vs+0.15*rk+0.3*mo+4*TREND.get(t,(0,""))[0]))),survivor=max(0,min(100,SURV[t][0]+RADJ[ROLE[t]])),survivor_note=SURV[t][1],role=ROLE[t],
+      score_5y=round(0.3*gs+0.2*vs+0.1*rk+0.3*mo+0.1*max(0,min(100,SURV[t][0]+RADJ[ROLE[t]]))),score_10y=round(0.35*mo+0.15*gs+0.1*vs+0.15*rk+0.25*max(0,min(100,SURV[t][0]+RADJ[ROLE[t]])))))
+WT={w[0] for w in W}
+watch=[x for x in rows if x["ticker"] in WT]; rows=[x for x in rows if x["ticker"] not in WT]
+for x in watch:
+    for k,rk_ in (("score_1y","rank_1y"),("score_5y","rank_5y"),("score_10y","rank_10y")):
+        x[rk_]=1+sum(1 for y in rows if y[k]>x[k])
+    x["mixed"]=round(0.6*(x["score_1y"]+x["score_5y"]+x["score_10y"])/3+0.2*x["moat"]+0.2*x["survivor"])
+json.dump({"rows":watch,"meta":[{"label":"About","value":"Neocloud watch list: scored with score.py's formulas; rank = place it would take in each list of the 20 (out of 21)."}]},open("watch.json","w"),indent=1)
+for k in ("score_1y","score_5y","score_10y"):
+    r=sorted(rows,key=lambda x:-x[k]); print(k,[(x['ticker'],x[k]) for x in r])
+import datetime
+code=open(__file__).read()
+json.dump({"rows":rows,"meta":[{"label":"score.py","value":code,"type":"code","lang":"python"},{"label":"Inputs","value":"Prices and analyst figures from news and data sites, dated per row (Dec 22, 2026 closes; targets from StockAnalysis and Yahoo Finance Dec 22, CRM and ANET targets kept from Dec 21; forward P/E scaled from earlier figures by price change, MRVL from StockAnalysis; growth estimates kept from earlier days)"}]},open("today.json","w"),indent=1)
+hist=[]
+for k,h in (("score_1y","1-year"),("score_5y","5-year"),("score_10y","10-year")):
+    for i,x in enumerate(sorted(rows,key=lambda x:-x[k])):
+        hist.append({"date":"2026-12-23","horizon":h,"rank":i+1,"ticker":x["ticker"],"score":x[k],"price":x["price"]})
+json.dump(hist,open("history.json","w"),indent=1)
