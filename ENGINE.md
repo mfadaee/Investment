@@ -56,3 +56,10 @@ a new honest metric, a better explanation. Rules: never remove a section or any 
 "not financial advice" line and the Anthropic disclosure; test that the page loads with no script
 errors at desktop and phone widths before pushing; describe the change in the daily chat message.
 Do not change the email for this.
+
+## Neocloud watch list (owner request, 24 Dec 2026)
+In the email, the website and the dashboard, the Neocloud watch list (CoreWeave plus the watch stocks such as IREN and Sharon AI) shows the same signals as the main lists:
+- a green ▲N or red ▼N next to each rank for places moved since the previous day,
+- price change since the previous day in green (up) or red (down),
+- a green or red analyst-trend dot next to the ticker (none when trend is 0).
+Previous-day values come from data/watch_history.json (written by scripts/record.py) and, for CoreWeave, from data/history.json. This is the one change to the email format the owner asked for; keep the rest of the email exactly as it is.
