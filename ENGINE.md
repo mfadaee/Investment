@@ -1,0 +1,58 @@
+# Moat Watch engine
+
+The source of truth for how the daily stock screen works. Any Claude session that changes the
+screen, the website, the dashboard or the daily email reads this file first and keeps all of them
+consistent.
+
+## Who controls what
+
+- **Control panel:** the owner's "control panel" chat in Claude. Changes asked for there go to every
+  output at once: the website (this repo), the Claude dashboard artifacts, and the daily scheduled task.
+- **Daily engine:** the scheduled task "Daily tech stock scores" (about 8:36am Sydney). It gathers
+  data, scores, records the forecast, runs the feedback loop, updates the dashboard and this repo,
+  and sends the email.
+- **Email:** keep its format as it is. Change it only when the owner asks.
+- **Website (`index.html`):** the creative canvas. The engine may improve its visuals and metrics
+  (see "Weekly website improvement"), as long as it stays simple and honest.
+
+## The parts
+
+| File | What it is |
+| --- | --- |
+| `scripts/score.py` | Inputs (prices, targets, judgments) and the scoring. Weights come from `model/weights.json`. |
+| `model/weights.json` | The live model: factor weights per list, trend points, analyst-upside shrink. Edited only by `learn.py`. |
+| `model/baseline.json` | Frozen v1 model. Never changed, so we can always see whether learning helped. |
+| `model/changelog.json` | Every model change and review, with the reason, plus any candidate on trial. |
+| `scripts/record.py` | Saves the day's forecast (each stock's factors, scores and price) and SPY/QQQ prices. |
+| `scripts/learn.py` | The feedback loop: compares past forecasts with actual prices and writes `data/learning.json`. |
+| `data/history.json` | Daily ranks, scores and prices. Days are only ever added. |
+| `data/forecasts.json` | Daily factor-level forecasts (from 2026-12-23). Days are only ever added. |
+| `data/bench.json` | Daily SPY and QQQ closes, to judge picks against the index. |
+| `data/learning.json` | The report card the website shows. |
+
+## Daily steps (in the repo, after scoring)
+
+1. Run `scripts/score.py` from this repo (update only its input tables) with `WEIGHTS=model/weights.json`.
+2. `python3 scripts/record.py data/scores.json <Sydney date> --spy <SPY close> --qqq <QQQ close>`
+3. `python3 scripts/learn.py`, adding `--review` on the first run of each month.
+4. Commit the data, `scripts/score.py`, and anything `learn.py` changed in `model/`.
+
+## How the engine learns (recursive self-improvement, with brakes)
+
+- Each pick is judged against the average of all 20 over the same dates, and against QQQ.
+- Each factor's rank IC (how well it ordered the next returns) is tracked at 1 week to 1 year.
+- Analyst targets are calibrated: if prices move less than targets imply, upside is shrunk.
+- Monthly review: once 20 days have a 1-month result, small weight steps (max 0.03, weights 0.05–0.5,
+  moat floors 0.2 / 0.25 / 0.3 for the 1-, 5- and 10-year lists) make a **candidate**.
+- The candidate runs in the shadow for 30+ days and is promoted only if its top 5 beat the live
+  model's by at least 0.5 points a month on days it had not seen. Otherwise it is dropped.
+- Judgment scores (moat, survivor, safety, role) change only on real structural news, never to fit
+  past prices.
+
+## Weekly website improvement (Sundays)
+
+Make one improvement to `index.html` that helps the owner decide better, simply: a clearer visual,
+a new honest metric, a better explanation. Rules: never remove a section or any data; keep the
+"not financial advice" line and the Anthropic disclosure; test that the page loads with no script
+errors at desktop and phone widths before pushing; describe the change in the daily chat message.
+Do not change the email for this.

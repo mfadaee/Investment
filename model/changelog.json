@@ -1,0 +1,10 @@
+{
+ "candidate": null,
+ "log": [
+  {
+   "date": "2026-12-23",
+   "version": 1,
+   "change": "Model v1 recorded as the live model and the frozen baseline. Learning starts collecting outcomes."
+  }
+ ]
+}
