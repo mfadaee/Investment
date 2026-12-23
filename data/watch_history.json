@@ -1,0 +1,62 @@
+[
+{
+"ticker": "IREN",
+"price": 12.34,
+"asof": "Dec 22",
+"trend": -1,
+"score_1y": 42,
+"score_5y": 42,
+"score_10y": 34,
+"rank_1y": 17,
+"rank_5y": 20,
+"rank_10y": 20,
+"upside": 290.2,
+"down_from_high": -83,
+"date": "2026-12-23"
+},
+{
+"ticker": "SHAZ",
+"price": 29.15,
+"asof": "Dec 22",
+"trend": 0,
+"score_1y": 42,
+"score_5y": 37,
+"score_10y": 25,
+"rank_1y": 17,
+"rank_5y": 20,
+"rank_10y": 20,
+"upside": 120.0,
+"down_from_high": -70,
+"date": "2026-12-23"
+},
+{
+"ticker": "IREN",
+"price": 12.65,
+"asof": "Dec 23",
+"trend": -1,
+"score_1y": 42,
+"score_5y": 42,
+"score_10y": 34,
+"rank_1y": 17,
+"rank_5y": 20,
+"rank_10y": 20,
+"upside": 280.6,
+"down_from_high": -82,
+"date": "2026-12-24"
+},
+{
+"ticker": "SHAZ",
+"price": 31.09,
+"asof": "Dec 23",
+"trend": 0,
+"score_1y": 42,
+"score_5y": 37,
+"score_10y": 25,
+"rank_1y": 17,
+"rank_5y": 20,
+"rank_10y": 20,
+"upside": 106.3,
+"down_from_high": -68,
+"date": "2026-12-24"
+}
+]
