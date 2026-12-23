@@ -2338,5 +2338,485 @@
   "ticker": "CRWV",
   "score": 25,
   "price": 52.27
+ },
+ {
+  "date": "2026-12-24",
+  "horizon": "1-year",
+  "rank": 1,
+  "ticker": "TSM",
+  "score": 85,
+  "price": 349.85
+ },
+ {
+  "date": "2026-12-24",
+  "horizon": "1-year",
+  "rank": 2,
+  "ticker": "NVDA",
+  "score": 77,
+  "price": 140.81
+ },
+ {
+  "date": "2026-12-24",
+  "horizon": "1-year",
+  "rank": 3,
+  "ticker": "MSFT",
+  "score": 70,
+  "price": 460.21
+ },
+ {
+  "date": "2026-12-24",
+  "horizon": "1-year",
+  "rank": 4,
+  "ticker": "GOOGL",
+  "score": 68,
+  "price": 289.42
+ },
+ {
+  "date": "2026-12-24",
+  "horizon": "1-year",
+  "rank": 5,
+  "ticker": "ASML",
+  "score": 68,
+  "price": 1365.01
+ },
+ {
+  "date": "2026-12-24",
+  "horizon": "1-year",
+  "rank": 6,
+  "ticker": "CRM",
+  "score": 68,
+  "price": 153.8
+ },
+ {
+  "date": "2026-12-24",
+  "horizon": "1-year",
+  "rank": 7,
+  "ticker": "ORCL",
+  "score": 66,
+  "price": 117.82
+ },
+ {
+  "date": "2026-12-24",
+  "horizon": "1-year",
+  "rank": 8,
+  "ticker": "MU",
+  "score": 60,
+  "price": 771.03
+ },
+ {
+  "date": "2026-12-24",
+  "horizon": "1-year",
+  "rank": 9,
+  "ticker": "AMZN",
+  "score": 59,
+  "price": 273.24
+ },
+ {
+  "date": "2026-12-24",
+  "horizon": "1-year",
+  "rank": 10,
+  "ticker": "AVGO",
+  "score": 56,
+  "price": 399.65
+ },
+ {
+  "date": "2026-12-24",
+  "horizon": "1-year",
+  "rank": 11,
+  "ticker": "MRVL",
+  "score": 56,
+  "price": 164.58
+ },
+ {
+  "date": "2026-12-24",
+  "horizon": "1-year",
+  "rank": 12,
+  "ticker": "VRT",
+  "score": 52,
+  "price": 186.97
+ },
+ {
+  "date": "2026-12-24",
+  "horizon": "1-year",
+  "rank": 13,
+  "ticker": "ARM",
+  "score": 50,
+  "price": 187.6
+ },
+ {
+  "date": "2026-12-24",
+  "horizon": "1-year",
+  "rank": 14,
+  "ticker": "AMD",
+  "score": 48,
+  "price": 487.62
+ },
+ {
+  "date": "2026-12-24",
+  "horizon": "1-year",
+  "rank": 15,
+  "ticker": "META",
+  "score": 47,
+  "price": 730.22
+ },
+ {
+  "date": "2026-12-24",
+  "horizon": "1-year",
+  "rank": 16,
+  "ticker": "AAPL",
+  "score": 43,
+  "price": 342.43
+ },
+ {
+  "date": "2026-12-24",
+  "horizon": "1-year",
+  "rank": 17,
+  "ticker": "CRWV",
+  "score": 42,
+  "price": 55.74
+ },
+ {
+  "date": "2026-12-24",
+  "horizon": "1-year",
+  "rank": 18,
+  "ticker": "ANET",
+  "score": 32,
+  "price": 231.83
+ },
+ {
+  "date": "2026-12-24",
+  "horizon": "1-year",
+  "rank": 19,
+  "ticker": "PLTR",
+  "score": 28,
+  "price": 207.83
+ },
+ {
+  "date": "2026-12-24",
+  "horizon": "1-year",
+  "rank": 20,
+  "ticker": "ANT",
+  "score": 20,
+  "price": 152.91
+ },
+ {
+  "date": "2026-12-24",
+  "horizon": "5-year",
+  "rank": 1,
+  "ticker": "NVDA",
+  "score": 88,
+  "price": 140.81
+ },
+ {
+  "date": "2026-12-24",
+  "horizon": "5-year",
+  "rank": 2,
+  "ticker": "TSM",
+  "score": 85,
+  "price": 349.85
+ },
+ {
+  "date": "2026-12-24",
+  "horizon": "5-year",
+  "rank": 3,
+  "ticker": "AVGO",
+  "score": 78,
+  "price": 399.65
+ },
+ {
+  "date": "2026-12-24",
+  "horizon": "5-year",
+  "rank": 4,
+  "ticker": "GOOGL",
+  "score": 71,
+  "price": 289.42
+ },
+ {
+  "date": "2026-12-24",
+  "horizon": "5-year",
+  "rank": 5,
+  "ticker": "MSFT",
+  "score": 68,
+  "price": 460.21
+ },
+ {
+  "date": "2026-12-24",
+  "horizon": "5-year",
+  "rank": 6,
+  "ticker": "ASML",
+  "score": 68,
+  "price": 1365.01
+ },
+ {
+  "date": "2026-12-24",
+  "horizon": "5-year",
+  "rank": 7,
+  "ticker": "AMD",
+  "score": 67,
+  "price": 487.62
+ },
+ {
+  "date": "2026-12-24",
+  "horizon": "5-year",
+  "rank": 8,
+  "ticker": "MU",
+  "score": 66,
+  "price": 771.03
+ },
+ {
+  "date": "2026-12-24",
+  "horizon": "5-year",
+  "rank": 9,
+  "ticker": "MRVL",
+  "score": 64,
+  "price": 164.58
+ },
+ {
+  "date": "2026-12-24",
+  "horizon": "5-year",
+  "rank": 10,
+  "ticker": "META",
+  "score": 61,
+  "price": 730.22
+ },
+ {
+  "date": "2026-12-24",
+  "horizon": "5-year",
+  "rank": 11,
+  "ticker": "ORCL",
+  "score": 60,
+  "price": 117.82
+ },
+ {
+  "date": "2026-12-24",
+  "horizon": "5-year",
+  "rank": 12,
+  "ticker": "VRT",
+  "score": 60,
+  "price": 186.97
+ },
+ {
+  "date": "2026-12-24",
+  "horizon": "5-year",
+  "rank": 13,
+  "ticker": "AMZN",
+  "score": 59,
+  "price": 273.24
+ },
+ {
+  "date": "2026-12-24",
+  "horizon": "5-year",
+  "rank": 14,
+  "ticker": "PLTR",
+  "score": 58,
+  "price": 207.83
+ },
+ {
+  "date": "2026-12-24",
+  "horizon": "5-year",
+  "rank": 15,
+  "ticker": "CRM",
+  "score": 54,
+  "price": 153.8
+ },
+ {
+  "date": "2026-12-24",
+  "horizon": "5-year",
+  "rank": 16,
+  "ticker": "ARM",
+  "score": 53,
+  "price": 187.6
+ },
+ {
+  "date": "2026-12-24",
+  "horizon": "5-year",
+  "rank": 17,
+  "ticker": "ANT",
+  "score": 52,
+  "price": 152.91
+ },
+ {
+  "date": "2026-12-24",
+  "horizon": "5-year",
+  "rank": 18,
+  "ticker": "AAPL",
+  "score": 51,
+  "price": 342.43
+ },
+ {
+  "date": "2026-12-24",
+  "horizon": "5-year",
+  "rank": 19,
+  "ticker": "ANET",
+  "score": 51,
+  "price": 231.83
+ },
+ {
+  "date": "2026-12-24",
+  "horizon": "5-year",
+  "rank": 20,
+  "ticker": "CRWV",
+  "score": 37,
+  "price": 55.74
+ },
+ {
+  "date": "2026-12-24",
+  "horizon": "10-year",
+  "rank": 1,
+  "ticker": "TSM",
+  "score": 83,
+  "price": 349.85
+ },
+ {
+  "date": "2026-12-24",
+  "horizon": "10-year",
+  "rank": 2,
+  "ticker": "NVDA",
+  "score": 79,
+  "price": 140.81
+ },
+ {
+  "date": "2026-12-24",
+  "horizon": "10-year",
+  "rank": 3,
+  "ticker": "MSFT",
+  "score": 79,
+  "price": 460.21
+ },
+ {
+  "date": "2026-12-24",
+  "horizon": "10-year",
+  "rank": 4,
+  "ticker": "GOOGL",
+  "score": 79,
+  "price": 289.42
+ },
+ {
+  "date": "2026-12-24",
+  "horizon": "10-year",
+  "rank": 5,
+  "ticker": "AVGO",
+  "score": 74,
+  "price": 399.65
+ },
+ {
+  "date": "2026-12-24",
+  "horizon": "10-year",
+  "rank": 6,
+  "ticker": "ASML",
+  "score": 74,
+  "price": 1365.01
+ },
+ {
+  "date": "2026-12-24",
+  "horizon": "10-year",
+  "rank": 7,
+  "ticker": "AMZN",
+  "score": 72,
+  "price": 273.24
+ },
+ {
+  "date": "2026-12-24",
+  "horizon": "10-year",
+  "rank": 8,
+  "ticker": "AAPL",
+  "score": 71,
+  "price": 342.43
+ },
+ {
+  "date": "2026-12-24",
+  "horizon": "10-year",
+  "rank": 9,
+  "ticker": "META",
+  "score": 68,
+  "price": 730.22
+ },
+ {
+  "date": "2026-12-24",
+  "horizon": "10-year",
+  "rank": 10,
+  "ticker": "AMD",
+  "score": 63,
+  "price": 487.62
+ },
+ {
+  "date": "2026-12-24",
+  "horizon": "10-year",
+  "rank": 11,
+  "ticker": "ARM",
+  "score": 60,
+  "price": 187.6
+ },
+ {
+  "date": "2026-12-24",
+  "horizon": "10-year",
+  "rank": 12,
+  "ticker": "CRM",
+  "score": 60,
+  "price": 153.8
+ },
+ {
+  "date": "2026-12-24",
+  "horizon": "10-year",
+  "rank": 13,
+  "ticker": "PLTR",
+  "score": 59,
+  "price": 207.83
+ },
+ {
+  "date": "2026-12-24",
+  "horizon": "10-year",
+  "rank": 14,
+  "ticker": "ANET",
+  "score": 56,
+  "price": 231.83
+ },
+ {
+  "date": "2026-12-24",
+  "horizon": "10-year",
+  "rank": 15,
+  "ticker": "ORCL",
+  "score": 54,
+  "price": 117.82
+ },
+ {
+  "date": "2026-12-24",
+  "horizon": "10-year",
+  "rank": 16,
+  "ticker": "MRVL",
+  "score": 54,
+  "price": 164.58
+ },
+ {
+  "date": "2026-12-24",
+  "horizon": "10-year",
+  "rank": 17,
+  "ticker": "VRT",
+  "score": 51,
+  "price": 186.97
+ },
+ {
+  "date": "2026-12-24",
+  "horizon": "10-year",
+  "rank": 18,
+  "ticker": "MU",
+  "score": 50,
+  "price": 771.03
+ },
+ {
+  "date": "2026-12-24",
+  "horizon": "10-year",
+  "rank": 19,
+  "ticker": "ANT",
+  "score": 48,
+  "price": 152.91
+ },
+ {
+  "date": "2026-12-24",
+  "horizon": "10-year",
+  "rank": 20,
+  "ticker": "CRWV",
+  "score": 25,
+  "price": 55.74
  }
 ]

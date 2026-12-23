@@ -1,7 +1,7 @@
 {
  "rows": [
   {
-   "down_from_high": -83,
+   "down_from_high": -82,
    "high_note": "52-wk high $70.71",
    "moat": 25,
    "moat_note": "Some: owns grid-connected power sites",
@@ -9,10 +9,10 @@
    "risk_note": "Loss-making; shares down 83% from high; big build-out to fund",
    "ticker": "IREN",
    "name": "IREN",
-   "price": 12.34,
-   "asof": "Dec 22",
+   "price": 12.65,
+   "asof": "Dec 23",
    "target": 48.15,
-   "upside": 290.2,
+   "upside": 280.6,
    "pe": null,
    "pe_note": "loss-making FY27",
    "growth": 100,
@@ -34,7 +34,7 @@
    "mixed": 34
   },
   {
-   "down_from_high": -70,
+   "down_from_high": -68,
    "high_note": "52-wk high $97.48",
    "moat": 15,
    "moat_note": "None: small GPU rental, price competition",
@@ -42,10 +42,10 @@
    "risk_note": "Tiny revenue, large losses; new $400M GPU-backed debt",
    "ticker": "SHAZ",
    "name": "Sharon AI",
-   "price": 29.15,
-   "asof": "Dec 22",
+   "price": 31.09,
+   "asof": "Dec 23",
    "target": 64.14,
-   "upside": 120.0,
+   "upside": 106.3,
    "pe": null,
    "pe_note": "loss-making",
    "growth": 100,
