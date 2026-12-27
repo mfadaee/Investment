@@ -29,7 +29,7 @@ MOAT_FLOOR = {"score_1y": 0.2, "score_5y": 0.25, "score_10y": 0.3}
 H = [("1 week", 7), ("1 month", 30), ("3 months", 91), ("6 months", 182), ("1 year", 365)]
 LISTS = {"score_1y": "1-year", "score_5y": "5-year", "score_10y": "10-year"}
 LEARN_H = {"score_1y": "1 month", "score_5y": "3 months", "score_10y": "6 months"}
-FACTORS = ["upside_score", "value_score", "growth_score", "safety", "moat", "survivor", "trend", "down_from_high", "buffett"]
+FACTORS = ["upside_score", "value_score", "growth_score", "safety", "moat", "survivor", "trend", "down_from_high", "buffett", "buffett_public"]
 
 D = lambda s: dt.date.fromisoformat(s)
 price = {}

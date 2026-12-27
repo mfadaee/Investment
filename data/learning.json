@@ -300,6 +300,14 @@
    "down_from_high": {
     "ic": null,
     "days": 0
+   },
+   "buffett": {
+    "ic": null,
+    "days": 0
+   },
+   "buffett_public": {
+    "ic": null,
+    "days": 0
    }
   },
   "1 month": {
@@ -332,6 +340,14 @@
     "days": 0
    },
    "down_from_high": {
+    "ic": null,
+    "days": 0
+   },
+   "buffett": {
+    "ic": null,
+    "days": 0
+   },
+   "buffett_public": {
     "ic": null,
     "days": 0
    }
@@ -368,6 +384,14 @@
    "down_from_high": {
     "ic": null,
     "days": 0
+   },
+   "buffett": {
+    "ic": null,
+    "days": 0
+   },
+   "buffett_public": {
+    "ic": null,
+    "days": 0
    }
   },
   "6 months": {
@@ -400,6 +424,14 @@
     "days": 0
    },
    "down_from_high": {
+    "ic": null,
+    "days": 0
+   },
+   "buffett": {
+    "ic": null,
+    "days": 0
+   },
+   "buffett_public": {
     "ic": null,
     "days": 0
    }
@@ -436,6 +468,14 @@
    "down_from_high": {
     "ic": null,
     "days": 0
+   },
+   "buffett": {
+    "ic": null,
+    "days": 0
+   },
+   "buffett_public": {
+    "ic": null,
+    "days": 0
    }
   }
  },
@@ -447,37 +487,40 @@
  },
  "weights": {
   "live": {
-   "version": 1,
-   "since": "2026-12-23",
+   "version": 2,
+   "since": "2026-12-27",
    "lists": {
     "score_1y": {
-     "upside_score": 0.35,
-     "value_score": 0.2,
-     "safety": 0.15,
-     "moat": 0.3
+     "upside_score": 0.315,
+     "value_score": 0.18,
+     "safety": 0.135,
+     "moat": 0.27,
+     "buffett": 0.1
     },
     "score_5y": {
-     "growth_score": 0.3,
-     "value_score": 0.2,
-     "safety": 0.1,
-     "moat": 0.3,
-     "survivor": 0.1
+     "growth_score": 0.27,
+     "value_score": 0.18,
+     "safety": 0.09,
+     "moat": 0.27,
+     "survivor": 0.09,
+     "buffett": 0.1
     },
     "score_10y": {
-     "moat": 0.35,
-     "growth_score": 0.15,
-     "value_score": 0.1,
-     "safety": 0.15,
-     "survivor": 0.25
+     "moat": 0.315,
+     "growth_score": 0.135,
+     "value_score": 0.09,
+     "safety": 0.135,
+     "survivor": 0.225,
+     "buffett": 0.1
     }
    },
    "trend_points": {
-    "score_1y": 4,
+    "score_1y": 3.6,
     "score_5y": 0,
     "score_10y": 0
    },
    "upside_shrink": 1.0,
-   "note": "Live model. Factor weights per list sum to 1. trend_points adds or subtracts points for the analyst target trend. upside_shrink scales analyst upside before scoring (learned from how optimistic targets prove to be)."
+   "note": "Live model. Factor weights per list sum to 1. trend_points adds or subtracts points for the analyst target trend. upside_shrink scales analyst upside before scoring (learned from how optimistic targets prove to be). buffett = the owner's Buffett metric, fixed at 10% by the owner (learning never changes it). buffett_public (Claude's public-evidence answers) is measured only."
   },
   "baseline": {
    "version": 1,
@@ -520,6 +563,11 @@
    "date": "2026-12-23",
    "version": 1,
    "change": "Model v1 recorded as the live model and the frozen baseline. Learning starts collecting outcomes."
+  },
+  {
+   "date": "2026-12-27",
+   "version": 2,
+   "change": "Owner decision: added the Buffett metric (owner's answers on understanding and management) at a fixed 10% of every list; other weights scaled by 0.9. Unscored stocks sit at 50, so rankings barely move until scores are entered."
   }
  ],
  "status": "Collecting: 9 days recorded. First 1-week results from 2026-12-26, first 1-month results from 2027-01-18. The model can change only after 20 days have a 1-month result."

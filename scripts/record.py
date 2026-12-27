@@ -18,7 +18,7 @@ a = ap.parse_args()
 
 sc = json.load(open(a.scores))
 mw = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "model", "weights.json")))
-keep = ["buffett", "buffett_set", "ticker", "price", "asof", "target", "upside", "pe", "growth", "upside_score", "value_score", "growth_score",
+keep = ["buffett", "buffett_set", "buffett_public", "ticker", "price", "asof", "target", "upside", "pe", "growth", "upside_score", "value_score", "growth_score",
         "safety", "moat", "survivor", "trend", "down_from_high", "score_1y", "score_5y", "score_10y"]
 rows = [dict({k: r.get(k) for k in keep}, date=a.date, model=mw.get("version", 1)) for r in sc["rows"]]
 

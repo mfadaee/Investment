@@ -111,13 +111,15 @@ _wp=os.environ.get("WEIGHTS") or os.path.join(os.path.dirname(os.path.abspath(__
 if os.path.exists(_wp):
     MW=json.load(open(_wp))
     _bp=os.path.join(os.path.dirname(os.path.abspath(_wp)),"buffett.json")
-    BUF=json.load(open(_bp)).get("scores",{}) if os.path.exists(_bp) else {}
+    _bj=json.load(open(_bp)) if os.path.exists(_bp) else {}
+    BUF=_bj.get("scores",{}); BPUB=_bj.get("public",{})
     _sh=MW.get("upside_shrink",1.0)
     for x in rows:
         _f={"upside_score":clamp((x["target"]/x["price"]-1)*100*_sh/80)*100,
             "value_score":0 if x["pe"] is None else clamp((40-x["pe"])/30)*100,
             "growth_score":clamp(x["growth"]/60)*100,"safety":x["safety"],"moat":x["moat"],"survivor":x["survivor"],"buffett":BUF.get(x["ticker"],{}).get("score",50)}
         x["buffett"]=round(_f["buffett"]); x["buffett_set"]=x["ticker"] in BUF
+        x["buffett_public"]=BPUB.get(x["ticker"],{}).get("score",50)
         x["outside_circle"]=bool(BUF.get(x["ticker"],{}).get("understand",5)<=2)
         x["upside_score"]=round(_f["upside_score"])
         for k,ws in MW["lists"].items():

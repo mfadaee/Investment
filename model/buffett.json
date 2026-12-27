@@ -1,5 +1,5 @@
 {
- "about": "Buffett metric: the owner's own 1-5 answers to five questions the numbers can't see (understand, honest, spends wisely, delivers, good people stay). Score = (sum - 5) / 20 * 100. Unscored stocks sit at the neutral 50. Numbers only: the owner's notes are never stored here. Never use confidential information.",
+ "about": "Buffett metric: the owner's own 1-5 answers to five questions the numbers can't see (understand, honest, spends wisely, delivers, good people stay). Score = (sum - 5) / 20 * 100. Unscored stocks sit at the neutral 50. Numbers only: the owner's notes are never stored here. Never use confidential information. 'public' holds Claude's own answers to the same questions from public news and filings only; it is not used in the scores, only measured by the engine against the owner's view.",
  "questions": [
   "understand",
   "honest",
@@ -18,6 +18,18 @@
    "score": 80,
    "set_on": "2026-12-27",
    "source": "owner"
+  }
+ },
+ "public": {
+  "NVDA": {
+   "understand": 5,
+   "honest": 2,
+   "spend": 3,
+   "deliver": 4,
+   "people": 4,
+   "score": 65,
+   "set_on": "2026-12-27",
+   "source": "claude-public"
   }
  }
 }
