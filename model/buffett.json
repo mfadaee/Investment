@@ -8,5 +8,16 @@
   "people"
  ],
  "neutral": 50,
- "scores": {}
+ "scores": {
+  "NVDA": {
+   "understand": 5,
+   "honest": 3,
+   "spend": 5,
+   "deliver": 4,
+   "people": 4,
+   "score": 80,
+   "set_on": "2026-12-27",
+   "source": "owner"
+  }
+ }
 }
