@@ -1,33 +1,36 @@
 {
- "version": 1,
- "since": "2026-12-23",
+ "version": 2,
+ "since": "2026-12-27",
  "lists": {
   "score_1y": {
-   "upside_score": 0.35,
-   "value_score": 0.2,
-   "safety": 0.15,
-   "moat": 0.3
+   "upside_score": 0.315,
+   "value_score": 0.18,
+   "safety": 0.135,
+   "moat": 0.27,
+   "buffett": 0.1
   },
   "score_5y": {
-   "growth_score": 0.3,
-   "value_score": 0.2,
-   "safety": 0.1,
-   "moat": 0.3,
-   "survivor": 0.1
+   "growth_score": 0.27,
+   "value_score": 0.18,
+   "safety": 0.09,
+   "moat": 0.27,
+   "survivor": 0.09,
+   "buffett": 0.1
   },
   "score_10y": {
-   "moat": 0.35,
-   "growth_score": 0.15,
-   "value_score": 0.1,
-   "safety": 0.15,
-   "survivor": 0.25
+   "moat": 0.315,
+   "growth_score": 0.135,
+   "value_score": 0.09,
+   "safety": 0.135,
+   "survivor": 0.225,
+   "buffett": 0.1
   }
  },
  "trend_points": {
-  "score_1y": 4,
+  "score_1y": 3.6,
   "score_5y": 0,
   "score_10y": 0
  },
  "upside_shrink": 1.0,
- "note": "Live model. Factor weights per list sum to 1. trend_points adds or subtracts points for the analyst target trend. upside_shrink scales analyst upside before scoring (learned from how optimistic targets prove to be)."
+ "note": "Live model. Factor weights per list sum to 1. trend_points adds or subtracts points for the analyst target trend. upside_shrink scales analyst upside before scoring (learned from how optimistic targets prove to be). buffett = the owner's Buffett metric, fixed at 10% by the owner (learning never changes it)."
 }

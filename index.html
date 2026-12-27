@@ -27,6 +27,7 @@ h1{font-size:clamp(32px,5.4vw,52px)}h2{font-size:clamp(24px,3vw,32px);margin-bot
 .ring{flex:none;width:92px;height:92px}
 .big{font-size:40px}
 .tick{font-weight:600;white-space:nowrap}
+.bb{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;margin-left:4px;border-radius:4px;background:#f2b134;color:#1a1a1a;font-size:11px;font-weight:800;vertical-align:1px}.bb.out{background:var(--bad);color:#fff}
 button.t{all:unset;cursor:pointer;border-bottom:1.5px dotted currentColor;border-radius:2px}
 button.t:focus-visible,button:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
@@ -86,7 +87,7 @@ input.n{width:100%;min-width:160px;padding:6px 8px;border-radius:8px;border:1.5p
 
 <section class="band"><div class="wrap">
   <h2>The three lists</h2>
-  <p class="soft">Each stock gets a score out of 100 for three time frames. Longer frames weigh <button class="t" data-term="moat">moat</button> and <button class="t" data-term="survivor">survivor</button> more. <span class="dot" style="background:var(--good)"></span>/<span class="dot" style="background:var(--bad)"></span> = <button class="t" data-term="trend">analyst trend</button>, ▲▼ = places moved since yesterday. Green circle = days ranked #1 in that list.</p>
+  <p class="soft">Each stock gets a score out of 100 for three time frames. Longer frames weigh <button class="t" data-term="moat">moat</button> and <button class="t" data-term="survivor">survivor</button> more. <span class="dot" style="background:var(--good)"></span>/<span class="dot" style="background:var(--bad)"></span> = <button class="t" data-term="trend">analyst trend</button>, ▲▼ = places moved since yesterday. Green circle = days ranked #1 in that list. <span class="bb">B</span> = <button class="t" data-term="buffett">Buffett metric</button> scored by you.</p>
   <div class="tabs" role="tablist" id="tabs"></div>
   <div class="card" id="bars"></div>
 </div></section>
@@ -205,6 +206,7 @@ const G = {
   oof: ['Out of favour', 'A stock with a solid moat (55+), at least 25% below its high, with sales still growing 15%+ a year. It is a list to look at closely, not a buy list: the fall may be a crowd overreaction, or a real problem spotted early.'],
   trap: ['Value trap', 'A stock that looks cheap but stays cheap or gets cheaper, because the business really is getting worse. Before liking a fallen stock, ask why it fell.'],
   picks: ['Were our picks good?', 'Every stock in any list\u2019s top 5 on a day is a pick. A week, a month and six months later we check: did its price beat the average of all 20 over the same time? Good = yes, poor = no. This is how we learn whether the scores work.'],
+  buffett: ['Buffett metric (B)', 'Your own answers, 1 to 5, to five questions the numbers can\u2019t see: do I understand how it makes money, are the leaders honest, do they spend money wisely, do they deliver, do good people stay. Turned into 0\u2013100 and worth a fixed 10% of every list. A gold B marks a stock you have scored; a red B means you scored understanding 1 or 2, outside your circle of competence. Unscored stocks sit at 50.'],
   winners: ['Top 3 winners so far', 'A running scoreboard. Every day, in each of the three lists, #1 earns 3 points, #2 earns 2 and #3 earns 1. Points add up over all days, so it rewards stocks that stay on top, not one-day jumps. Ties go to the higher average score today.'],
   movers: ['Movers this week', 'The biggest rises and falls in score over the last 7 days of reports. It shows change, so you see more than the same top three every day.'],
   back: ['Back to high', 'The share-price gain if a stock simply returned to its old high. A 50% fall needs a 100% rise to get back. Room to recover, not a forecast: old highs are sometimes never reached again.'],
@@ -259,6 +261,7 @@ function showStock(tk) {
 const ring = (v) => { const c = 2 * Math.PI * 38, o = c * (1 - v / 100);
   return '<svg class="ring" viewBox="0 0 92 92"><circle cx="46" cy="46" r="38" fill="none" stroke="currentColor" stroke-opacity=".15" stroke-width="9"/><circle cx="46" cy="46" r="38" fill="none" stroke="#ff2e7e" stroke-width="9" stroke-linecap="round" stroke-dasharray="' + c + '" stroke-dashoffset="' + o + '" transform="rotate(-90 46 46)"/><text x="46" y="53" text-anchor="middle" style="font:600 22px Space Grotesk,sans-serif;fill:currentColor">' + v + '</text></svg>'; };
 
+const BB = (r) => r && r.buffett_set ? '<span class="bb' + (r.outside_circle ? ' out' : '') + '" title="Buffett metric ' + r.buffett + (r.outside_circle ? ' · outside your circle' : '') + '">B</span>' : '';
 Promise.all(['scores', 'history', 'watch'].map((n) => fetch('data/' + n + '.json').then((r) => r.json()))).then(([sc, hist, wa]) => {
   const rows = sc.rows, watch = (wa && wa.rows) || [];
   const by = {}; rows.forEach((r) => { by[r.ticker] = r; r.mixed = Math.round(0.6 * (r.score_1y + r.score_5y + r.score_10y) / 3 + 0.2 * r.moat + 0.2 * r.survivor); });
@@ -283,7 +286,7 @@ Promise.all(['scores', 'history', 'watch'].map((n) => fetch('data/' + n + '.json
       rows.slice().sort((a, b) => b[k] - a[k]).map((r, n) => {
         const p = prevRank[r.ticker + hz], m = p ? p - (n + 1) : 0;
         const f1 = firsts[r.ticker + hz] || 0;
-        return '<div class="row lr" data-tk="' + esc(r.ticker) + '"><span class="soft">' + (n + 1) + '</span><span class="circ' + (f1 ? ' on' : '') + '" title="days at #1">' + f1 + '</span><span class="tick">' + esc(r.ticker) + (r.trend ? '<span class="dot" style="background:var(--' + (r.trend > 0 ? 'good' : 'bad') + ')"></span>' : '') + '</span>' +
+        return '<div class="row lr" data-tk="' + esc(r.ticker) + '"><span class="soft">' + (n + 1) + '</span><span class="circ' + (f1 ? ' on' : '') + '" title="days at #1">' + f1 + '</span><span class="tick">' + esc(r.ticker) + BB(r) + (r.trend ? '<span class="dot" style="background:var(--' + (r.trend > 0 ? 'good' : 'bad') + ')"></span>' : '') + '</span>' +
           '<div class="bar"><i style="width:' + r[k] + '%;background:' + col(r[k]) + '"></i></div><span class="num">' + r[k] + '</span>' +
           '<span class="mv" style="color:var(--' + (m > 0 ? 'good' : 'bad') + ')">' + (m > 0 ? '▲' + m : m < 0 ? '▼' + (-m) : '') + '</span></div>';
       }).join('');
@@ -389,8 +392,8 @@ Promise.all(['scores', 'history', 'watch'].map((n) => fetch('data/' + n + '.json
     tl.map((x) => '<tr data-tk="' + esc(x.t) + '" style="cursor:pointer"><td class="tick">' + esc(x.t) + '</td>' + x.c.map((v) => '<td>' + (v || '') + '</td>').join('') + '</tr>').join('');
 
   // full breakdown
-  $('full').innerHTML = '<tr><th>Stock</th><th>1-yr</th><th>5-yr</th><th>10-yr</th><th>Price $</th><th>Target $</th><th>Upside</th><th>From high</th><th>P/E</th><th>Growth</th><th>Moat</th><th>Survivor</th><th>Safety</th><th style="text-align:left">Main risk</th></tr>' +
-    rows.slice().sort((a, b) => b.score_1y - a.score_1y).map((r) => '<tr data-tk="' + esc(r.ticker) + '" style="cursor:pointer"><td class="tick">' + esc(r.ticker) + '</td>' +
+  $('full').innerHTML = '<tr><th>Stock</th><th>1-yr</th><th>5-yr</th><th>10-yr</th><th>Price $</th><th>Target $</th><th>Upside</th><th>From high</th><th>P/E</th><th>Growth</th><th>Moat</th><th>Survivor</th><th>Safety</th><th>Buffett</th><th style="text-align:left">Main risk</th></tr>' +
+    rows.slice().sort((a, b) => b.score_1y - a.score_1y).map((r) => '<tr data-tk="' + esc(r.ticker) + '" style="cursor:pointer"><td class="tick">' + esc(r.ticker) + BB(r) + '</td>' +
       ['score_1y', 'score_5y', 'score_10y'].map((k) => '<td style="color:' + col(r[k]) + ';font-weight:600">' + r[k] + '</td>').join('') +
       '<td>' + esc(r.price) + '</td><td>' + esc(r.target) + '</td><td>' + (r.upside >= 0 ? '+' : '') + esc(r.upside) + '%</td><td>' + (r.down_from_high == null ? '–' : esc(r.down_from_high) + '%') + '</td><td>' + (r.pe == null ? '–' : esc(r.pe)) + '</td><td>' + esc(r.growth) + '%</td><td>' + r.moat + '</td><td>' + r.survivor + '</td><td>' + r.safety + '</td><td class="note">' + esc(r.risk_note) + '</td></tr>').join('');
 
@@ -412,7 +415,7 @@ Promise.all(['scores', 'history', 'watch'].map((n) => fetch('data/' + n + '.json
     return w.slice(0, 3).join(' · '); };
   const SL = rows.slice().sort((a, b) => b.conv - a.conv).slice(0, 5);
   $('short').innerHTML = SL.map((r, i) => '<div data-tk="' + esc(r.ticker) + '" style="display:grid;grid-template-columns:40px 1fr 56px;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer">' +
-    '<span class="big" style="font-size:28px;color:var(--soft)">' + (i + 1) + '</span><div><div><span class="tick" style="font-size:18px">' + esc(r.ticker) + '</span> <span class="soft">' + esc(r.name) + '</span></div><div class="soft" style="font-size:14px">' + esc(why(r)) + '</div>' +
+    '<span class="big" style="font-size:28px;color:var(--soft)">' + (i + 1) + '</span><div><div><span class="tick" style="font-size:18px">' + esc(r.ticker) + BB(r) + '</span> <span class="soft">' + esc(r.name) + '</span></div><div class="soft" style="font-size:14px">' + esc(why(r)) + '</div>' +
     '<div class="soft" style="font-size:13px">Watch: ' + esc(r.risk_note) + '</div></div><div style="text-align:center"><div class="num" style="font-size:22px;text-align:center;color:' + col(r.conv) + '">' + r.conv + '</div><div class="soft" style="font-size:11px">conviction</div></div></div>').join('') +
     '<p class="soft" style="font-size:13px;margin:10px 0 0">Conviction = 50% all-rounder, 30% steadiness, 20% safety. A list to study, not a buy order.</p>';
   const TW = new Set(['TSM', 'NVDA', 'AVGO', 'AMD', 'AAPL', 'MRVL', 'ASML', 'ARM', 'ANET']);

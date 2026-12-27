@@ -5,6 +5,11 @@
    "date": "2026-12-23",
    "version": 1,
    "change": "Model v1 recorded as the live model and the frozen baseline. Learning starts collecting outcomes."
+  },
+  {
+   "date": "2026-12-27",
+   "version": 2,
+   "change": "Owner decision: added the Buffett metric (owner's answers on understanding and management) at a fixed 10% of every list; other weights scaled by 0.9. Unscored stocks sit at 50, so rankings barely move until scores are entered."
   }
  ]
 }

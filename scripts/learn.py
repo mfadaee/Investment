@@ -29,7 +29,7 @@ MOAT_FLOOR = {"score_1y": 0.2, "score_5y": 0.25, "score_10y": 0.3}
 H = [("1 week", 7), ("1 month", 30), ("3 months", 91), ("6 months", 182), ("1 year", 365)]
 LISTS = {"score_1y": "1-year", "score_5y": "5-year", "score_10y": "10-year"}
 LEARN_H = {"score_1y": "1 month", "score_5y": "3 months", "score_10y": "6 months"}
-FACTORS = ["upside_score", "value_score", "growth_score", "safety", "moat", "survivor", "trend", "down_from_high"]
+FACTORS = ["upside_score", "value_score", "growth_score", "safety", "moat", "survivor", "trend", "down_from_high", "buffett"]
 
 D = lambda s: dt.date.fromisoformat(s)
 price = {}
@@ -89,7 +89,7 @@ fby = {}
 for r in fc: fby.setdefault(r["date"], {})[r["ticker"]] = r
 
 def model_score(m, row, L):
-    f = dict(row); sh = m.get("upside_shrink", 1.0)
+    f = dict(row); f.setdefault("buffett", 50); sh = m.get("upside_shrink", 1.0)
     f["upside_score"] = clampu((row.get("upside") or 0) * sh / 80) * 100
     v = sum(w * (f.get(k) or 0) for k, w in m["lists"][L].items()) + m.get("trend_points", {}).get(L, 0) * (row.get("trend") or 0)
     return max(0, min(100, v))
@@ -138,6 +138,7 @@ out["analyst"] = {"days": len({d for d in fdates if later(d, 30)}), "implied_mon
 def tweak(m):
     new = json.loads(json.dumps(m)); why = []
     for L, ws in new["lists"].items():
+        fixed = {f: ws.pop(f) for f in ("buffett",) if f in ws}  # owner-set weights: learning never moves them
         ic = out["factor_ic"].get(LEARN_H[L], {})
         if not ic or min((ic.get(f, {}).get("days") or 0) for f in ws) < MIN_DATES: continue
         for f in ws:
@@ -148,7 +149,7 @@ def tweak(m):
             for f in ws: ws[f] = max(LO, min(HI, ws[f]))
             if "moat" in ws: ws["moat"] = max(MOAT_FLOOR[L], ws["moat"])
             s = sum(ws.values()); ws.update({f: w / s for f, w in ws.items()})
-        ws.update({f: round(w, 3) for f, w in ws.items()})
+        ws.update({f: round(w * (1 - sum(fixed.values())), 3) for f, w in ws.items()}); ws.update(fixed)
     a = out["analyst"]
     if a["ratio"] is not None and a["days"] >= MIN_DATES:
         tgt = max(0.3, min(1.0, a["ratio"])); old = new.get("upside_shrink", 1.0)

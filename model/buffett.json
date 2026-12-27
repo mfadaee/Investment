@@ -1,0 +1,12 @@
+{
+ "about": "Buffett metric: the owner's own 1-5 answers to five questions the numbers can't see (understand, honest, spends wisely, delivers, good people stay). Score = (sum - 5) / 20 * 100. Unscored stocks sit at the neutral 50. Numbers only: the owner's notes are never stored here. Never use confidential information.",
+ "questions": [
+  "understand",
+  "honest",
+  "spend",
+  "deliver",
+  "people"
+ ],
+ "neutral": 50,
+ "scores": {}
+}
