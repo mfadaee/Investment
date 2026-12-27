@@ -78,7 +78,7 @@ for title, key, hz, rk, rl in LISTS:
         ax.add_patch(Circle((1.15, cy), 0.19, fc=GREEN if n1 else "white", ec=GREEN if n1 else LINE, lw=1.2))
         ax.text(1.15, cy, str(n1), fontsize=10.5, color="white" if n1 else MUTED, ha="center", va="center", weight="bold")
         ax.text(1.5, cy, r["ticker"], fontsize=14, color=INK, weight="bold", va="center")
-        if r.get("buffett_set"):
+        if False and r.get("buffett_set"):  # owner asked for no B badge (27 Dec 2026)
             ax.add_patch(FancyBboxPatch((2.18, cy - 0.12), 0.24, 0.24, boxstyle="round,pad=0,rounding_size=0.05", fc=RED if r.get("outside_circle") else ("white" if r.get("buffett_by") == "claude" else "#f2b134"), ec="#f2b134", lw=1.3))
             ax.text(2.30, cy, "B", fontsize=9.5, color="white" if r.get("outside_circle") else INK, weight="bold", ha="center", va="center")
         tr = r.get("trend", 0)
@@ -103,7 +103,7 @@ y -= 0.5
 ax.text(0.5, y, "Green circle = days ranked #1 in that list.  Arrow = places up/down since yesterday.  Bars: green 75+, amber 50–74, red under 50.",
         fontsize=11, color=MUTED, va="top")
 y -= 0.4
-ax.text(0.5, y, "Small dot after a ticker: analysts raised (green) or cut (red) more price targets in the past 30 days.  B = your Buffett metric.",
+ax.text(0.5, y, "Small dot after a ticker: analysts raised (green) or cut (red) more price targets in the past 30 days.",
         fontsize=11, color=MUTED, va="top")
 y -= 0.4
 ax.text(0.5, y, "A screen, not financial advice. ANT is Anthropic, which makes Claude, the AI that makes this.",
