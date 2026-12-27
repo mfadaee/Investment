@@ -79,7 +79,7 @@ for title, key, hz, rk, rl in LISTS:
         ax.text(1.15, cy, str(n1), fontsize=10.5, color="white" if n1 else MUTED, ha="center", va="center", weight="bold")
         ax.text(1.5, cy, r["ticker"], fontsize=14, color=INK, weight="bold", va="center")
         if r.get("buffett_set"):
-            ax.add_patch(FancyBboxPatch((2.18, cy - 0.12), 0.24, 0.24, boxstyle="round,pad=0,rounding_size=0.05", fc=RED if r.get("outside_circle") else "#f2b134", ec="none"))
+            ax.add_patch(FancyBboxPatch((2.18, cy - 0.12), 0.24, 0.24, boxstyle="round,pad=0,rounding_size=0.05", fc=RED if r.get("outside_circle") else ("white" if r.get("buffett_by") == "claude" else "#f2b134"), ec="#f2b134", lw=1.3))
             ax.text(2.30, cy, "B", fontsize=9.5, color="white" if r.get("outside_circle") else INK, weight="bold", ha="center", va="center")
         tr = r.get("trend", 0)
         if tr:

@@ -119,7 +119,8 @@ if os.path.exists(_wp):
             "value_score":0 if x["pe"] is None else clamp((40-x["pe"])/30)*100,
             "growth_score":clamp(x["growth"]/60)*100,"safety":x["safety"],"moat":x["moat"],"survivor":x["survivor"],"buffett":(lambda o,pb,sh:o if pb is None else sh*o+(1-sh)*pb)(BUF.get(x["ticker"],{}).get("score",50),BPUB.get(x["ticker"],{}).get("score") if x["ticker"] in BUF else None,MW.get("buffett_blend",{}).get("owner_share",1.0))}
         x["buffett"]=round(_f["buffett"]); x["buffett_set"]=x["ticker"] in BUF
-        x["buffett_owner"]=BUF.get(x["ticker"],{}).get("score",50); x["buffett_public"]=BPUB.get(x["ticker"],{}).get("score",50)
+        x["buffett_by"]="owner" if BUF.get(x["ticker"],{}).get("source")=="owner" else ("claude" if x["ticker"] in BUF else None)
+        x["buffett_owner"]=BUF[x["ticker"]]["score"] if x["buffett_by"]=="owner" else None; x["buffett_public"]=BPUB.get(x["ticker"],{}).get("score",50)
         x["outside_circle"]=bool(BUF.get(x["ticker"],{}).get("understand",5)<=2)
         x["upside_score"]=round(_f["upside_score"])
         for k,ws in MW["lists"].items():

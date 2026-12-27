@@ -1,5 +1,5 @@
 {
- "about": "Buffett metric: the owner's own 1-5 answers to five questions the numbers can't see (understand, honest, spends wisely, delivers, good people stay). Score = (sum - 5) / 20 * 100. Unscored stocks sit at the neutral 50. Numbers only: the owner's notes are never stored here. Never use confidential information. 'public' holds Claude's own answers to the same questions from public news and filings only; it is not used in the scores, only measured by the engine against the owner's view.",
+ "about": "Buffett metric: the owner's own 1-5 answers to five questions the numbers can't see (understand, honest, spends wisely, delivers, good people stay). Score = (sum - 5) / 20 * 100. Unscored stocks sit at the neutral 50. Numbers only: the owner's notes are never stored here. Never use confidential information. 'public' holds Claude's own answers to the same questions from public news and filings only; it is not used in the scores, only measured by the engine against the owner's view. Stocks the owner asked Claude to score carry source 'claude-public' in 'scores' (shown with an outlined B). Anthropic (ANT) is left at 50 on purpose: Claude is made by Anthropic and can't judge it neutrally.",
  "questions": [
   "understand",
   "honest",
@@ -32,6 +32,281 @@
     "honest",
     "spend"
    ]
+  },
+  "AVGO": {
+   "understand": 4,
+   "honest": 4,
+   "spend": 4,
+   "deliver": 5,
+   "people": 3,
+   "score": 75,
+   "set_on": "2026-12-27",
+   "source": "claude-public",
+   "from_claude": [
+    "understand",
+    "honest",
+    "spend",
+    "deliver",
+    "people"
+   ]
+  },
+  "VRT": {
+   "understand": 4,
+   "honest": 3,
+   "spend": 4,
+   "deliver": 3,
+   "people": 4,
+   "score": 65,
+   "set_on": "2026-12-27",
+   "source": "claude-public",
+   "from_claude": [
+    "understand",
+    "honest",
+    "spend",
+    "deliver",
+    "people"
+   ]
+  },
+  "CRWV": {
+   "understand": 3,
+   "honest": 3,
+   "spend": 2,
+   "deliver": 3,
+   "people": 3,
+   "score": 45,
+   "set_on": "2026-12-27",
+   "source": "claude-public",
+   "from_claude": [
+    "understand",
+    "honest",
+    "spend",
+    "deliver",
+    "people"
+   ]
+  },
+  "MRVL": {
+   "understand": 4,
+   "honest": 3,
+   "spend": 2,
+   "deliver": 3,
+   "people": 3,
+   "score": 50,
+   "set_on": "2026-12-27",
+   "source": "claude-public",
+   "from_claude": [
+    "understand",
+    "honest",
+    "spend",
+    "deliver",
+    "people"
+   ]
+  },
+  "TSM": {
+   "understand": 5,
+   "honest": 5,
+   "spend": 5,
+   "deliver": 5,
+   "people": 4,
+   "score": 95,
+   "set_on": "2026-12-27",
+   "source": "claude-public",
+   "from_claude": [
+    "understand",
+    "honest",
+    "spend",
+    "deliver",
+    "people"
+   ]
+  },
+  "AMD": {
+   "understand": 5,
+   "honest": 4,
+   "spend": 4,
+   "deliver": 4,
+   "people": 4,
+   "score": 80,
+   "set_on": "2026-12-27",
+   "source": "claude-public",
+   "from_claude": [
+    "understand",
+    "honest",
+    "spend",
+    "deliver",
+    "people"
+   ]
+  },
+  "MU": {
+   "understand": 5,
+   "honest": 4,
+   "spend": 3,
+   "deliver": 4,
+   "people": 4,
+   "score": 75,
+   "set_on": "2026-12-27",
+   "source": "claude-public",
+   "from_claude": [
+    "understand",
+    "honest",
+    "spend",
+    "deliver",
+    "people"
+   ]
+  },
+  "ASML": {
+   "understand": 4,
+   "honest": 4,
+   "spend": 4,
+   "deliver": 4,
+   "people": 4,
+   "score": 75,
+   "set_on": "2026-12-27",
+   "source": "claude-public",
+   "from_claude": [
+    "understand",
+    "honest",
+    "spend",
+    "deliver",
+    "people"
+   ]
+  },
+  "ARM": {
+   "understand": 4,
+   "honest": 3,
+   "spend": 3,
+   "deliver": 4,
+   "people": 4,
+   "score": 65,
+   "set_on": "2026-12-27",
+   "source": "claude-public",
+   "from_claude": [
+    "understand",
+    "honest",
+    "spend",
+    "deliver",
+    "people"
+   ]
+  },
+  "MSFT": {
+   "understand": 5,
+   "honest": 4,
+   "spend": 4,
+   "deliver": 4,
+   "people": 4,
+   "score": 80,
+   "set_on": "2026-12-27",
+   "source": "claude-public",
+   "from_claude": [
+    "understand",
+    "honest",
+    "spend",
+    "deliver",
+    "people"
+   ]
+  },
+  "GOOGL": {
+   "understand": 5,
+   "honest": 4,
+   "spend": 4,
+   "deliver": 4,
+   "people": 4,
+   "score": 80,
+   "set_on": "2026-12-27",
+   "source": "claude-public",
+   "from_claude": [
+    "understand",
+    "honest",
+    "spend",
+    "deliver",
+    "people"
+   ]
+  },
+  "META": {
+   "understand": 5,
+   "honest": 2,
+   "spend": 2,
+   "deliver": 4,
+   "people": 3,
+   "score": 55,
+   "set_on": "2026-12-27",
+   "source": "claude-public",
+   "from_claude": [
+    "understand",
+    "honest",
+    "spend",
+    "deliver",
+    "people"
+   ]
+  },
+  "CRM": {
+   "understand": 4,
+   "honest": 3,
+   "spend": 3,
+   "deliver": 3,
+   "people": 3,
+   "score": 55,
+   "set_on": "2026-12-27",
+   "source": "claude-public",
+   "from_claude": [
+    "understand",
+    "honest",
+    "spend",
+    "deliver",
+    "people"
+   ]
+  },
+  "PLTR": {
+   "understand": 3,
+   "honest": 3,
+   "spend": 3,
+   "deliver": 4,
+   "people": 4,
+   "score": 60,
+   "set_on": "2026-12-27",
+   "source": "claude-public",
+   "from_claude": [
+    "understand",
+    "honest",
+    "spend",
+    "deliver",
+    "people"
+   ]
+  },
+  "AAPL": {
+   "understand": 5,
+   "honest": 4,
+   "spend": 4,
+   "deliver": 3,
+   "people": 4,
+   "score": 75,
+   "set_on": "2026-12-27",
+   "source": "claude-public",
+   "from_claude": [
+    "understand",
+    "honest",
+    "spend",
+    "deliver",
+    "people"
+   ]
+  },
+  "AMZN": {
+   "understand": 5,
+   "honest": 5,
+   "spend": 5,
+   "deliver": 5,
+   "people": 4,
+   "score": 95,
+   "set_on": "2026-12-27",
+   "source": "owner"
+  },
+  "ORCL": {
+   "understand": 5,
+   "honest": 4,
+   "spend": 2,
+   "deliver": 4,
+   "people": 1,
+   "score": 55,
+   "set_on": "2026-12-27",
+   "source": "owner"
   }
  },
  "public": {
@@ -52,6 +327,176 @@
    "deliver": 5,
    "people": 4,
    "score": 85,
+   "set_on": "2026-12-27",
+   "source": "claude-public"
+  },
+  "AVGO": {
+   "understand": 4,
+   "honest": 4,
+   "spend": 4,
+   "deliver": 5,
+   "people": 3,
+   "score": 75,
+   "set_on": "2026-12-27",
+   "source": "claude-public"
+  },
+  "VRT": {
+   "understand": 4,
+   "honest": 3,
+   "spend": 4,
+   "deliver": 3,
+   "people": 4,
+   "score": 65,
+   "set_on": "2026-12-27",
+   "source": "claude-public"
+  },
+  "CRWV": {
+   "understand": 3,
+   "honest": 3,
+   "spend": 2,
+   "deliver": 3,
+   "people": 3,
+   "score": 45,
+   "set_on": "2026-12-27",
+   "source": "claude-public"
+  },
+  "MRVL": {
+   "understand": 4,
+   "honest": 3,
+   "spend": 2,
+   "deliver": 3,
+   "people": 3,
+   "score": 50,
+   "set_on": "2026-12-27",
+   "source": "claude-public"
+  },
+  "TSM": {
+   "understand": 5,
+   "honest": 5,
+   "spend": 5,
+   "deliver": 5,
+   "people": 4,
+   "score": 95,
+   "set_on": "2026-12-27",
+   "source": "claude-public"
+  },
+  "AMD": {
+   "understand": 5,
+   "honest": 4,
+   "spend": 4,
+   "deliver": 4,
+   "people": 4,
+   "score": 80,
+   "set_on": "2026-12-27",
+   "source": "claude-public"
+  },
+  "MU": {
+   "understand": 5,
+   "honest": 4,
+   "spend": 3,
+   "deliver": 4,
+   "people": 4,
+   "score": 75,
+   "set_on": "2026-12-27",
+   "source": "claude-public"
+  },
+  "ASML": {
+   "understand": 4,
+   "honest": 4,
+   "spend": 4,
+   "deliver": 4,
+   "people": 4,
+   "score": 75,
+   "set_on": "2026-12-27",
+   "source": "claude-public"
+  },
+  "ARM": {
+   "understand": 4,
+   "honest": 3,
+   "spend": 3,
+   "deliver": 4,
+   "people": 4,
+   "score": 65,
+   "set_on": "2026-12-27",
+   "source": "claude-public"
+  },
+  "MSFT": {
+   "understand": 5,
+   "honest": 4,
+   "spend": 4,
+   "deliver": 4,
+   "people": 4,
+   "score": 80,
+   "set_on": "2026-12-27",
+   "source": "claude-public"
+  },
+  "GOOGL": {
+   "understand": 5,
+   "honest": 4,
+   "spend": 4,
+   "deliver": 4,
+   "people": 4,
+   "score": 80,
+   "set_on": "2026-12-27",
+   "source": "claude-public"
+  },
+  "META": {
+   "understand": 5,
+   "honest": 2,
+   "spend": 2,
+   "deliver": 4,
+   "people": 3,
+   "score": 55,
+   "set_on": "2026-12-27",
+   "source": "claude-public"
+  },
+  "CRM": {
+   "understand": 4,
+   "honest": 3,
+   "spend": 3,
+   "deliver": 3,
+   "people": 3,
+   "score": 55,
+   "set_on": "2026-12-27",
+   "source": "claude-public"
+  },
+  "PLTR": {
+   "understand": 3,
+   "honest": 3,
+   "spend": 3,
+   "deliver": 4,
+   "people": 4,
+   "score": 60,
+   "set_on": "2026-12-27",
+   "source": "claude-public"
+  },
+  "AAPL": {
+   "understand": 5,
+   "honest": 4,
+   "spend": 4,
+   "deliver": 3,
+   "people": 4,
+   "score": 75,
+   "set_on": "2026-12-27",
+   "source": "claude-public"
+  },
+  "AMZN": {
+   "understand": 5,
+   "honest": 4,
+   "spend": 3,
+   "deliver": 4,
+   "people": 3,
+   "score": 70,
+   "set_on": "2026-12-27",
+   "source": "claude-public"
+  },
+  "ORCL": {
+   "understand": 5,
+   "honest": 3,
+   "spend": 2,
+   "deliver": 3,
+   "people": 3,
+   "score": 55,
    "set_on": "2026-12-27",
    "source": "claude-public"
   }

@@ -27,7 +27,7 @@ h1{font-size:clamp(32px,5.4vw,52px)}h2{font-size:clamp(24px,3vw,32px);margin-bot
 .ring{flex:none;width:92px;height:92px}
 .big{font-size:40px}
 .tick{font-weight:600;white-space:nowrap}
-.bb{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;margin-left:4px;border-radius:4px;background:#f2b134;color:#1a1a1a;font-size:11px;font-weight:800;vertical-align:1px}.bb.out{background:var(--bad);color:#fff}
+.bb{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;margin-left:4px;border-radius:4px;background:#f2b134;color:#1a1a1a;font-size:11px;font-weight:800;vertical-align:1px}.bb.out{background:var(--bad);color:#fff}.bb.cl{background:transparent;border:1.5px solid #f2b134;color:#b07d10}
 button.t{all:unset;cursor:pointer;border-bottom:1.5px dotted currentColor;border-radius:2px}
 button.t:focus-visible,button:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
@@ -206,7 +206,7 @@ const G = {
   oof: ['Out of favour', 'A stock with a solid moat (55+), at least 25% below its high, with sales still growing 15%+ a year. It is a list to look at closely, not a buy list: the fall may be a crowd overreaction, or a real problem spotted early.'],
   trap: ['Value trap', 'A stock that looks cheap but stays cheap or gets cheaper, because the business really is getting worse. Before liking a fallen stock, ask why it fell.'],
   picks: ['Were our picks good?', 'Every stock in any list\u2019s top 5 on a day is a pick. A week, a month and six months later we check: did its price beat the average of all 20 over the same time? Good = yes, poor = no. This is how we learn whether the scores work.'],
-  buffett: ['Buffett metric (B)', 'Your own answers, 1 to 5, to five questions the numbers can\u2019t see: do I understand how it makes money, are the leaders honest, do they spend money wisely, do they deliver, do good people stay. Turned into 0\u2013100 and worth a fixed 10% of every list. A gold B marks a stock you have scored; a red B means you scored understanding 1 or 2, outside your circle of competence. Unscored stocks sit at 50.'],
+  buffett: ['Buffett metric (B)', 'Your own answers, 1 to 5, to five questions the numbers can\u2019t see: do I understand how it makes money, are the leaders honest, do they spend money wisely, do they deliver, do good people stay. Turned into 0\u2013100 and worth a fixed 10% of every list. A gold B marks a stock you have scored; an outlined B one you asked Claude to score from public evidence; a red B means you scored understanding 1 or 2, outside your circle of competence. Unscored stocks sit at 50.'],
   winners: ['Top 3 winners so far', 'A running scoreboard. Every day, in each of the three lists, #1 earns 3 points, #2 earns 2 and #3 earns 1. Points add up over all days, so it rewards stocks that stay on top, not one-day jumps. Ties go to the higher average score today.'],
   movers: ['Movers this week', 'The biggest rises and falls in score over the last 7 days of reports. It shows change, so you see more than the same top three every day.'],
   back: ['Back to high', 'The share-price gain if a stock simply returned to its old high. A 50% fall needs a 100% rise to get back. Room to recover, not a forecast: old highs are sometimes never reached again.'],
@@ -261,7 +261,7 @@ function showStock(tk) {
 const ring = (v) => { const c = 2 * Math.PI * 38, o = c * (1 - v / 100);
   return '<svg class="ring" viewBox="0 0 92 92"><circle cx="46" cy="46" r="38" fill="none" stroke="currentColor" stroke-opacity=".15" stroke-width="9"/><circle cx="46" cy="46" r="38" fill="none" stroke="#ff2e7e" stroke-width="9" stroke-linecap="round" stroke-dasharray="' + c + '" stroke-dashoffset="' + o + '" transform="rotate(-90 46 46)"/><text x="46" y="53" text-anchor="middle" style="font:600 22px Space Grotesk,sans-serif;fill:currentColor">' + v + '</text></svg>'; };
 
-const BB = (r) => r && r.buffett_set ? '<span class="bb' + (r.outside_circle ? ' out' : '') + '" title="Buffett metric ' + r.buffett + (r.outside_circle ? ' · outside your circle' : '') + '">B</span>' : '';
+const BB = (r) => r && r.buffett_set ? '<span class="bb' + (r.outside_circle ? ' out' : r.buffett_by === 'claude' ? ' cl' : '') + '" title="Buffett metric ' + r.buffett + (r.buffett_by === 'claude' ? ' · scored by Claude from public evidence' : '') + (r.outside_circle ? ' · outside your circle' : '') + '">B</span>' : '';
 Promise.all(['scores', 'history', 'watch'].map((n) => fetch('data/' + n + '.json').then((r) => r.json()))).then(([sc, hist, wa]) => {
   const rows = sc.rows, watch = (wa && wa.rows) || [];
   const by = {}; rows.forEach((r) => { by[r.ticker] = r; r.mixed = Math.round(0.6 * (r.score_1y + r.score_5y + r.score_10y) / 3 + 0.2 * r.moat + 0.2 * r.survivor); });
