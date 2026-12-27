@@ -48,6 +48,7 @@ RISK={"NVDA":(35,"SEC probe, CEO change; chip-export bill passed Congress; S&P c
 # history; watch.json shows each one's scores and the rank it would have if added to each list (out of 21).
 W=[
 ('IREN', 'IREN', 12.34, 'Dec 22', 48.15, None, 'loss-making FY27', 100, 'FY28 revenue est. +211%; score capped'),
+('SPCX', 'SpaceX', 155.15, 'Dec 24', 254.10, 50.06, 'forward P/E (StockAnalysis)', 100, 'TTM revenue up 129%; score capped'),
 ]
 rows=[]
 # Moat score 0-100: how hard the business is to copy (Buffett-style). Judgment, reason shown.
@@ -86,12 +87,12 @@ ROLE={"AAPL":"User","META":"User","CRM":"User","PLTR":"User","MSFT":"Both","GOOG
 "NVDA":"Builder","AMD":"Builder","AVGO":"Builder","TSM":"Builder","MU":"Builder","ASML":"Builder","ARM":"Builder",
 "MRVL":"Builder","ANET":"Builder","VRT":"Builder","CRWV":"Builder","ORCL":"Builder"}
 RADJ={"User":5,"Both":0,"Builder":-5}
-RISK.update({"IREN":(25,"Loss-making; shares down 83% from high; big build-out to fund")})
-MOAT.update({"IREN":(25,"Some: owns grid-connected power sites")})
-DD.update({"IREN":(-83,"52-wk high $70.71")})
-TREND.update({"IREN":(-1,"0 target raises, 2 cuts in 30 days")})
-SURV.update({"IREN":(30,"Owns power and land; loss-making, heavy spending")})
-ROLE.update({"IREN":"Builder"})
+RISK.update({"SPCX":(45,"Loss-making after AI spending; Musk holds ~82% of votes; rich valuation"),"IREN":(25,"Loss-making; shares down 83% from high; big build-out to fund")})
+MOAT.update({"SPCX":(85,"Wide: cheapest reusable launch, Starlink network"),"IREN":(25,"Some: owns grid-connected power sites")})
+DD.update({"SPCX":(-31,"52-wk high $225.64"),"IREN":(-83,"52-wk high $70.71")})
+TREND.update({"SPCX":(0,"not yet counted"),"IREN":(-1,"0 target raises, 2 cuts in 30 days")})
+SURV.update({"SPCX":(60,"Launch and Starlink cash flows; heavy spending, one controlling owner"),"IREN":(30,"Owns power and land; loss-making, heavy spending")})
+ROLE.update({"SPCX":"Both","IREN":"Builder"})
 for t,n,p,d,tg,pe,pen,g,gn in S+W:
     up=(tg/p-1)*100
     us=clamp(up/80)*100
