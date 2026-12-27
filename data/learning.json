@@ -308,6 +308,10 @@
    "buffett_public": {
     "ic": null,
     "days": 0
+   },
+   "buffett_owner": {
+    "ic": null,
+    "days": 0
    }
   },
   "1 month": {
@@ -348,6 +352,10 @@
     "days": 0
    },
    "buffett_public": {
+    "ic": null,
+    "days": 0
+   },
+   "buffett_owner": {
     "ic": null,
     "days": 0
    }
@@ -392,6 +400,10 @@
    "buffett_public": {
     "ic": null,
     "days": 0
+   },
+   "buffett_owner": {
+    "ic": null,
+    "days": 0
    }
   },
   "6 months": {
@@ -434,6 +446,10 @@
    "buffett_public": {
     "ic": null,
     "days": 0
+   },
+   "buffett_owner": {
+    "ic": null,
+    "days": 0
    }
   },
   "1 year": {
@@ -474,6 +490,10 @@
     "days": 0
    },
    "buffett_public": {
+    "ic": null,
+    "days": 0
+   },
+   "buffett_owner": {
     "ic": null,
     "days": 0
    }
@@ -520,7 +540,13 @@
     "score_10y": 0
    },
    "upside_shrink": 1.0,
-   "note": "Live model. Factor weights per list sum to 1. trend_points adds or subtracts points for the analyst target trend. upside_shrink scales analyst upside before scoring (learned from how optimistic targets prove to be). buffett = the owner's Buffett metric, fixed at 10% by the owner (learning never changes it). buffett_public (Claude's public-evidence answers) is measured only."
+   "note": "Live model. Factor weights per list sum to 1. trend_points adds or subtracts points for the analyst target trend. upside_shrink scales analyst upside before scoring (learned from how optimistic targets prove to be). buffett = the owner's Buffett metric, fixed at 10% by the owner (learning never changes it). buffett_public (Claude's public-evidence answers) is measured only.",
+   "buffett_blend": {
+    "owner_share": 1.0,
+    "min": 0.2,
+    "max": 1.0,
+    "step": 0.1
+   }
   },
   "baseline": {
    "version": 1,

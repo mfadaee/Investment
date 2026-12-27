@@ -18,6 +18,20 @@
    "score": 80,
    "set_on": "2026-12-27",
    "source": "owner"
+  },
+  "ANET": {
+   "understand": 5,
+   "honest": 4,
+   "spend": 4,
+   "deliver": 4,
+   "people": 4,
+   "score": 80,
+   "set_on": "2026-12-27",
+   "source": "owner",
+   "from_claude": [
+    "honest",
+    "spend"
+   ]
   }
  },
  "public": {
@@ -28,6 +42,16 @@
    "deliver": 4,
    "people": 4,
    "score": 65,
+   "set_on": "2026-12-27",
+   "source": "claude-public"
+  },
+  "ANET": {
+   "understand": 5,
+   "honest": 4,
+   "spend": 4,
+   "deliver": 5,
+   "people": 4,
+   "score": 85,
    "set_on": "2026-12-27",
    "source": "claude-public"
   }

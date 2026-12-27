@@ -29,7 +29,7 @@ MOAT_FLOOR = {"score_1y": 0.2, "score_5y": 0.25, "score_10y": 0.3}
 H = [("1 week", 7), ("1 month", 30), ("3 months", 91), ("6 months", 182), ("1 year", 365)]
 LISTS = {"score_1y": "1-year", "score_5y": "5-year", "score_10y": "10-year"}
 LEARN_H = {"score_1y": "1 month", "score_5y": "3 months", "score_10y": "6 months"}
-FACTORS = ["upside_score", "value_score", "growth_score", "safety", "moat", "survivor", "trend", "down_from_high", "buffett", "buffett_public"]
+FACTORS = ["upside_score", "value_score", "growth_score", "safety", "moat", "survivor", "trend", "down_from_high", "buffett", "buffett_public", "buffett_owner"]
 
 D = lambda s: dt.date.fromisoformat(s)
 price = {}
@@ -150,6 +150,13 @@ def tweak(m):
             if "moat" in ws: ws["moat"] = max(MOAT_FLOOR[L], ws["moat"])
             s = sum(ws.values()); ws.update({f: w / s for f, w in ws.items()})
         ws.update({f: round(w * (1 - sum(fixed.values())), 3) for f, w in ws.items()}); ws.update(fixed)
+    # Buffett metric: shift trust between the owner's inside view and Claude's public view, by which one predicted better
+    bb = new.get("buffett_blend")
+    ic3 = out["factor_ic"].get("3 months", {})
+    io, ip = ic3.get("buffett_owner", {}), ic3.get("buffett_public", {})
+    if bb and min(io.get("days") or 0, ip.get("days") or 0) >= MIN_DATES and io.get("ic") is not None and ip.get("ic") is not None and abs(io["ic"] - ip["ic"]) >= 0.05:
+        old = bb["owner_share"]; bb["owner_share"] = round(max(bb["min"], min(bb["max"], old + bb["step"] * (1 if io["ic"] > ip["ic"] else -1))), 2)
+        if bb["owner_share"] != old: why.append(f"Buffett blend owner share {old} -> {bb['owner_share']} (owner IC {io['ic']} vs public IC {ip['ic']})")
     a = out["analyst"]
     if a["ratio"] is not None and a["days"] >= MIN_DATES:
         tgt = max(0.3, min(1.0, a["ratio"])); old = new.get("upside_shrink", 1.0)
