@@ -1,0 +1,38 @@
+{
+"as_of": "2026-12-27",
+"seal_ok": true,
+"seal_changed": [],
+"days": 9,
+"by_horizon": {
+"1w": {
+"name": "1 week",
+"series": [],
+"good": 9,
+"poor": 6
+},
+"1m": {
+"name": "1 month",
+"series": [],
+"good": 0,
+"poor": 0
+},
+"3m": {
+"name": "3 months",
+"series": [],
+"good": 0,
+"poor": 0
+},
+"6m": {
+"name": "6 months",
+"series": [],
+"good": 0,
+"poor": 0
+},
+"1y": {
+"name": "1 year",
+"series": [],
+"good": 0,
+"poor": 0
+}
+}
+}

@@ -1,0 +1,56 @@
+[
+{
+"date": "2026-12-19",
+"sha256": "a37f2aa1a5c7cd3a368f1baf491f2188d6224e97ce25f662ad8cebf019825043",
+"prev_full": "genesis",
+"sealed_on": "2026-12-27"
+},
+{
+"date": "2026-12-20",
+"sha256": "f6e3c246592e5ca58ab30113802b211922380695c3c0a15bff860a12add84dfb",
+"prev_full": "a37f2aa1a5c7cd3a368f1baf491f2188d6224e97ce25f662ad8cebf019825043",
+"sealed_on": "2026-12-27"
+},
+{
+"date": "2026-12-21",
+"sha256": "a14c1e170da1f04f9aa41f1399bad2cf413c90e6af59509d7afa9a2bc87640c6",
+"prev_full": "f6e3c246592e5ca58ab30113802b211922380695c3c0a15bff860a12add84dfb",
+"sealed_on": "2026-12-27"
+},
+{
+"date": "2026-12-22",
+"sha256": "b71485c6883bf6ee25c909f9264901480f45866d019fd7512475e53429d9bdbe",
+"prev_full": "a14c1e170da1f04f9aa41f1399bad2cf413c90e6af59509d7afa9a2bc87640c6",
+"sealed_on": "2026-12-27"
+},
+{
+"date": "2026-12-23",
+"sha256": "fca3ff9117efc354be2b4ad1cb184b30510f9b36de01c7d7ecc9eedf6e88601d",
+"prev_full": "b71485c6883bf6ee25c909f9264901480f45866d019fd7512475e53429d9bdbe",
+"sealed_on": "2026-12-27"
+},
+{
+"date": "2026-12-24",
+"sha256": "816bab63821656ff3bd747cbd994d7e6b9b289a491ee1642f7f58558ce86b582",
+"prev_full": "fca3ff9117efc354be2b4ad1cb184b30510f9b36de01c7d7ecc9eedf6e88601d",
+"sealed_on": "2026-12-27"
+},
+{
+"date": "2026-12-25",
+"sha256": "dc28d921e6a376f972d736569c0e898608751ab2fda199a37c101ee785cb16ca",
+"prev_full": "816bab63821656ff3bd747cbd994d7e6b9b289a491ee1642f7f58558ce86b582",
+"sealed_on": "2026-12-27"
+},
+{
+"date": "2026-12-26",
+"sha256": "fc690712fc8e51030a8dd5185800055de58abbc11e60c42d762a54bde7becb0f",
+"prev_full": "dc28d921e6a376f972d736569c0e898608751ab2fda199a37c101ee785cb16ca",
+"sealed_on": "2026-12-27"
+},
+{
+"date": "2026-12-27",
+"sha256": "8a5aa1f0d6b655418fde6a8cad42dd6616edbdcf67000971136726aa41785630",
+"prev_full": "fc690712fc8e51030a8dd5185800055de58abbc11e60c42d762a54bde7becb0f",
+"sealed_on": "2026-12-27"
+}
+]

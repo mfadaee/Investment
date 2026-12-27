@@ -1,0 +1,19 @@
+{
+ "as_of": "2026-12-27",
+ "prior_n": 200,
+ "b": {
+  "1w": 1.0,
+  "1m": 1.0,
+  "3m": 1.0,
+  "6m": 1.0,
+  "1y": 1.0
+ },
+ "observations": {
+  "1w": 0,
+  "1m": 0,
+  "3m": 0,
+  "6m": 0,
+  "1y": 0
+ },
+ "meaning": "b = how much of the analyst-implied return actually showed up. 1 = analysts right on average, 0.5 = half of it."
+}

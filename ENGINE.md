@@ -63,3 +63,14 @@ In the email, the website and the dashboard, the Neocloud watch list (CoreWeave 
 - price change since the previous day in green (up) or red (down),
 - a green or red analyst-trend dot next to the ticker (none when trend is 0).
 Previous-day values come from data/watch_history.json (written by scripts/record.py) and, for CoreWeave, from data/history.json. This is the one change to the email format the owner asked for; keep the rest of the email exactly as it is.
+
+## Vintage: the self-improving engine (owner request, 27 Dec 2026)
+The engine is named **Vintage**: like wine, its value is its age. Each model version is a vintage (v1 = 23 Dec 2026).
+Permanent record (never delete or rewrite past rows):
+- data/history.json and data/forecasts.json are append-only. data/seal.json seals each day once with a SHA-256 fingerprint chained to the day before; scripts/ledger.py re-checks every sealed day and reports any change.
+- data/ledger.csv / ledger.json: one row per day x list x stock: vintage, rank, score, price, analyst upside, and for 1 week, 1 month, 3 months, 6 months and 1 year: actual return, return vs the 20, Good/Poor, expected return and the miss.
+- data/accuracy.json: per forecast day, the average miss of raw analyst-implied returns vs the engine's corrected ones, and the hit rate of picks. The aim is that the corrected miss is lower than the raw one and trends down.
+- model/calibration.json: the correction b per check length, learned daily by shrinkage regression (prior b = 1 worth 200 checks), walk-forward (each forecast uses only what was known on its date).
+- model/journal.json: the engine's notebook, one self-review per day (what came due, best and worst pick, correction changes, seal problems).
+Daily: scripts/record.py, then scripts/ledger.py, then scripts/learn.py.
+A separate scheduled task, "Vintage: self-improving engine", runs after the daily update. It heals gaps (copies any day missing from the repo out of the dashboard artifact's history), rebuilds the ledger, runs the learning, studies what went wrong or right, and writes the notebook. It may improve the maths (new diagnostics, better calibration), but only under the brakes above: never change weights.json by hand, never edit past forecasts, test changes on past data walk-forward before using them, and log every change in model/changelog.json.
