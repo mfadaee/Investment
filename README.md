@@ -1,12 +1,12 @@
 # Moat Watch
 
-A daily screen of 20 tech and AI stocks for a long-term investor, plus a small neocloud watch list.
+A daily screen of 20 tech and AI stocks for a long-term investor, plus a small watch list.
 It is a screening tool, not financial advice.
 
 - `index.html`: the page. It reads the three files in `data/`.
 - `data/scores.json`: today's scores, plus the scoring code and input notes behind them.
 - `data/history.json`: every day's ranks, scores and prices. Days are only ever added, never dropped.
-- `data/watch.json`: the neocloud watch list (IREN).
+- `data/watch.json`: the watch list (IREN, SpaceX, Coca-Cola, Equinix).
 - `scripts/score.py`: the exact scoring rules. Run it in a separate folder, because it writes a one-day `history.json`.
 - `scripts/snapshot.py`: draws the daily picture (needs matplotlib).
 

@@ -181,8 +181,8 @@ input.n{width:100%;min-width:160px;padding:6px 8px;border-radius:8px;border:1.5p
 </div></section>
 
 <section class="band"><div class="wrap">
-  <h2><button class="t" data-term="neocloud">Watch list</button></h2>
-  <p class="soft">Stocks outside the 20 that we follow (GPU clouds and SpaceX), scored the same way. "#N" is where each would rank among the 20 (out of 21). ▲▼ = places moved since yesterday, <span class="dot" style="background:var(--good)"></span>/<span class="dot" style="background:var(--bad)"></span> = <button class="t" data-term="trend">analyst trend</button>.</p>
+  <h2><button class="t" data-term="watch">Watch list</button></h2>
+  <p class="soft">Stocks outside the 20 that we follow (<button class="t" data-term="neocloud">GPU clouds</button>, SpaceX, Coca-Cola and Equinix), scored the same way. "#N" is where each would rank among the 20 (out of 21). ▲▼ = places moved since yesterday, <span class="dot" style="background:var(--good)"></span>/<span class="dot" style="background:var(--bad)"></span> = <button class="t" data-term="trend">analyst trend</button>.</p>
   <div class="card scroll"><table class="stack" id="neo"></table></div>
 </div></section>
 
@@ -217,6 +217,7 @@ const G = {
   ledger: ['The Vintage ledger', 'A permanent table of every forecast: the date, the model version (vintage), each stock\u2019s rank, score, price and expected return, and, as each check comes due, the actual return, whether it beat the average of all 20 (Good) or not (Poor), and the size of the miss. Each day is sealed with a digital fingerprint chained to the day before, so any later edit to a past forecast would show.'],
   engine: ['Vintage, the self-improving engine', 'Every day the engine saves its forecast (each stock\u2019s ingredients and scores). As weeks pass it checks what prices really did, scores itself, and learns which ingredients predict best. Changes are small, tried in the shadow for a month first, and kept only if they beat the current recipe on days they had not seen. A frozen v1 baseline shows whether learning helped at all. It can still be wrong: markets are noisy.'],
   ic: ['Rank IC', 'Rank correlation between an ingredient on a day and the returns that followed. +1 = it ranked stocks perfectly, 0 = no link, −1 = backwards. In stock picking, a steady +0.05 to +0.10 is already useful.'],
+  watch: ['Watch list', 'Stocks outside the 20 that we follow. They get the same scores, but don\u2019t affect the 20 or the check on past picks.'],
   neocloud: ['Neocloud', 'New cloud companies that rent out GPUs for AI. Fast growth, but most borrow heavily, lose money and compete on price.'],
   y1: ['1-year score', 'Leans on analyst upside (how far their 12-month price target is above today\u2019s price), plus moat, value and safety. It jumps when a price falls, so treat one-day moves with care.'],
   y5: ['5-year score', 'Leans on moat and sales growth, plus value, safety and a little survivor.'],
