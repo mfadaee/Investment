@@ -137,18 +137,10 @@ input.n{width:100%;min-width:160px;padding:6px 8px;border-radius:8px;border:1.5p
   <div class="card scroll"><table class="stack" id="picks"></table></div>
 </div></section>
 
-<section class="band"><div class="wrap grid g2">
-  <div class="card">
-    <h2><button class="t" data-term="payday">Payday tally</button></h2>
-    <p class="soft">Days each stock ranked #1 or #2 in each list. Check it on the 15th before you buy.</p>
-    <div class="scroll"><table id="tally"></table></div>
-  </div>
-  <div class="card">
-    <h2><button class="t" data-term="myview">Your view</button></h2>
-    <p class="soft">Give each stock your own 0–100 score from what you see in the industry. Saved only in this browser on this device, not in your Claude dashboard. Gap = your score minus the average of the three list scores.</p>
-    <div id="gaps" style="margin-bottom:10px"></div>
-    <div class="scroll"><table id="myview"></table></div>
-  </div>
+<section class="band"><div class="wrap">
+  <h2><button class="t" data-term="payday">Payday tally</button></h2>
+  <p class="soft">Days each stock ranked #1 or #2 in each list. Check it on the 15th before you buy.</p>
+  <div class="scroll"><table id="tally"></table></div>
 </div></section>
 
 <section class="band"><div class="wrap">
@@ -217,9 +209,8 @@ const G = {
   movers: ['Movers this week', 'The biggest rises and falls in score over the last 7 days of reports. It shows change, so you see more than the same top three every day.'],
   back: ['Back to high', 'The share-price gain if a stock simply returned to its old high. A 50% fall needs a 100% rise to get back. Room to recover, not a forecast: old highs are sometimes never reached again.'],
   payday: ['Payday tally', 'How many days each stock ranked #1 or #2 in each list. On payday it shows which stocks kept looking good all month, not just today.'],
-  myview: ['Your view', 'Your own score from inside the industry. Ask: do customers want it, are the best people staying, do they ship what they promise, is leadership disciplined with money, who wins in the field? Use judgment, never confidential information. Big gaps with the crowd are your possible edge, or a blind spot.'],
   shortlist: ['Payday shortlist', 'Five stocks worth your closest look this payday. Conviction = 50% all-rounder score, 30% steadiness (share of the last 30 days spent in any list\u2019s top 5) and 20% safety. It is a short list to study with your own inside knowledge, not an order to buy.'],
-  trust: ['How much to trust the engine', 'A gauge built from the engine\u2019s own track record: how often its top 5 beat the average of all 20, and over how many days. Until there are enough results it stays at \u201ctoo early\u201d. Trust it more only as the evidence grows.'],
+  trust: ['How much to trust the engine', 'A climb that never reaches the top. Trust rises only with evidence: more checked picks (a 1-year result counts 16 times a 1-week one) and a hit rate above 50%, the coin-flip line. Bad results pull it back down. It is capped below 100% on purpose: markets can always surprise, so no model ever earns full trust.'],
   taiwan: ['Eggs in one basket', 'How many shortlist stocks depend on chips made in Taiwan by TSMC (as maker, designer, customer or supplier). A conflict or blockade would hit them all at once, so spreading across them gives less protection than it looks. The list of who depends on Taiwan is a judgment.'],
   ledger: ['The Vintage ledger', 'A permanent table of every forecast: the date, the model version (vintage), each stock\u2019s rank, score, price and expected return, and, as each check comes due, the actual return, whether it beat the average of all 20 (Good) or not (Poor), and the size of the miss. Each day is sealed with a digital fingerprint chained to the day before, so any later edit to a past forecast would show.'],
   engine: ['Vintage, the self-improving engine', 'Every day the engine saves its forecast (each stock\u2019s ingredients and scores). As weeks pass it checks what prices really did, scores itself, and learns which ingredients predict best. Changes are small, tried in the shadow for a month first, and kept only if they beat the current recipe on days they had not seen. A frozen v1 baseline shows whether learning helped at all. It can still be wrong: markets are noisy.'],
@@ -397,25 +388,6 @@ Promise.all(['scores', 'history', 'watch'].map((n) => fetch('data/' + n + '.json
   $('tally').innerHTML = '<tr><th>Stock</th><th>1y #1</th><th>1y #2</th><th>5y #1</th><th>5y #2</th><th>10y #1</th><th>10y #2</th></tr>' +
     tl.map((x) => '<tr data-tk="' + esc(x.t) + '" style="cursor:pointer"><td class="tick">' + esc(x.t) + '</td>' + x.c.map((v) => '<td>' + (v || '') + '</td>').join('') + '</tr>').join('');
 
-  // your view (this browser only)
-  let mine = {}; try { mine = JSON.parse(localStorage.getItem('moatwatch-myview') || '{}') || {}; } catch (e) { mine = {}; }
-  const saveMine = () => { try { localStorage.setItem('moatwatch-myview', JSON.stringify(mine)); } catch (e) {} };
-  const crowd = (r) => Math.round((r.score_1y + r.score_5y + r.score_10y) / 3);
-  const drawGaps = () => {
-    const g = rows.filter((r) => mine[r.ticker] && mine[r.ticker].v !== '' && mine[r.ticker].v != null).map((r) => ({t: r.ticker, v: Number(mine[r.ticker].v), c: crowd(r)})).map((x) => ({...x, g: x.v - x.c})).sort((a, b) => Math.abs(b.g) - Math.abs(a.g)).slice(0, 5);
-    $('gaps').innerHTML = g.length ? '<b>Where you disagree most</b>' + g.map((x) => '<div>' + esc(x.t) + ': you ' + x.v + ' vs crowd ' + x.c + ' → <span class="' + (x.g >= 0 ? 'pos' : 'neg') + '">' + (x.g > 0 ? '+' : '') + x.g + '</span></div>').join('') : '<span class="soft">Score a few stocks below to see where you and the crowd disagree.</span>';
-  };
-  $('myview').innerHTML = '<tr><th>Stock</th><th>Crowd</th><th>You</th><th>Gap</th><th style="text-align:left">Note</th></tr>' +
-    rows.slice().sort((a, b) => a.ticker.localeCompare(b.ticker)).map((r) => { const m = mine[r.ticker] || {};
-      return '<tr><td class="tick">' + esc(r.ticker) + '</td><td>' + crowd(r) + '</td><td><input class="v" type="number" min="0" max="100" data-v="' + esc(r.ticker) + '" aria-label="Your score for ' + esc(r.ticker) + '" value="' + esc(m.v ?? '') + '"></td><td data-g="' + esc(r.ticker) + '"></td><td style="text-align:left"><input class="n" maxlength="200" data-n="' + esc(r.ticker) + '" aria-label="Your note for ' + esc(r.ticker) + '" value="' + esc(m.n ?? '') + '"></td></tr>'; }).join('');
-  const gapCell = (t) => { const c = $('myview').querySelector('[data-g="' + t + '"]'), v = mine[t] && mine[t].v; if (!c) return;
-    if (v === '' || v == null) { c.textContent = ''; c.className = ''; return; } const g = Number(v) - crowd(by[t]); c.textContent = (g > 0 ? '+' : '') + g; c.className = g >= 0 ? 'pos' : 'neg'; };
-  rows.forEach((r) => gapCell(r.ticker)); drawGaps();
-  $('myview').addEventListener('change', (e) => { const t = e.target.dataset.v; if (!t) return;
-    const v = e.target.value === '' ? '' : Math.max(0, Math.min(100, Math.round(Number(e.target.value)))); e.target.value = v;
-    (mine[t] = mine[t] || {}).v = v; saveMine(); gapCell(t); drawGaps(); });
-  $('myview').addEventListener('input', (e) => { const t = e.target.dataset.n; if (!t) return; (mine[t] = mine[t] || {}).n = e.target.value; saveMine(); });
-
   // full breakdown
   $('full').innerHTML = '<tr><th>Stock</th><th>1-yr</th><th>5-yr</th><th>10-yr</th><th>Price $</th><th>Target $</th><th>Upside</th><th>From high</th><th>P/E</th><th>Growth</th><th>Moat</th><th>Survivor</th><th>Safety</th><th style="text-align:left">Main risk</th></tr>' +
     rows.slice().sort((a, b) => b.score_1y - a.score_1y).map((r) => '<tr data-tk="' + esc(r.ticker) + '" style="cursor:pointer"><td class="tick">' + esc(r.ticker) + '</td>' +
@@ -454,9 +426,6 @@ Promise.all(['scores', 'history', 'watch'].map((n) => fetch('data/' + n + '.json
     const ld1 = (((lj || {}).lists || {}).score_1y || {})['1 month'] || {}, lw1 = (((lj || {}).lists || {}).score_1y || {})['1 week'] || {};
     const ev = ld1.days ? ld1 : lw1, evn = ld1.days ? '1 month' : '1 week';
     const lvl = !ev.days ? 0 : ev.days < 20 ? 1 : ev.hit_rate >= 0.55 ? 3 : 2;
-    $('trust').innerHTML = '<div style="display:flex;gap:4px;margin:4px 0 8px">' + [0, 1, 2, 3].map((i) => '<span style="flex:1;height:10px;border-radius:5px;background:' + (i <= lvl ? ['var(--bad)', 'var(--mid)', '#2a9fd6', 'var(--good)'][lvl] : 'var(--track)') + '"></span>').join('') + '</div>' +
-      '<p style="margin:0"><b>' + ['Too early', 'Early signs', 'Building a record', 'Proven so far'][lvl] + '.</b> ' + (!ev.days ? 'No pick has reached its first check yet, so treat every score as an educated guess.' :
-      'Over ' + evn + ', the 1-year top 5 beat the average ' + Math.round(100 * ev.hit_rate) + '% of the time across ' + ev.days + ' days (' + (ev.excess_pct > 0 ? '+' : '') + ev.excess_pct + '% vs the 20).') + '</p>';
     if (!lj) { $('lstatus').textContent = 'The report card starts with tomorrow\u2019s update.'; return; }
     $('lstatus').textContent = lj.status || '';
     const LN = [['score_1y', '1-year'], ['score_5y', '5-year'], ['score_10y', '10-year']], HN = ['1 week', '1 month', '3 months', '6 months', '1 year'];
@@ -502,6 +471,33 @@ Promise.all(['scores', 'history', 'watch'].map((n) => fetch('data/' + n + '.json
       '<p class="soft" style="font-size:13px;margin:6px 0 0">Every top-5 pick in every list. Good = beat the average of all 20 over the same time. 50% is a coin flip.</p>';
     $('seal').innerHTML = ac ? (ac.seal_ok ? '🔒 ' + ac.days + ' days sealed, fingerprints intact: no past forecast has been changed.' : '⚠️ Fingerprint mismatch on ' + esc(ac.seal_changed.join(', '))) : '';
     fetch('model/journal.json').then((r) => r.ok ? r.json() : []).catch(() => []).then((j) => { $('jr').innerHTML = j.slice(-5).reverse().map((e) => '<p style="margin:0 0 6px"><b>' + esc(e.date) + '</b> · ' + e.notes.map(esc).join(' ') + '</p>').join('') || '<p class="soft">First entry with the next update.</p>'; });
+    // trust climb: evidence x skill, never 100
+    const WT = {'1w': 0.25, '1m': 1, '3m': 2, '6m': 3, '1y': 4}, K = 60, CAP = 95;
+    const trustAt = (D) => { let n = 0, g = 0;
+      Object.entries(WT).forEach(([k, w]) => { const seen = new Set();
+        lg.forEach((r) => { if (!r.top5 || r[k + '_verdict'] === 'due' || r[k + '_due'] > D) return; const id = r.date + r.ticker; if (seen.has(id)) return; seen.add(id); n += w; if (r[k + '_verdict'] === 'Good') g += w; }); });
+      if (!n) return {t: 0, n: 0, hit: null};
+      const hit = g / n, E = n / (n + K), S = Math.max(0, Math.min(1, (hit - 0.45) / 0.2));
+      return {t: Math.round(CAP * E * S * 10) / 10, n, hit}; };
+    const days = [...new Set(lg.map((r) => r.date))].sort(), trail = days.map((d) => ({d, ...trustAt(d)}));
+    const now = trail[trail.length - 1] || {t: 0, n: 0};
+    const CAMPS = [[0, 'Base camp'], [10, 'Camp 1'], [25, 'Camp 2'], [45, 'Camp 3'], [65, 'High camp'], [85, 'Summit ridge']];
+    const camp = CAMPS.filter((c) => now.t >= c[0]).pop(), next = CAMPS.find((c) => c[0] > now.t);
+    const Wd = 600, Hd = 200, ridge = [[0, 190], [60, 150], [100, 168], [180, 118], [230, 140], [320, 84], [370, 110], [460, 52], [510, 78], [600, 18]];
+    const ry = (x) => { for (let i = 1; i < ridge.length; i++) if (x <= ridge[i][0]) { const [x0, y0] = ridge[i - 1], [x1, y1] = ridge[i]; return y0 + (y1 - y0) * (x - x0) / (x1 - x0); } return 18; };
+    const px = (t) => t / 100 * Wd;
+    const back = [[0, 200], [40, 160], [120, 175], [210, 125], [300, 150], [400, 90], [480, 110], [560, 55], [600, 70], [600, 200]];
+    $('trust').innerHTML = '<svg viewBox="0 0 ' + Wd + ' ' + Hd + '" style="width:100%;height:auto;display:block">' +
+      '<defs><linearGradient id="mtn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b7f95"/><stop offset="1" stop-color="#2c4a5c"/></linearGradient><linearGradient id="fog" x1="0" x2="1"><stop offset="0.75" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity="0.95"/></linearGradient></defs>' +
+      '<polygon fill="#c9dbe5" points="' + back.map((p) => p.join(',')).join(' ') + '"/>' +
+      '<polygon fill="url(#mtn)" points="' + ridge.map((p) => p.join(',')).join(' ') + ' 600,200 0,200"/>' +
+      [[60, 150], [180, 118], [320, 84], [460, 52]].map(([x, y]) => '<polygon fill="#fff" opacity=".85" points="' + (x - 12) + ',' + (y + 12) + ' ' + x + ',' + y + ' ' + (x + 12) + ',' + (y + 12) + '"/>').join('') +
+      CAMPS.slice(1).map(([t, n]) => { const x = px(t), y = ry(x); return '<line x1="' + x + '" x2="' + x + '" y1="' + y + '" y2="' + (y - 16) + '" stroke="#fff" stroke-width="1.5"/><polygon fill="' + (now.t >= t ? '#f2b134' : '#fff') + '" points="' + x + ',' + (y - 16) + ' ' + (x + 9) + ',' + (y - 13) + ' ' + x + ',' + (y - 10) + '"/><text x="' + x + '" y="' + (y - 20) + '" font-size="11" fill="var(--soft)" text-anchor="middle">' + n + '</text>'; }).join('') +
+      '<rect x="0" y="0" width="600" height="200" fill="url(#fog)"/><text x="592" y="14" font-size="12" fill="var(--soft)" text-anchor="end">100% · never reached</text>' +
+      '<polyline fill="none" stroke="#f2b134" stroke-width="2" stroke-dasharray="3 3" points="' + trail.map((p) => px(p.t) + ',' + (ry(px(p.t)) - 4)).join(' ') + '"/>' +
+      '<circle cx="' + px(now.t) + '" cy="' + (ry(px(now.t)) - 6) + '" r="7" fill="#f2b134" stroke="#fff" stroke-width="2"/></svg>' +
+      '<p style="margin:8px 0 0"><b>' + now.t + '% · ' + camp[1] + '.</b> ' + (now.n ? 'Based on ' + (Math.round(now.n * 4) / 4) + ' weighted checks, ' + Math.round(100 * now.hit) + '% beat the average of the 20.' : 'No pick has reached its first check yet.') +
+      (next ? ' Next: ' + next[1] + ' at ' + next[0] + '%.' : '') + '</p><p class="soft" style="font-size:13px;margin:4px 0 0">Climbs with evidence, slides back on misses, and stops short of 100%: markets can always surprise.</p>';
     const tks = [...new Set(lg.map((r) => r.ticker))].sort();
     $('lgTk').innerHTML = '<option value="">All stocks</option>' + tks.map((t) => '<option>' + esc(t) + '</option>').join('');
     const vc = (r, k) => { const v = r[k + '_verdict']; return v === 'due' ? '<td class="soft">' + esc(r[k + '_due']) + '</td>' :

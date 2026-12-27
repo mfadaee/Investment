@@ -74,3 +74,7 @@ Permanent record (never delete or rewrite past rows):
 - model/journal.json: the engine's notebook, one self-review per day (what came due, best and worst pick, correction changes, seal problems).
 Daily: scripts/record.py, then scripts/ledger.py, then scripts/learn.py.
 A separate scheduled task, "Vintage: self-improving engine", runs after the daily update. It heals gaps (copies any day missing from the repo out of the dashboard artifact's history), rebuilds the ledger, runs the learning, studies what went wrong or right, and writes the notebook. It may improve the maths (new diagnostics, better calibration), but only under the brakes above: never change weights.json by hand, never edit past forecasts, test changes on past data walk-forward before using them, and log every change in model/changelog.json.
+
+## Owner changes, 27 Dec 2026
+- "Your view" removed from the website (the owner keeps his own view in his head). Don't add it back.
+- "How much to trust the engine" is a mountain climb that never reaches the top: trust = 95% x E x S, where E = n/(n+60) is the evidence (weighted checked picks: 1 week 0.25, 1 month 1, 3 months 2, 6 months 3, 1 year 4) and S = clamp((hit rate - 45%)/20%) is the skill. Camps at 10, 25, 45, 65 and 85%; capped below 100% on purpose. It climbs with evidence and slides back on misses. Computed from data/ledger.json on the page.
