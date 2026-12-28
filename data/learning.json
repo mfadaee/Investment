@@ -1,11 +1,11 @@
 {
- "as_of": "2026-12-27",
- "days_recorded": 9,
- "forecast_days": 2,
+ "as_of": "2026-12-28",
+ "days_recorded": 10,
+ "forecast_days": 3,
  "lists": {
   "score_1y": {
    "1 week": {
-    "days": 1,
+    "days": 2,
     "excess_pct": 1.43,
     "hit_rate": 0.6,
     "rank_ic": -0.187,
@@ -42,7 +42,7 @@
   },
   "score_5y": {
    "1 week": {
-    "days": 1,
+    "days": 2,
     "excess_pct": 0.04,
     "hit_rate": 0.6,
     "rank_ic": -0.233,
@@ -79,7 +79,7 @@
   },
   "score_10y": {
    "1 week": {
-    "days": 1,
+    "days": 2,
     "excess_pct": 0.04,
     "hit_rate": 0.6,
     "rank_ic": 0.058,
@@ -596,5 +596,5 @@
    "change": "Owner decision: added the Buffett metric (owner's answers on understanding and management) at a fixed 10% of every list; other weights scaled by 0.9. Unscored stocks sit at 50, so rankings barely move until scores are entered."
   }
  ],
- "status": "Collecting: 9 days recorded. First 1-week results from 2026-12-26, first 1-month results from 2027-01-18. The model can change only after 20 days have a 1-month result."
+ "status": "Collecting: 10 days recorded. First 1-week results from 2026-12-26, first 1-month results from 2027-01-18. The model can change only after 20 days have a 1-month result."
 }
