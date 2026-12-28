@@ -35,7 +35,7 @@ button.t:focus-visible,button:focus-visible{outline:3px solid var(--pink);outlin
 .tabs button[aria-selected=true]{background:var(--ink);color:var(--bg)}
 .row{display:grid;grid-template-columns:28px 64px minmax(0,1fr) 40px 54px;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line);cursor:pointer}
 .row:hover{background:color-mix(in srgb,var(--card) 60%,transparent)}
-.row.lr{grid-template-columns:28px 30px 64px minmax(0,1fr) 40px 54px}
+.row.lr{grid-template-columns:28px 30px 64px minmax(0,1fr) 40px 54px 64px}
 .bar{height:14px;border-radius:7px;background:var(--track);overflow:hidden}.bar i{display:block;height:100%;border-radius:7px}
 .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-left:5px;vertical-align:1px}
 .mv{font-size:13px;font-weight:600;text-align:right}
@@ -56,7 +56,7 @@ footer{font-size:14px}
 .pos{color:var(--good);font-weight:600}.neg{color:var(--bad);font-weight:600}
 input.v{width:4.5em;padding:6px 8px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-variant-numeric:tabular-nums}
 input.n{width:100%;min-width:160px;padding:6px 8px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:inherit}
-@media(max-width:600px){.row{grid-template-columns:22px 58px minmax(0,1fr) 34px 40px;gap:6px}.row.lr{grid-template-columns:18px 24px 66px minmax(0,1fr) 28px 30px;gap:5px}.big{font-size:32px}}
+@media(max-width:600px){.row{grid-template-columns:22px 58px minmax(0,1fr) 34px 40px;gap:6px}.row.lr{grid-template-columns:18px 24px 62px minmax(0,1fr) 26px 28px 50px;gap:4px}.big{font-size:32px}}
 </style>
 
 <section class="band hero"><div class="wrap">
@@ -223,6 +223,7 @@ const G = {
   y5: ['5-year score', 'Leans on moat and sales growth, plus value, safety and a little survivor.'],
   y10: ['10-year score', 'Leans on moat and survivor: over a decade, being hard to copy and able to ride out a crash matter most.'],
   upside: ['Analyst upside', 'How far analysts\u2019 average 12-month price target sits above today\u2019s price. Targets lag behind news, so big upside after a fall can be stale.'],
+  ret: ['Expected return a year', 'Best estimate of how much the share price could rise each year, on average, over 5 or 10 years. It starts from next year\u2019s expected sales growth (trimmed, because forecasts run high), lets that growth slow each year towards 5% (faster for weak moats), assumes profits grow with sales, and lets the P/E drift part of the way towards a fair level for the moat (never upwards for cyclical, weak-moat firms). Dividends are not included. No estimate for loss-making firms. A rough guide, not a promise: the engine checks it against real returns as years pass.'],
   growth: ['Sales growth', 'How fast the company\u2019s revenue is expected to grow next year. About the business, not the share price.'],
   dd: ['% from high', 'How far the price is below its highest point of the past year. A 50% fall needs a 100% rise to get back.'],
   pe: ['P/E (price to earnings)', 'How many years of profit you pay for at today\u2019s price. Lower is cheaper. Loss-making companies have none.'],
@@ -256,7 +257,7 @@ function showStock(tk) {
     '<p><b>Survivor ' + r.survivor + ' (AI ' + esc(String(r.role).toLowerCase()) + '):</b> ' + esc(r.survivor_note) + '</p>' +
     '<p><b>Safety ' + r.safety + ':</b> ' + esc(r.risk_note) + '</p>' +
     (r.trend_note ? '<p><b>Analysts:</b> ' + esc(r.trend_note) + '.</p>' : '') +
-    '<p><b>Sales growth</b> ' + esc(r.growth) + '% next year · <b>P/E</b> ' + (r.pe == null ? 'none (loss-making)' : esc(r.pe)) + '</p>');
+    '<p><b>Expected return</b> ' + (r.ret_5y == null ? 'none (loss-making)' : (r.ret_5y > 0 ? '+' : '') + r.ret_5y + '% a year over 5 years, ' + (r.ret_10y > 0 ? '+' : '') + r.ret_10y + '% over 10') + ' · <b>Sales growth</b> ' + esc(r.growth) + '% next year · <b>P/E</b> ' + (r.pe == null ? 'none (loss-making)' : esc(r.pe)) + '</p>');
 }
 
 const ring = (v) => { const c = 2 * Math.PI * 38, o = c * (1 - v / 100);
@@ -279,17 +280,18 @@ Promise.all(['scores', 'history', 'watch'].map((n) => fetch('data/' + n + '.json
   // lists
   const prevRank = {}; hist.filter((h) => h.date === prev).forEach((h) => { prevRank[h.ticker + h.horizon] = h.rank; });
   const firsts = {}; hist.forEach((h) => { if (h.rank === 1) { const kk = h.ticker + h.horizon; firsts[kk] = (firsts[kk] || 0) + 1; } });
-  const L = [['score_1y', '1-year', '1 year', 'upside', '% upside', 'y1'], ['score_5y', '5-year', '5 years', 'growth', '% growth', 'y5'], ['score_10y', '10-year', '10 years', 'growth', '% growth', 'y10']];
+  const L = [['score_1y', '1-year', '1 year', 'upside', '% upside', 'y1'], ['score_5y', '5-year', '5 years', 'ret_5y', 'expected return a year', 'y5'], ['score_10y', '10-year', '10 years', 'ret_10y', 'expected return a year', 'y10']];
   const draw = (i) => {
     const [k, hz, , rk, rl, term] = L[i];
     [...$('tabs').children].forEach((b, j) => b.setAttribute('aria-selected', j === i));
-    $('bars').innerHTML = '<p class="soft" style="margin:0 0 8px">Tap a stock for details. Right column: <button class="t" data-term="' + (rk === 'upside' ? 'upside' : 'growth') + '">' + rl + '</button>. What goes into this score: <button class="t" data-term="' + term + '">how it works</button>.</p>' +
+    $('bars').innerHTML = '<p class="soft" style="margin:0 0 8px">Tap a stock for details. Right column: <button class="t" data-term="' + (rk === 'upside' ? 'upside' : 'ret') + '">' + rl + '</button>. What goes into this score: <button class="t" data-term="' + term + '">how it works</button>.</p>' +
       rows.slice().sort((a, b) => b[k] - a[k]).map((r, n) => {
         const p = prevRank[r.ticker + hz], m = p ? p - (n + 1) : 0;
         const f1 = firsts[r.ticker + hz] || 0;
         return '<div class="row lr" data-tk="' + esc(r.ticker) + '"><span class="soft">' + (n + 1) + '</span><span class="circ' + (f1 ? ' on' : '') + '" title="days at #1">' + f1 + '</span><span class="tick">' + esc(r.ticker) + BB(r) + (r.trend ? '<span class="dot" style="background:var(--' + (r.trend > 0 ? 'good' : 'bad') + ')"></span>' : '') + '</span>' +
           '<div class="bar"><i style="width:' + r[k] + '%;background:' + col(r[k]) + '"></i></div><span class="num">' + r[k] + '</span>' +
-          '<span class="mv" style="color:var(--' + (m > 0 ? 'good' : 'bad') + ')">' + (m > 0 ? '▲' + m : m < 0 ? '▼' + (-m) : '') + '</span></div>';
+          '<span class="mv" style="color:var(--' + (m > 0 ? 'good' : 'bad') + ')">' + (m > 0 ? '▲' + m : m < 0 ? '▼' + (-m) : '') + '</span>' +
+          (r[rk] == null ? '<span class="num soft" title="loss-making: no estimate">–</span>' : '<span class="num ' + (r[rk] >= 0 ? 'pos' : 'neg') + '">' + (r[rk] > 0 ? '+' : '') + Math.round(r[rk]) + '%</span>') + '</div>';
       }).join('');
   };
   $('tabs').innerHTML = L.map((l, i) => '<button role="tab" id="tab' + i + '">' + l[2] + '</button>').join('');

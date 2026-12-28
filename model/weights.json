@@ -38,5 +38,20 @@
   "min": 0.2,
   "max": 1.0,
   "step": 0.1
+ },
+ "return_model": {
+  "about": "Best-estimate yearly share return over 5 and 10 years: next-year sales growth (capped at 60%, cut by growth_haircut because forecasts run high) fades each year towards long_growth, faster for weak moats; profit grows with sales; the P/E drifts part of the way towards a fair P/E set by the moat, but never upwards for weak-moat (cyclical) firms whose low P/E usually means peak profits. Loss-making stocks get no estimate. The engine checks these against real returns as they mature.",
+  "growth_cap": 60,
+  "long_growth": 5,
+  "fade_base": 0.5,
+  "fade_per_moat": 0.3,
+  "fair_pe_base": 15,
+  "fair_pe_per_moat": 0.1,
+  "pe_pull": {
+   "5": 0.5,
+   "10": 0.8
+  },
+  "growth_haircut": 0.75,
+  "cyclical_moat_below": 40
  }
 }

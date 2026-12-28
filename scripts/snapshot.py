@@ -32,8 +32,8 @@ prev_rank = _rank(_dates[-2]) if len(_dates) > 1 else {}
 winners = sorted(points, key=lambda t: (-points[t], -avg(t)))[:3]
 
 LISTS = [("Next 1 year", "score_1y", "1-year", "upside", "analyst 12-mo"),
-         ("Next 5 years", "score_5y", "5-year", "growth", "sales growth"),
-         ("Next 10 years", "score_10y", "10-year", "growth", "sales growth")]
+         ("Next 5 years", "score_5y", "5-year", "ret_5y", "expected return a year"),
+         ("Next 10 years", "score_10y", "10-year", "ret_10y", "expected return a year")]
 N = 10
 W, H = 10.8, 25.0
 fig = plt.figure(figsize=(W, H), dpi=100)
@@ -95,8 +95,11 @@ for title, key, hz, rk, rl in LISTS:
             c = GREEN if d > 0 else RED
             ax.plot(8.3, cy, marker="^" if d > 0 else "v", ms=11, color=c, mec=c)
             ax.text(8.5, cy, str(abs(d)), fontsize=13, color=c, weight="bold", va="center")
-        v = r[rk]
-        ax.text(W - 0.5, cy, f"{'+' if v >= 0 else ''}{v:g}%", fontsize=13, color=GREEN, va="center", ha="right")
+        v = r.get(rk)
+        if v is None:
+            ax.text(W - 0.5, cy, "loss-making", fontsize=11, color=MUTED, va="center", ha="right")
+        else:
+            ax.text(W - 0.5, cy, f"{'+' if v >= 0 else ''}{v:g}%", fontsize=13, color=GREEN if v >= 0 else RED, va="center", ha="right")
         y -= rowh
 
 y -= 0.5

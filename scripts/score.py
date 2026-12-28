@@ -137,6 +137,21 @@ if os.path.exists(_wp):
             v=sum(w*_f[f] for f,w in ws.items())+MW.get("trend_points",{}).get(k,0)*x["trend"]
             x[k]=round(min(100,max(0,v)))
     print("weights", _wp, "version", MW.get("version"))
+# --- Best-estimate yearly share return over 5 and 10 years (model/weights.json return_model) ---
+_rm=(json.load(open(_wp)).get("return_model") if os.path.exists(_wp) else None) or {}
+def _ret(x,N):
+    if not _rm or x.get("pe") is None or x["pe"]<=0: return None
+    g=min(x["growth"],_rm["growth_cap"])/100*_rm.get("growth_haircut",1); lg=_rm["long_growth"]/100
+    fade=_rm["fade_base"]+_rm["fade_per_moat"]*x["moat"]/100
+    m=1.0
+    for _ in range(N):
+        m*=1+g; g=lg+(g-lg)*fade
+    fair=_rm["fair_pe_base"]+_rm["fair_pe_per_moat"]*x["moat"]
+    if x["moat"]<_rm.get("cyclical_moat_below",0): fair=min(fair,x["pe"])
+    pe_end=x["pe"]+_rm["pe_pull"][str(N)]*(fair-x["pe"])
+    return round(((m*pe_end/x["pe"])**(1/N)-1)*100,1)
+for x in rows:
+    x["ret_5y"]=_ret(x,5); x["ret_10y"]=_ret(x,10)
 WT={w[0] for w in W}
 watch=[x for x in rows if x["ticker"] in WT]; rows=[x for x in rows if x["ticker"] not in WT]
 for x in watch:
