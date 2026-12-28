@@ -37,7 +37,12 @@ changes = ld(P("model", "changelog.json"), {}).get("log", [])
 
 H = [("1w", "1 week", 7), ("1m", "1 month", 30), ("3m", "3 months", 91), ("6m", "6 months", 182), ("1y", "1 year", 365)]
 LIST = {"1-year": "score_1y", "5-year": "score_5y", "10-year": "score_10y"}
-PRIOR_N = 200  # the prior b = 1 counts as 200 stock-checks (10 days of 20 stocks)
+PRIOR_N = 200
+# Grades by how far a pick beat the average of the 20 (percentage points), wider bands for longer checks.
+BANDS = {"1w": (0.5, 2), "1m": (1, 4), "3m": (2, 8), "6m": (3, 12), "1y": (5, 15)}
+def grade(key, ex):
+    small, big = BANDS[key]
+    return "Excellent" if ex >= big else "Good" if ex >= small else "Even" if ex > -small else "Poor" if ex > -big else "Very poor"  # the prior b = 1 counts as 200 stock-checks (10 days of 20 stocks)
 
 price = {}
 for h in hist:
@@ -106,7 +111,7 @@ for h in sorted(hist, key=lambda x: (x["date"], x["horizon"], x["rank"])):
         e = later(d, days)
         if not e or d not in price or t not in price.get(e, {}) or not price[d].get(t):
             row.update({f"{key}_due": (D(d) + dt.timedelta(days=days)).isoformat(), f"{key}_ret": None, f"{key}_vs20": None,
-                        f"{key}_verdict": "due", f"{key}_exp": None, f"{key}_err": None})
+                        f"{key}_verdict": "due", f"{key}_grade": "due", f"{key}_exp": None, f"{key}_err": None})
             continue
         rt = price[e][t] / price[d][t] - 1
         avg = mean([price[e][s] / price[d][s] - 1 for s in price[d] if s in price[e] and price[d][s]])
@@ -114,7 +119,7 @@ for h in sorted(hist, key=lambda x: (x["date"], x["horizon"], x["rank"])):
         b = b_known(d, key)  # only what was known on the forecast date
         ex = None if x is None else x * b
         row.update({f"{key}_due": e, f"{key}_ret": rnd(rt * 100), f"{key}_vs20": rnd((rt - avg) * 100),
-                    f"{key}_verdict": "Good" if rt > avg else "Poor", f"{key}_exp": rnd(ex and ex * 100),
+                    f"{key}_verdict": "Good" if rt > avg else "Poor", f"{key}_grade": grade(key, (rt - avg) * 100), f"{key}_exp": rnd(ex and ex * 100),
                     f"{key}_err": None if ex is None else rnd((rt - ex) * 100)})
     rows_out.append(row)
 

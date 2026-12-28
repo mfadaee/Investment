@@ -474,7 +474,7 @@ Promise.all(['scores', 'history', 'watch'].map((n) => fetch('data/' + n + '.json
     chart();
     $('accRec').innerHTML = '<table><tr><th>Check</th><th>Good</th><th>Poor</th><th>Hit rate</th></tr>' + HZ.map(([k, n]) => { const b = bh[k] || {}, t = (b.good || 0) + (b.poor || 0);
       return '<tr><td>' + n + '</td>' + (t ? '<td class="pos">' + b.good + '</td><td class="neg">' + b.poor + '</td><td><b>' + Math.round(100 * b.good / t) + '%</b></td>' : '<td colspan="3" class="soft">waiting</td>') + '</tr>'; }).join('') + '</table>' +
-      '<p class="soft" style="font-size:13px;margin:6px 0 0">Every top-5 pick in every list. Good = beat the average of all 20 over the same time. 50% is a coin flip.</p>';
+      '<p class="soft" style="font-size:13px;margin:6px 0 0">Every top-5 pick in every list. Good = beat the average of all 20 over the same time; 50% is a coin flip. In the ledger each check is graded 🌟 Excellent, ✅ Good, ⚪ Even, ❌ Poor or ⛔ Very poor by how far it beat or trailed the 20 (bands widen for longer checks: 1 week ±0.5/±2 points, 1 month ±1/±4, 6 months ±3/±12, 1 year ±5/±15).</p>';
     $('seal').innerHTML = ac ? (ac.seal_ok ? '🔒 ' + ac.days + ' days sealed, fingerprints intact: no past forecast has been changed.' : '⚠️ Fingerprint mismatch on ' + esc(ac.seal_changed.join(', '))) : '';
     fetch('model/journal.json').then((r) => r.ok ? r.json() : []).catch(() => []).then((j) => { $('jr').innerHTML = j.slice(-5).reverse().map((e) => '<p style="margin:0 0 6px"><b>' + esc(e.date) + '</b> · ' + e.notes.map(esc).join(' ') + '</p>').join('') || '<p class="soft">First entry with the next update.</p>'; });
     // trust climb: evidence x skill, never 100
@@ -507,7 +507,7 @@ Promise.all(['scores', 'history', 'watch'].map((n) => fetch('data/' + n + '.json
     const tks = [...new Set(lg.map((r) => r.ticker))].sort();
     $('lgTk').innerHTML = '<option value="">All stocks</option>' + tks.map((t) => '<option>' + esc(t) + '</option>').join('');
     const vc = (r, k) => { const v = r[k + '_verdict']; return v === 'due' ? '<td class="soft">' + esc(r[k + '_due']) + '</td>' :
-      '<td class="' + (v === 'Good' ? 'pos' : 'neg') + '">' + (v === 'Good' ? '✅' : '❌') + ' ' + (r[k + '_ret'] > 0 ? '+' : '') + r[k + '_ret'] + '%<br><span class="soft" style="font-weight:400;font-size:12px">' + (r[k + '_vs20'] > 0 ? '+' : '') + r[k + '_vs20'] + ' vs 20' + (r[k + '_err'] != null ? ' · miss ' + Math.abs(r[k + '_err']) + '%' : '') + '</span></td>'; };
+      '<td class="' + (r[k + '_grade'] === 'Even' ? 'soft' : v === 'Good' ? 'pos' : 'neg') + '">' + ({Excellent: '🌟', Good: '✅', Even: '⚪', Poor: '❌', 'Very poor': '⛔'}[r[k + '_grade']] || (v === 'Good' ? '✅' : '❌')) + ' ' + esc(r[k + '_grade'] || v) + '<br>' + (r[k + '_ret'] > 0 ? '+' : '') + r[k + '_ret'] + '%<br><span class="soft" style="font-weight:400;font-size:12px">' + (r[k + '_vs20'] > 0 ? '+' : '') + r[k + '_vs20'] + ' vs 20' + (r[k + '_err'] != null ? ' · miss ' + Math.abs(r[k + '_err']) + '%' : '') + '</span></td>'; };
     let lim = 30;
     const draw = () => {
       const tk = $('lgTk').value, li = $('lgList').value, top = $('lgTop').checked;
