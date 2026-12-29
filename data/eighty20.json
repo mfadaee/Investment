@@ -1,0 +1,69 @@
+{
+ "as_of": "2026-12-29",
+ "window_days": 30,
+ "report_days": 11,
+ "steady": [
+  {
+   "ticker": "GOOGL",
+   "name": "Alphabet",
+   "acc": 72.3,
+   "today": 73.3,
+   "survivor": 90,
+   "safety": 75,
+   "moat": 90,
+   "role": "Both",
+   "risk_note": "$561B backlog; Q3 EPS miss, heavy capex"
+  },
+  {
+   "ticker": "MSFT",
+   "name": "Microsoft",
+   "acc": 71.4,
+   "today": 72.7,
+   "survivor": 95,
+   "safety": 80,
+   "moat": 90,
+   "role": "Both",
+   "risk_note": "Strong cash; OpenAI exposure and heavy capex"
+  },
+  {
+   "ticker": "AMZN",
+   "name": "Amazon",
+   "acc": 63.0,
+   "today": 66.3,
+   "survivor": 88,
+   "safety": 75,
+   "moat": 85,
+   "role": "Both",
+   "risk_note": "AWS speeding up; ~$220B capex"
+  }
+ ],
+ "growth": [
+  {
+   "ticker": "TSM",
+   "name": "TSMC",
+   "acc": 84.6,
+   "today": 85.7,
+   "survivor": 80,
+   "safety": 60,
+   "moat": 95,
+   "role": "Builder",
+   "risk_note": "Taiwan geopolitical risk; margin dilution"
+  },
+  {
+   "ticker": "NVDA",
+   "name": "Nvidia",
+   "acc": 82.4,
+   "today": 81.0,
+   "survivor": 70,
+   "safety": 35,
+   "moat": 90,
+   "role": "Builder",
+   "risk_note": "SEC probe, CEO change; chip-export bill becoming law (Trump won't veto); S&P cut credit rating"
+  }
+ ],
+ "warnings": [
+  "TSM and NVDA both depend on chips made in Taiwan.",
+  "Both growth picks are AI builders: they rise and fall with AI spending."
+ ],
+ "rules": "Accumulated = average of the three list scores over the last 30 days. Steady: survivor 75+ and safety 70+. Growth: survivor 40+."
+}

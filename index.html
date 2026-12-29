@@ -63,6 +63,10 @@ input.n{width:100%;min-width:160px;padding:6px 8px;border-radius:8px;border:1.5p
   <p class="soft" id="date">Loading today's scores…</p>
   <h1 id="headline">Moat Watch</h1>
   <p class="lede soft">A daily screen of 20 tech and AI stocks for a long-term, buy-every-payday investor. Tap any underlined word or any stock for a plain-English explanation.</p>
+  <h2 style="margin-top:28px;font-size:24px"><button class="t" data-term="e820">Your 80-20</button></h2>
+  <p class="soft" id="e820sub" style="margin:4px 0 12px">Built up over the last 30 days, so it is ready whatever day you are paid.</p>
+  <div class="grid g2" id="e820"></div>
+  <p class="soft" id="e820warn" style="font-size:14px;margin:10px 0 0"></p>
   <h2 style="margin-top:28px;font-size:20px">Today's best <button class="t" data-term="mixed">all-rounders</button></h2>
   <div class="grid g3" id="podium" style="margin-top:12px"></div>
 </div></section>
@@ -211,6 +215,7 @@ const G = {
   movers: ['Movers this week', 'The biggest rises and falls in score over the last 7 days of reports. It shows change, so you see more than the same top three every day.'],
   back: ['Back to high', 'The share-price gain if a stock simply returned to its old high. A 50% fall needs a 100% rise to get back. Room to recover, not a forecast: old highs are sometimes never reached again.'],
   payday: ['Payday tally', 'How many days each stock ranked #1 or #2 in each list. On payday it shows which stocks kept looking good all month, not just today.'],
+  e820: ['Your 80-20', 'A steady core and a smaller growth slice, from scores built up over the last 30 days rather than one day\u2019s ranking, so it reads the same whether you are paid on the 5th, 10th or 15th. Accumulated score = the average of each day\u2019s three list scores over the last 30 days. 80% steady: survivor 75+ and safety 70+; the top 3, so the 80% can be spread rather than sit in one company. 20% growth: the best of the rest with survivor 40+, so a company that could go to zero can\u2019t qualify. A warning shows when picks share a big risk. The split and the amounts are your decision; this is a screen, not advice.'],
   shortlist: ['Payday shortlist', 'Five stocks worth your closest look this payday. Conviction = 50% all-rounder score, 30% steadiness (share of the last 30 days spent in any list\u2019s top 5) and 20% safety. It is a short list to study with your own inside knowledge, not an order to buy.'],
   trust: ['How much to trust the engine', 'A climb that never reaches the top. Trust rises only with evidence: more checked picks (a 1-year result counts 16 times a 1-week one) and a hit rate above 50%, the coin-flip line. Bad results pull it back down. It is capped below 100% on purpose: markets can always surprise, so no model ever earns full trust.'],
   taiwan: ['Eggs in one basket', 'How many shortlist stocks depend on chips made in Taiwan by TSMC (as maker, designer, customer or supplier). A conflict or blockade would hit them all at once, so spreading across them gives less protection than it looks. The list of who depends on Taiwan is a judgment.'],
@@ -422,6 +427,30 @@ Promise.all(['scores', 'history', 'watch'].map((n) => fetch('data/' + n + '.json
     '<div class="soft" style="font-size:13px">Watch: ' + esc(r.risk_note) + '</div></div><div style="text-align:center"><div class="num" style="font-size:22px;text-align:center;color:' + col(r.conv) + '">' + r.conv + '</div><div class="soft" style="font-size:11px">conviction</div></div></div>').join('') +
     '<p class="soft" style="font-size:13px;margin:10px 0 0">Conviction = 50% all-rounder, 30% steadiness, 20% safety. A list to study, not a buy order.</p>';
   const TW = new Set(['TSM', 'NVDA', 'AVGO', 'AMD', 'AAPL', 'MRVL', 'ASML', 'ARM', 'ANET']);
+
+  // 80-20 (rolling 30-day accumulated score)
+  {
+    const D = (d) => new Date(d + 'T00:00:00Z'), ld = D(last), cutD = new Date(ld - 30 * 864e5).toISOString().slice(0, 10);
+    const per = {};
+    hist.forEach((h) => { if (h.date > cutD) { (per[h.ticker] = per[h.ticker] || {}); (per[h.ticker][h.date] = per[h.ticker][h.date] || []).push(h.score); } });
+    const accAt = (t, upto) => { const d = Object.entries(per[t] || {}).filter(([k]) => !upto || k <= upto); return d.length ? d.reduce((a, [, v]) => a + v.reduce((x, y) => x + y, 0) / v.length, 0) / d.length : null; };
+    const byT = Object.fromEntries(rows.map((r) => [r.ticker, r]));
+    const isSteady = (r) => r.survivor >= 75 && r.safety >= 70;
+    const ts = rows.map((r) => r.ticker).filter((t) => per[t]);
+    const steady = ts.filter((t) => isSteady(byT[t])).sort((a, b) => accAt(b) - accAt(a)).slice(0, 3);
+    const growth = ts.filter((t) => !isSteady(byT[t]) && byT[t].survivor >= 40).sort((a, b) => accAt(b) - accAt(a)).slice(0, 2);
+    const wk = new Date(ld - 7 * 864e5).toISOString().slice(0, 10);
+    const card = (t, i, c) => { const r = byT[t], a = accAt(t), w = accAt(t, wk), dlt = w == null ? 0 : a - w;
+      return '<div class="row" data-tk="' + esc(t) + '" style="grid-template-columns:22px 66px minmax(0,1fr) 46px;cursor:pointer"><span class="soft">' + (i + 1) + '</span><span class="tick">' + esc(t) + '</span><div class="bar"><i style="width:' + a + '%;background:' + c + '"></i></div><span class="num">' + Math.round(a) + (Math.abs(dlt) >= 1 ? '<span style="font-size:11px;color:var(--' + (dlt > 0 ? 'good' : 'bad') + ')"> ' + (dlt > 0 ? '▲' : '▼') + '</span>' : '') + '</span></div>'; };
+    const box = (title, pct, list, c, note) => '<div class="card"><div style="display:flex;align-items:baseline;justify-content:space-between"><h3 style="font-size:20px;margin:0">' + title + '</h3><span style="font-size:28px;font-weight:700;color:' + c + '">' + pct + '</span></div><p class="soft" style="font-size:13px;margin:2px 0 8px">' + note + '</p>' + list.map((t, i) => card(t, i, c)).join('') + '</div>';
+    $('e820').innerHTML = box('Steady core', '80%', steady, 'var(--good)', 'Survivor 75+, safety 70+. Spread across these, not one.') + box('Growth slice', '20%', growth, '#f2b134', 'Best of the rest, survivor 40+.');
+    const nd = new Set(hist.filter((h) => h.date > cutD).map((h) => h.date)).size;
+    $('e820sub').textContent = 'Accumulated over the last 30 days (' + nd + ' report days so far), so it is ready whatever day you are paid. ▲▼ = up or down over the past week.';
+    const tw = steady.concat(growth).filter((t) => TW.has(t)), wn = [];
+    if (tw.length >= 2) wn.push('⚠️ ' + tw.join(' and ') + (tw.length === 2 ? ' both' : ' all') + ' depend on chips made in Taiwan.');
+    if (growth.length && growth.every((t) => byT[t].role === 'Builder')) wn.push('⚠️ Both growth picks are AI builders: they rise and fall with AI spending.');
+    $('e820warn').innerHTML = wn.join(' ') + ' <span>A screen, not advice: the split is your call.</span>';
+  }
   const tw = SL.filter((r) => TW.has(r.ticker)), nb = SL.filter((r) => r.role === 'Builder');
   $('basket').innerHTML = '<div style="display:flex;gap:6px;margin:6px 0 10px">' + SL.map((r) => '<span data-tk="' + esc(r.ticker) + '" class="chip" style="cursor:pointer;color:#fff;background:' + (TW.has(r.ticker) ? 'var(--pink)' : '#2a9fd6') + '">' + esc(r.ticker) + '</span>').join('') + '</div>' +
     '<p style="margin:0"><b>' + tw.length + ' of 5</b> depend on chips made in Taiwan' + (tw.length >= 4 ? ', so spreading across them protects less than it looks. Consider a slice outside chips too.' : '.') + '</p>' +
