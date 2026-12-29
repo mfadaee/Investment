@@ -11,5 +11,12 @@
    "1 week check of 2026-12-21 picks: 4 of 7 beat the 20. Best GOOGL (+4.18 pts), worst ASML (-5.78 pts).",
    "Self-research: the only matured checks (1 week from 20 and 21 Dec) use identical prices (Fri 19 Dec close vs Wed 24 Dec close, weekend and holiday), so 30 checks are really 15 independent ones, and 25-28 Dec also all carry the 24 Dec close; hit rates and trust should be read as half the evidence they appear to be. Within that one week, AI builders fell (avg -2.4%, ASML, MRVL, MU, AMD, ARM worst) while platforms and AI users rose (Both +3.0%, User +1.8%): analyst upside ordered returns backwards (rank IC -0.46) and survivor (+0.50) and safety (+0.35) ordered them best, but one week is noise and no change is justified; corrected vs raw miss and owner vs public Buffett views (only 4 owner-scored stocks, no factor record before 23 Dec) cannot be judged yet."
   ]
+ },
+ {
+  "date": "2026-12-29",
+  "notes": [
+   "1 week check of 2026-12-22 picks: 6 of 7 beat the 20. Best MSFT (+1.91 pts), worst TSM (-1.97 pts).",
+   "Self-research: the first fresh prices since 24 Dec (Dec 28 closes, two trading days) reversed last week's pattern: AI builders rebounded (avg +0.6%, ASML +4.3%, AVGO, CRWV, ARM) while AI users and platforms slipped (User -0.7%, Both -0.9%), so distance from high ordered returns backwards (rank IC -0.34: the most beaten-down did best) and survivor, which led last week (+0.50), turned negative (-0.18), with analyst upside (+0.22) and target trend (+0.30) mildly right; two weeks of opposite signs is the noise the brakes exist for, so no change is justified. Corrected vs raw miss still cannot be judged (no check has an expected return yet; correction b stays 1.0 on every length), and the owner's vs Claude's public Buffett view cover only 4 stocks (NVDA, AMZN, ORCL, ANET) with two days of moves, far too few to compare."
+  ]
  }
 ]

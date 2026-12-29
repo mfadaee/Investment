@@ -2,29 +2,29 @@ import json
 clamp=lambda x:max(0,min(1,x))
 S=[
 # ticker,name,price,asof,target,pe,pe_note,growth,growth_note
-('NVDA', 'Nvidia', 141.83, 'Dec 24', 233.39, 9.83, 'forward P/E (StockAnalysis)', 69, 'FY28 revenue consensus'),
-('MSFT', 'Microsoft', 466.63, 'Dec 24', 635.32, 19.4, 'price / FY27 EPS est.', 19, 'FY27 revenue est.'),
-('AAPL', 'Apple', 345.67, 'Dec 24', 350.33, 36.7, 'price / FY27 EPS est.', 8.5, 'Dec-qtr revenue guide midpoint'),
-('GOOGL', 'Alphabet', 292.91, 'Dec 24', 391.76, 19.0, 'price / 2027 EPS est.', 27, '2027 revenue est.'),
-('AMZN', 'Amazon', 274.21, 'Dec 24', 327.2, 25.6, 'price / 2027 EPS est.', 16, '2027 revenue est.'),
-('META', 'Meta', 736.89, 'Dec 24', 840.88, 20.7, 'price / 2027 EPS est.', 23, '2027 revenue (JPMorgan)'),
-('AVGO', 'Broadcom', 398.38, 'Dec 24', 502.07, 20.17, 'forward P/E', 100, 'next-qtr revenue guide'),
-('TSM', 'TSMC', 348.11, 'Dec 24', 592.09, 14.6, 'price / 2027 EPS est.', 51, 'recent revenue growth'),
-('ORCL', 'Oracle', 120.04, 'Dec 24', 204.25, 14.8, 'price / (latest-qtr EPS x4)', 38, 'next-qtr revenue guide'),
-('ANT', 'Anthropic', 157.05, 'Dec 24', 149.08, None, 'loss-making: no P/E', 149, '2027 revenue est.'),
-('AMD', 'AMD', 481.1, 'Dec 24', 643.33, 27.2, 'price / 2027 EPS est.', 84, '2027 revenue consensus'),
-('MU', 'Micron', 760.19, 'Dec 24', 1287.37, 4.4, 'price / FY27 EPS est.', 107, 'FY27 revenue consensus'),
-('ASML', 'ASML', 1344.54, 'Dec 24', 1965.14, 24.0, 'est. from 2027 profit forecast', 29.7, '2027 sales est.'),
-('ARM', 'Arm', 184.79, 'Dec 24', 264.9, 61.5, 'price / FY28 EPS est.', 37, 'FY28 revenue est.'),
-('MRVL', 'Marvell', 160.61, 'Dec 24', 254.86, 21.35, 'forward P/E', 80, 'FY28 company guide'),
-('PLTR', 'Palantir', 208.16, 'Dec 24', 224.84, 75.2, 'forward P/E', 96, 'latest-quarter growth'),
-('CRWV', 'CoreWeave', 57.05, 'Dec 24', 105.68, None, 'loss-making: no P/E', 86, 'avg/yr 2026-28 est.'),
-('VRT', 'Vertiv', 185.55, 'Dec 24', 306.89, 25.9, 'price / 2026 EPS guide', 61, 'latest-quarter growth'),
-('CRM', 'Salesforce', 156.67, 'Dec 24', 244.93, 10.4, 'forward P/E', 8, 'guided floor ~8%'),
-('ANET', 'Arista', 234.54, 'Dec 24', 249.65, 38.8, 'price / 2027 EPS est.', 39, '2027 company guide'),
+('NVDA', 'Nvidia', 141.85, 'Dec 28', 233.39, 9.83, 'forward P/E (StockAnalysis)', 69, 'FY28 revenue consensus'),
+('MSFT', 'Microsoft', 463.73, 'Dec 28', 635.32, 19.28, 'price / FY27 EPS est.', 19, 'FY27 revenue est.'),
+('AAPL', 'Apple', 343.76, 'Dec 28', 350.33, 36.5, 'price / FY27 EPS est.', 8.5, 'Dec-qtr revenue guide midpoint'),
+('GOOGL', 'Alphabet', 290.16, 'Dec 28', 393.44, 18.82, 'price / 2027 EPS est.', 27, '2027 revenue est.'),
+('AMZN', 'Amazon', 274.04, 'Dec 28', 327.2, 25.58, 'price / 2027 EPS est.', 16, '2027 revenue est.'),
+('META', 'Meta', 729.11, 'Dec 28', 840.88, 20.48, 'price / 2027 EPS est.', 23, '2027 revenue (JPMorgan)'),
+('AVGO', 'Broadcom', 404.12, 'Dec 28', 502.07, 20.46, 'forward P/E', 100, 'next-qtr revenue guide'),
+('TSM', 'TSMC', 348.03, 'Dec 28', 592.09, 14.6, 'price / 2027 EPS est.', 51, 'recent revenue growth'),
+('ORCL', 'Oracle', 117.71, 'Dec 28', 204.25, 14.51, 'price / (latest-qtr EPS x4)', 38, 'next-qtr revenue guide'),
+('ANT', 'Anthropic', 154.16, 'Dec 28', 149.08, None, 'loss-making: no P/E', 149, '2027 revenue est.'),
+('AMD', 'AMD', 484.13, 'Dec 28', 643.33, 27.37, 'price / 2027 EPS est.', 84, '2027 revenue consensus'),
+('MU', 'Micron', 746.26, 'Dec 28', 1287.37, 4.32, 'price / FY27 EPS est.', 107, 'FY27 revenue consensus'),
+('ASML', 'ASML', 1402.09, 'Dec 28', 1965.14, 25.03, 'est. from 2027 profit forecast', 29.7, '2027 sales est.'),
+('ARM', 'Arm', 187.12, 'Dec 28', 264.9, 62.28, 'price / FY28 EPS est.', 37, 'FY28 revenue est.'),
+('MRVL', 'Marvell', 161.91, 'Dec 28', 254.86, 21.52, 'forward P/E', 80, 'FY28 company guide'),
+('PLTR', 'Palantir', 206.82, 'Dec 28', 224.84, 74.72, 'forward P/E', 96, 'latest-quarter growth'),
+('CRWV', 'CoreWeave', 57.79, 'Dec 28', 105.68, None, 'loss-making: no P/E', 86, 'avg/yr 2026-28 est.'),
+('VRT', 'Vertiv', 187.57, 'Dec 28', 306.89, 26.18, 'price / 2026 EPS guide', 61, 'latest-quarter growth'),
+('CRM', 'Salesforce', 156.03, 'Dec 28', 244.93, 10.36, 'forward P/E', 8, 'guided floor ~8%'),
+('ANET', 'Arista', 234.69, 'Dec 28', 249.65, 38.82, 'price / 2027 EPS est.', 39, '2027 company guide'),
 ]
 # Safety score 0-100 (higher = fewer known risks). Judgment from news, reason shown.
-RISK={"NVDA":(35,"SEC probe, CEO change; chip-export bill passed Congress; S&P cut credit rating"),
+RISK={"NVDA":(35,"SEC probe, CEO change; chip-export bill becoming law (Trump won't veto); S&P cut credit rating"),
 "MSFT":(80,"Strong cash; OpenAI exposure and heavy capex"),
 "AAPL":(85,"$136B free cash flow; slow growth"),
 "GOOGL":(75,"$561B backlog; Q3 EPS miss, heavy capex"),
@@ -47,10 +47,10 @@ RISK={"NVDA":(35,"SEC probe, CEO change; chip-export bill passed Congress; S&P c
 # WATCH: stocks outside the 20 that the user follows (CoreWeave is already in the 20). Scored with the same formulas but NOT part of the 20-stock lists or
 # history; watch.json shows each one's scores and the rank it would have if added to each list (out of 21).
 W=[
-('IREN', 'IREN', 13.74, 'Dec 24', 48.15, None, 'loss-making FY27', 100, 'FY28 revenue est. +211%; score capped'),
-('SPCX', 'SpaceX', 155.15, 'Dec 24', 254.10, 50.06, 'forward P/E (StockAnalysis)', 100, 'TTM revenue up 129%; score capped'),
-('KO', 'Coca-Cola', 94.07, 'Dec 24', 101.04, 27.17, 'forward P/E (StockAnalysis)', -3.1, '2027 revenue est. (Nov); selling bottlers shrinks reported sales'),
-('EQIX', 'Equinix', 1072.96, 'Dec 24', 1230.44, 56.74, 'forward P/E (StockAnalysis); a property trust, so P/E overstates the price', 11.4, '2027 revenue est.'),
+('IREN', 'IREN', 13.97, 'Dec 28', 48.15, None, 'loss-making FY27', 100, 'FY28 revenue est. +211%; score capped'),
+('SPCX', 'SpaceX', 154.47, 'Dec 28', 254.1, 49.84, 'forward P/E (StockAnalysis)', 100, 'TTM revenue up 129%; score capped'),
+('KO', 'Coca-Cola', 94.86, 'Dec 28', 101.04, 27.4, 'forward P/E (StockAnalysis)', -3.1, '2027 revenue est. (Nov); selling bottlers shrinks reported sales'),
+('EQIX', 'Equinix', 1077.68, 'Dec 28', 1230.44, 56.99, 'forward P/E (StockAnalysis); a property trust, so P/E overstates the price', 11.4, '2027 revenue est.'),
 ]
 rows=[]
 # Moat score 0-100: how hard the business is to copy (Buffett-style). Judgment, reason shown.
@@ -65,7 +65,7 @@ MOAT={"MSFT":(90,"Wide: Windows, Office, Azure lock-in"),"GOOGL":(90,"Wide: Sear
 "MRVL":(45,"Narrow-none: customers can switch designs"),"VRT":(35,"Little: power gear others can make"),
 "MU":(25,"None: memory is close to a commodity"),"CRWV":(15,"None: rents others' GPUs, price competition")}
 # % below 52-week/record high (negative), with the high used. None = not found.
-DD={"NVDA": (-42,"52-wk high $243.37"),"MSFT": (-17,"52-wk high $559.15"),"AAPL": (-4,"52-wk high $360.83"),"GOOGL": (-28,"52-wk high $408.61"),"AMZN": (-5,"52-wk high $287.20"),"META": (-6,"52-wk high $779.82"),"AVGO": (-20,"52-wk high $495.00"),"TSM": (-29,"52-wk high $487.47"),"ORCL": (-52,"52-wk high $250.25"),"ANT": (-3,"record $161.87"),"AMD": (-27,"52-wk high $658.52"),"MU": (-39,"52-wk high $1,255"),"ASML": (-33,"52-wk high $1,999.96"),"ARM": (-59,"52-wk high $452.70"),"MRVL": (-51,"52-wk high $329.88"),"PLTR": (-2,"52-wk high $212.94"),"CRWV": (-59,"52-wk high $138.25"),"VRT": (-51,"52-wk high $379.94"),"CRM": (-42,"52-wk high $269.11"),"ANET": (0,"52-wk high $234.54")}
+DD={"NVDA": (-42,"52-wk high $243.37"),"MSFT": (-17,"52-wk high $559.15"),"AAPL": (-5,"52-wk high $360.83"),"GOOGL": (-29,"52-wk high $408.61"),"AMZN": (-5,"52-wk high $287.20"),"META": (-7,"52-wk high $779.82"),"AVGO": (-18,"52-wk high $495.00"),"TSM": (-29,"52-wk high $487.47"),"ORCL": (-53,"52-wk high $250.25"),"ANT": (-5,"record $161.87"),"AMD": (-26,"52-wk high $658.52"),"MU": (-41,"52-wk high $1,255"),"ASML": (-30,"52-wk high $1,999.96"),"ARM": (-59,"52-wk high $452.70"),"MRVL": (-51,"52-wk high $329.88"),"PLTR": (-3,"52-wk high $212.94"),"CRWV": (-58,"52-wk high $138.25"),"VRT": (-51,"52-wk high $379.94"),"CRM": (-42,"52-wk high $269.11"),"ANET": (0,"52-wk high $234.69 (new high Dec 28)")}
 # Analyst target trend: over the past 30 days, did analysts raise (+1) or cut (-1) more price targets? 0 = mixed/none.
 # Source: StockAnalysis ratings page (old -> new target). Dot and 4-point nudge only when raises and cuts differ by 2 or more.
 TREND={'NVDA': (-1, '0 target raises, 5 cuts in 30 days'), 'MSFT': (0, '0 target raises, 1 cuts in 30 days'), 'AAPL': (0, '1 target raises, 0 cuts in 30 days'), 'GOOGL': (0, '1 target raises, 0 cuts in 30 days'), 'AMZN': (1, '2 target raises, 0 cuts in 30 days'), 'META': (-1, '0 target raises, 2 cuts in 30 days'), 'AVGO': (0, '2 target raises, 2 cuts in 30 days'), 'TSM': (0, '0 target raises, 0 cuts in 30 days'), 'ORCL': (-1, '0 target raises, 3 cuts in 30 days'), 'ANT': (0, '0 target raises, 0 cuts in 30 days'), 'AMD': (0, '1 target raises, 2 cuts in 30 days'), 'MU': (-1, '1 target raises, 3 cuts in 30 days'), 'ASML': (0, '0 target raises, 1 cuts in 30 days'), 'ARM': (0, '0 target raises, 1 cuts in 30 days'), 'MRVL': (0, '2 target raises, 3 cuts in 30 days'), 'PLTR': (0, '0 target raises, 1 cuts in 30 days'), 'CRWV': (0, '1 target raises, 2 cuts in 30 days'), 'VRT': (-1, '0 target raises, 6 cuts in 30 days'), 'CRM': (-1, '0 target raises, 3 cuts in 30 days'), 'ANET': (0, '0 target raises, 0 cuts in 30 days')}
@@ -91,7 +91,7 @@ ROLE={"AAPL":"User","META":"User","CRM":"User","PLTR":"User","MSFT":"Both","GOOG
 RADJ={"User":5,"Both":0,"Builder":-5}
 RISK.update({"SPCX":(45,"Loss-making after AI spending; Musk holds ~82% of votes; rich valuation"),"IREN":(25,"Loss-making; shares down 83% from high; big build-out to fund")})
 MOAT.update({"SPCX":(85,"Wide: cheapest reusable launch, Starlink network"),"IREN":(25,"Some: owns grid-connected power sites")})
-DD.update({"SPCX":(-31,"52-wk high $225.64"),"IREN":(-81,"52-wk high $70.71")})
+DD.update({"SPCX":(-32,"52-wk high $225.64"),"IREN":(-80,"52-wk high $70.71")})
 TREND.update({"SPCX":(1,"2 target raises, 0 cuts in 30 days"),"IREN":(-1,"0 target raises, 2 cuts in 30 days")})
 SURV.update({"SPCX":(60,"Launch and Starlink cash flows; heavy spending, one controlling owner"),"IREN":(30,"Owns power and land; loss-making, heavy spending")})
 ROLE.update({"SPCX":"Both","IREN":"Builder"})
@@ -163,9 +163,9 @@ for k in ("score_1y","score_5y","score_10y"):
     r=sorted(rows,key=lambda x:-x[k]); print(k,[(x['ticker'],x[k]) for x in r])
 import datetime
 code=open(__file__).read()
-json.dump({"rows":rows,"meta":[{"label":"score.py","value":code,"type":"code","lang":"python"},{"label":"Inputs","value":"Prices: Dec 24, 2026 closes, still the latest (US markets shut Dec 25; Dec 26-27 weekend), rechecked on StockAnalysis Dec 28 (NVDA, SPCX, SPY, QQQ). Target-trend counts refreshed Dec 28 for NVDA and SPCX, Dec 27 for AMD, MU, ASML, ARM, MRVL, PLTR, CRWV, VRT, CRM, ANET, IREN, Dec 26 for the rest. Analyst targets kept from Dec 26 or earlier; forward P/E and growth estimates kept from earlier days. KO and EQIX added to the watch list Dec 28: prices, highs, targets and forward P/E as of Dec 24; growth estimates from Nov 6 (KO) and Dec 17 (EQIX)."}]},open("today.json","w"),indent=1)
+json.dump({"rows":rows,"meta":[{"label":"score.py","value":code,"type":"code","lang":"python"},{"label":"Inputs","value":"Prices: Dec 28, 2026 closes (StockAnalysis for NVDA, MSFT, AAPL, GOOGL, AVGO, ANT; Yahoo Finance for AMZN, META, TSM, ORCL, SPY; CompaniesMarketCap for the rest). Analyst targets rechecked Dec 28 for NVDA, MSFT, AAPL, GOOGL (now $393.44), AMZN, META, AVGO, TSM, ORCL, ANT; others kept from Dec 26 or earlier. Forward P/E fresh for NVDA and AVGO, others scaled by the price change. Target-trend counts kept from Dec 26-28 (ratings pages could not be read: fetch limits). Growth estimates kept from earlier days."}]},open("today.json","w"),indent=1)
 hist=[]
 for k,h in (("score_1y","1-year"),("score_5y","5-year"),("score_10y","10-year")):
     for i,x in enumerate(sorted(rows,key=lambda x:-x[k])):
-        hist.append({"date":"2026-12-28","horizon":h,"rank":i+1,"ticker":x["ticker"],"score":x[k],"price":x["price"]})
+        hist.append({"date":"2026-12-29","horizon":h,"rank":i+1,"ticker":x["ticker"],"score":x[k],"price":x["price"]})
 json.dump(hist,open("history.json","w"),indent=1)

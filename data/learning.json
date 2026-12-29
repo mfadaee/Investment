@@ -1,14 +1,14 @@
 {
- "as_of": "2026-12-28",
- "days_recorded": 10,
- "forecast_days": 3,
+ "as_of": "2026-12-29",
+ "days_recorded": 11,
+ "forecast_days": 4,
  "lists": {
   "score_1y": {
    "1 week": {
-    "days": 2,
-    "excess_pct": 1.43,
-    "hit_rate": 0.6,
-    "rank_ic": -0.187,
+    "days": 3,
+    "excess_pct": 1.16,
+    "hit_rate": 0.667,
+    "rank_ic": -0.199,
     "vs_qqq_pct": null
    },
    "1 month": {
@@ -42,10 +42,10 @@
   },
   "score_5y": {
    "1 week": {
-    "days": 2,
-    "excess_pct": 0.04,
-    "hit_rate": 0.6,
-    "rank_ic": -0.233,
+    "days": 3,
+    "excess_pct": 0.18,
+    "hit_rate": 0.667,
+    "rank_ic": -0.279,
     "vs_qqq_pct": null
    },
    "1 month": {
@@ -79,10 +79,10 @@
   },
   "score_10y": {
    "1 week": {
-    "days": 2,
-    "excess_pct": 0.04,
-    "hit_rate": 0.6,
-    "rank_ic": 0.058,
+    "days": 3,
+    "excess_pct": 0.18,
+    "hit_rate": 0.667,
+    "rank_ic": -0.001,
     "vs_qqq_pct": null
    },
    "1 month": {
@@ -546,6 +546,21 @@
     "min": 0.2,
     "max": 1.0,
     "step": 0.1
+   },
+   "return_model": {
+    "about": "Best-estimate yearly share return over 5 and 10 years: next-year sales growth (capped at 60%, cut by growth_haircut because forecasts run high) fades each year towards long_growth, faster for weak moats; profit grows with sales; the P/E drifts part of the way towards a fair P/E set by the moat, but never upwards for weak-moat (cyclical) firms whose low P/E usually means peak profits. Loss-making stocks get no estimate. The engine checks these against real returns as they mature.",
+    "growth_cap": 60,
+    "long_growth": 5,
+    "fade_base": 0.5,
+    "fade_per_moat": 0.3,
+    "fair_pe_base": 15,
+    "fair_pe_per_moat": 0.1,
+    "pe_pull": {
+     "5": 0.5,
+     "10": 0.8
+    },
+    "growth_haircut": 0.75,
+    "cyclical_moat_below": 40
    }
   },
   "baseline": {
@@ -596,5 +611,5 @@
    "change": "Owner decision: added the Buffett metric (owner's answers on understanding and management) at a fixed 10% of every list; other weights scaled by 0.9. Unscored stocks sit at 50, so rankings barely move until scores are entered."
   }
  ],
- "status": "Collecting: 10 days recorded. First 1-week results from 2026-12-26, first 1-month results from 2027-01-18. The model can change only after 20 days have a 1-month result."
+ "status": "Collecting: 11 days recorded. First 1-week results from 2026-12-26, first 1-month results from 2027-01-18. The model can change only after 20 days have a 1-month result."
 }
