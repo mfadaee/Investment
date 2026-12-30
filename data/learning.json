@@ -1,14 +1,14 @@
 {
- "as_of": "2026-12-29",
- "days_recorded": 11,
- "forecast_days": 4,
+ "as_of": "2026-12-30",
+ "days_recorded": 12,
+ "forecast_days": 5,
  "lists": {
   "score_1y": {
    "1 week": {
-    "days": 3,
-    "excess_pct": 1.16,
-    "hit_rate": 0.667,
-    "rank_ic": -0.199,
+    "days": 4,
+    "excess_pct": 0.88,
+    "hit_rate": 0.6,
+    "rank_ic": -0.219,
     "vs_qqq_pct": null
    },
    "1 month": {
@@ -42,10 +42,10 @@
   },
   "score_5y": {
    "1 week": {
-    "days": 3,
-    "excess_pct": 0.18,
-    "hit_rate": 0.667,
-    "rank_ic": -0.279,
+    "days": 4,
+    "excess_pct": 0.17,
+    "hit_rate": 0.6,
+    "rank_ic": -0.267,
     "vs_qqq_pct": null
    },
    "1 month": {
@@ -79,10 +79,10 @@
   },
   "score_10y": {
    "1 week": {
-    "days": 3,
-    "excess_pct": 0.18,
-    "hit_rate": 0.667,
-    "rank_ic": -0.001,
+    "days": 4,
+    "excess_pct": 0.17,
+    "hit_rate": 0.6,
+    "rank_ic": -0.026,
     "vs_qqq_pct": null
    },
    "1 month": {
@@ -119,17 +119,17 @@
   "score_1y": {
    "1 week": {
     "live": {
-     "days": 0,
-     "excess_pct": null,
-     "hit_rate": null,
-     "rank_ic": null,
+     "days": 1,
+     "excess_pct": 0.04,
+     "hit_rate": 0.4,
+     "rank_ic": -0.286,
      "vs_qqq_pct": null
     },
     "baseline": {
-     "days": 0,
-     "excess_pct": null,
-     "hit_rate": null,
-     "rank_ic": null,
+     "days": 1,
+     "excess_pct": 0.04,
+     "hit_rate": 0.4,
+     "rank_ic": -0.286,
      "vs_qqq_pct": null
     }
    },
@@ -169,17 +169,17 @@
   "score_5y": {
    "1 week": {
     "live": {
-     "days": 0,
-     "excess_pct": null,
-     "hit_rate": null,
-     "rank_ic": null,
+     "days": 1,
+     "excess_pct": 0.14,
+     "hit_rate": 0.4,
+     "rank_ic": -0.227,
      "vs_qqq_pct": null
     },
     "baseline": {
-     "days": 0,
-     "excess_pct": null,
-     "hit_rate": null,
-     "rank_ic": null,
+     "days": 1,
+     "excess_pct": 0.14,
+     "hit_rate": 0.4,
+     "rank_ic": -0.227,
      "vs_qqq_pct": null
     }
    },
@@ -219,17 +219,17 @@
   "score_10y": {
    "1 week": {
     "live": {
-     "days": 0,
-     "excess_pct": null,
-     "hit_rate": null,
-     "rank_ic": null,
+     "days": 1,
+     "excess_pct": 0.04,
+     "hit_rate": 0.4,
+     "rank_ic": -0.087,
      "vs_qqq_pct": null
     },
     "baseline": {
-     "days": 0,
-     "excess_pct": null,
-     "hit_rate": null,
-     "rank_ic": null,
+     "days": 1,
+     "excess_pct": 0.04,
+     "hit_rate": 0.4,
+     "rank_ic": -0.087,
      "vs_qqq_pct": null
     }
    },
@@ -270,36 +270,36 @@
  "factor_ic": {
   "1 week": {
    "upside_score": {
-    "ic": null,
-    "days": 0
+    "ic": -0.146,
+    "days": 1
    },
    "value_score": {
-    "ic": null,
-    "days": 0
+    "ic": -0.339,
+    "days": 1
    },
    "growth_score": {
-    "ic": null,
-    "days": 0
+    "ic": 0.271,
+    "days": 1
    },
    "safety": {
-    "ic": null,
-    "days": 0
+    "ic": -0.136,
+    "days": 1
    },
    "moat": {
-    "ic": null,
-    "days": 0
+    "ic": -0.09,
+    "days": 1
    },
    "survivor": {
-    "ic": null,
-    "days": 0
+    "ic": -0.111,
+    "days": 1
    },
    "trend": {
-    "ic": null,
-    "days": 0
+    "ic": 0.169,
+    "days": 1
    },
    "down_from_high": {
-    "ic": null,
-    "days": 0
+    "ic": 0.254,
+    "days": 1
    },
    "buffett": {
     "ic": null,
@@ -611,5 +611,5 @@
    "change": "Owner decision: added the Buffett metric (owner's answers on understanding and management) at a fixed 10% of every list; other weights scaled by 0.9. Unscored stocks sit at 50, so rankings barely move until scores are entered."
   }
  ],
- "status": "Collecting: 11 days recorded. First 1-week results from 2026-12-26, first 1-month results from 2027-01-18. The model can change only after 20 days have a 1-month result."
+ "status": "Collecting: 12 days recorded. First 1-week results from 2026-12-26, first 1-month results from 2027-01-18. The model can change only after 20 days have a 1-month result."
 }

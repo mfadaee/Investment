@@ -1,14 +1,23 @@
 {
-"as_of": "2026-12-29",
+"as_of": "2026-12-30",
 "seal_ok": true,
 "seal_changed": [],
-"days": 11,
+"days": 12,
 "by_horizon": {
 "1w": {
 "name": "1 week",
-"series": [],
-"good": 30,
-"poor": 15
+"series": [
+{
+"date": "2026-12-23",
+"checked": "2026-12-30",
+"raw_err": 2.56,
+"cal_err": 2.56,
+"hit": 0.5,
+"picks": 6
+}
+],
+"good": 36,
+"poor": 24
 },
 "1m": {
 "name": "1 month",

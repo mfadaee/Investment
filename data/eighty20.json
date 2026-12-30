@@ -1,13 +1,13 @@
 {
- "as_of": "2026-12-29",
+ "as_of": "2026-12-30",
  "window_days": 30,
- "report_days": 11,
+ "report_days": 12,
  "steady": [
   {
    "ticker": "GOOGL",
    "name": "Alphabet",
-   "acc": 72.3,
-   "today": 73.3,
+   "acc": 72.4,
+   "today": 73.7,
    "survivor": 90,
    "safety": 75,
    "moat": 90,
@@ -17,7 +17,7 @@
   {
    "ticker": "MSFT",
    "name": "Microsoft",
-   "acc": 71.4,
+   "acc": 71.5,
    "today": 72.7,
    "survivor": 95,
    "safety": 80,
@@ -28,7 +28,7 @@
   {
    "ticker": "AMZN",
    "name": "Amazon",
-   "acc": 63.0,
+   "acc": 63.3,
    "today": 66.3,
    "survivor": 88,
    "safety": 75,
@@ -41,8 +41,8 @@
   {
    "ticker": "TSM",
    "name": "TSMC",
-   "acc": 84.6,
-   "today": 85.7,
+   "acc": 84.7,
+   "today": 86.0,
    "survivor": 80,
    "safety": 60,
    "moat": 95,
@@ -52,8 +52,8 @@
   {
    "ticker": "NVDA",
    "name": "Nvidia",
-   "acc": 82.4,
-   "today": 81.0,
+   "acc": 82.3,
+   "today": 81.3,
    "survivor": 70,
    "safety": 35,
    "moat": 90,
