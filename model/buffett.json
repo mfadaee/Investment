@@ -324,6 +324,23 @@
     "deliver",
     "people"
    ]
+  },
+  "DELL": {
+   "understand": 4,
+   "honest": 4,
+   "spend": 4,
+   "deliver": 5,
+   "people": 4,
+   "score": 80,
+   "set_on": "2027-01-01",
+   "source": "claude-public",
+   "from_claude": [
+    "understand",
+    "honest",
+    "spend",
+    "deliver",
+    "people"
+   ]
   }
  },
  "public": {
@@ -525,6 +542,16 @@
    "people": 4,
    "score": 60,
    "set_on": "2026-12-27",
+   "source": "claude-public"
+  },
+  "DELL": {
+   "understand": 4,
+   "honest": 4,
+   "spend": 4,
+   "deliver": 5,
+   "people": 4,
+   "score": 80,
+   "set_on": "2027-01-01",
    "source": "claude-public"
   }
  },

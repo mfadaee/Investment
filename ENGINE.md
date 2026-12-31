@@ -100,3 +100,4 @@ Top of the website and near the top of the email. Accumulated score = average of
 
 ## Private watch stocks (owner request, 31 Dec 2026)
 This repository and website are public. The owner may follow extra stocks privately; they are named only in the private scheduled tasks and private dashboards, never here. score.py scores them from the file named in the PRIVATE_WATCH environment variable and writes them only to watch_private.json, which must never be committed. Before copying any dashboard file into this repo, drop every watch row whose ticker is not in score.py's W. Never add a private stock to W, the data files, notes, the journal or commit messages.
+- 1 Jan 2027 (owner request): Dell (DELL) added to the watch list in W. Owner's rule for new names: worth monitoring goes to the watch list; it joins the 20 only if its moat earns it a place. Dell's moat is narrow (40), so it stays on the watch list. Its Buffett metric is Claude's public view (80).

@@ -49,6 +49,7 @@ RISK={"NVDA":(35,"SEC probe, CEO change; chip-export bill becoming law (Trump wo
 W=[
 ('IREN', 'IREN', 13.04, 'Dec 30', 48.15, None, 'loss-making FY27', 100, 'FY28 revenue est. +211%; score capped'),
 ('SPCX', 'SpaceX', 151.0, 'Dec 30', 254.1, 48.72, 'forward P/E (StockAnalysis)', 100, 'TTM revenue up 129%; score capped'),
+('DELL', 'Dell', 357.7, 'Dec 28', 474.65, 10.2, 'price / FY28 EPS est.', 21.8, 'FY28 revenue est.'),
 ('KO', 'Coca-Cola', 94.11, 'Dec 30', 101.04, 27.18, 'forward P/E (StockAnalysis)', -3.1, '2027 revenue est. (Nov); selling bottlers shrinks reported sales'),
 ('EQIX', 'Equinix', 1064.84, 'Dec 30', 1230.44, 56.31, 'forward P/E (StockAnalysis); a property trust, so P/E overstates the price', 11.4, '2027 revenue est.'),
 ]
@@ -89,12 +90,12 @@ ROLE={"AAPL":"User","META":"User","CRM":"User","PLTR":"User","MSFT":"Both","GOOG
 "NVDA":"Builder","AMD":"Builder","AVGO":"Builder","TSM":"Builder","MU":"Builder","ASML":"Builder","ARM":"Builder",
 "MRVL":"Builder","ANET":"Builder","VRT":"Builder","CRWV":"Builder","ORCL":"Builder"}
 RADJ={"User":5,"Both":0,"Builder":-5}
-RISK.update({"SPCX":(45,"Loss-making after AI spending; Musk holds ~82% of votes; rich valuation"),"IREN":(25,"Loss-making; shares down 83% from high; big build-out to fund")})
-MOAT.update({"SPCX":(85,"Wide: cheapest reusable launch, Starlink network"),"IREN":(25,"Some: owns grid-connected power sites")})
-DD.update({"SPCX": (-33,"52-wk high $225.64"),"IREN": (-82,"52-wk high $70.71")})
-TREND.update({"SPCX":(1,"2 target raises, 0 cuts in 30 days"),"IREN":(-1,"0 target raises, 2 cuts in 30 days")})
-SURV.update({"SPCX":(60,"Launch and Starlink cash flows; heavy spending, one controlling owner"),"IREN":(30,"Owns power and land; loss-making, heavy spending")})
-ROLE.update({"SPCX":"Both","IREN":"Builder"})
+RISK.update({"DELL":(55,"Thin AI-server margins; memory costs; customer concentration"),"SPCX":(45,"Loss-making after AI spending; Musk holds ~82% of votes; rich valuation"),"IREN":(25,"Loss-making; shares down 83% from high; big build-out to fund")})
+MOAT.update({"DELL":(40,"Narrow: scale and enterprise ties, but rivals build similar servers"),"SPCX":(85,"Wide: cheapest reusable launch, Starlink network"),"IREN":(25,"Some: owns grid-connected power sites")})
+DD.update({"DELL":(-40,"52-wk high $595.51"),"SPCX": (-33,"52-wk high $225.64"),"IREN": (-82,"52-wk high $70.71")})
+TREND.update({"DELL":(0,"not yet counted"),"SPCX":(1,"2 target raises, 0 cuts in 30 days"),"IREN":(-1,"0 target raises, 2 cuts in 30 days")})
+SURV.update({"DELL":(60,"PCs plus servers and storage; has reinvented itself before; some debt"),"SPCX":(60,"Launch and Starlink cash flows; heavy spending, one controlling owner"),"IREN":(30,"Owns power and land; loss-making, heavy spending")})
+ROLE.update({"DELL":"Builder","SPCX":"Both","IREN":"Builder"})
 # Added 28 Dec 2026 (owner request): Coca-Cola and Equinix.
 RISK.update({"KO":(75,"IRS tax case on appeal: about $14B more if it loses; slow growth"),"EQIX":(55,"About $22B debt; building spend rising to $5-7B a year")})
 MOAT.update({"KO":(90,"Wide: global brand and distribution"),"EQIX":(70,"Narrow-wide: customers connect to each other inside its data centres")})
