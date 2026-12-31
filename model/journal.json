@@ -26,5 +26,13 @@
    "Correction for 1w checks moved 1.0 -> 0.952: analysts' targets over-shot.",
    "Self-research: the first 1-week check that carries expected returns (23 Dec picks, priced to the 29 Dec closes) has a raw miss of 2.56 points, and the corrected miss is the same because b only starts moving after this check (now 0.952 for 1 week), so whether the correction helps can first be judged next week. The biggest misses were Micron (-8.6 pts vs the 20, the highest 1-year analyst upside but memory-price worries) and Arm (-4.6), and the Taiwan-exposed chip names lagged as a group (-0.9% vs +1.7% for the rest), while the riskiest names CoreWeave (+7.4) and Anthropic (+8.4) led, so on this single check analyst upside (rank IC -0.15) and the 1-year score (-0.28) ordered returns backwards and growth (+0.27) and distance from high (+0.25) ordered them right; a single check day is noise, no change is justified, and the Buffett metric was not yet in the 23 Dec record, so the owner's and Claude's views cannot be compared yet."
   ]
+ },
+ {
+  "date": "2026-12-31",
+  "notes": [
+   "1 week check of 2026-12-24 picks: 3 of 6 beat the 20. Best MSFT (+2.63 pts), worst NVDA (-0.73 pts).",
+   "Correction for 1w checks moved 0.952 -> 0.579: analysts' targets over-shot.",
+   "Self-research: across every 1-week check so far (forecasts of 20-24 Dec, overlapping windows, so not independent), the Taiwan-dependent hardware names trailed the rest every time (-0.3 to -1.3 pts vs +0.3 to +1.6) and Micron, Arm and Marvell were the repeat worst misses, while on both days with full factor records analyst upside ordered returns backwards (rank IC -0.14, -0.60) and closeness to the 52-week high ordered them right (+0.26, +0.75), i.e. short-term momentum is beating analyst targets for now. The 1-week correction b fell from 0.95 to 0.58 on just 40 noisy checks, so the corrected miss (3.14) still equals the raw miss and cannot yet be judged; the Buffett metric was not in the 23-24 Dec records, so owner vs public cannot be compared until the 27 Dec+ forecasts reach their checks, and no model change is justified on one week of data."
+  ]
  }
 ]
