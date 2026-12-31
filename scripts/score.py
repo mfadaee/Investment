@@ -102,6 +102,16 @@ DD.update({"KO": (-6,"52-wk high $100.56"),"EQIX": (-6,"52-wk high $1,128.68")})
 TREND.update({"KO":(0,"not yet fully counted"),"EQIX":(0,"not yet fully counted")})
 SURV.update({"KO":(88,"Everyday product, steady cash, over a century old; little exposure to AI"),"EQIX":(65,"Repeat rental income from many customers; heavy debt")})
 ROLE.update({"KO":"User","EQIX":"Builder"})
+# PRIVATE WATCH (optional): the owner may follow extra stocks that must never appear in this public repository. If the
+# environment variable PRIVATE_WATCH names a JSON file (a list of rows shaped like watch.json's rows), they are scored the same
+# way but written only to watch_private.json. watch.json, today.json and history stay public-only.
+import os
+PW=json.load(open(os.environ["PRIVATE_WATCH"])) if os.environ.get("PRIVATE_WATCH") else []
+PT={r["ticker"] for r in PW}
+for r in PW:
+    t=r["ticker"]; W.append((t,r["name"],r["price"],r["asof"],r["target"],r["pe"],r["pe_note"],r["growth"],r["growth_note"]))
+    RISK[t]=(r["safety"],r["risk_note"]); MOAT[t]=(r["moat"],r["moat_note"]); DD[t]=(r["down_from_high"],r["high_note"])
+    TREND[t]=(r["trend"],r["trend_note"]); ROLE[t]=r["role"]; SURV[t]=(r["survivor"]-RADJ[r["role"]],r["survivor_note"])
 for t,n,p,d,tg,pe,pen,g,gn in S+W:
     up=(tg/p-1)*100
     us=clamp(up/80)*100
@@ -158,6 +168,8 @@ for x in watch:
     for k,rk_ in (("score_1y","rank_1y"),("score_5y","rank_5y"),("score_10y","rank_10y")):
         x[rk_]=1+sum(1 for y in rows if y[k]>x[k])
     x["mixed"]=round(0.6*(x["score_1y"]+x["score_5y"]+x["score_10y"])/3+0.2*x["moat"]+0.2*x["survivor"])
+if PT: json.dump({"rows":watch,"meta":[]},open("watch_private.json","w"),indent=1)
+watch=[x for x in watch if x["ticker"] not in PT]
 json.dump({"rows":watch,"meta":[{"label":"About","value":"Watch list (stocks outside the 20): scored with score.py's formulas; rank = place it would take in each list of the 20 (out of 21)."}]},open("watch.json","w"),indent=1)
 for k in ("score_1y","score_5y","score_10y"):
     r=sorted(rows,key=lambda x:-x[k]); print(k,[(x['ticker'],x[k]) for x in r])
