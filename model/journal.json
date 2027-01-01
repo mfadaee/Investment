@@ -34,5 +34,13 @@
    "Correction for 1w checks moved 0.952 -> 0.579: analysts' targets over-shot.",
    "Self-research: across every 1-week check so far (forecasts of 20-24 Dec, overlapping windows, so not independent), the Taiwan-dependent hardware names trailed the rest every time (-0.3 to -1.3 pts vs +0.3 to +1.6) and Micron, Arm and Marvell were the repeat worst misses, while on both days with full factor records analyst upside ordered returns backwards (rank IC -0.14, -0.60) and closeness to the 52-week high ordered them right (+0.26, +0.75), i.e. short-term momentum is beating analyst targets for now. The 1-week correction b fell from 0.95 to 0.58 on just 40 noisy checks, so the corrected miss (3.14) still equals the raw miss and cannot yet be judged; the Buffett metric was not in the 23-24 Dec records, so owner vs public cannot be compared until the 27 Dec+ forecasts reach their checks, and no model change is justified on one week of data."
   ]
+ },
+ {
+  "date": "2027-01-01",
+  "notes": [
+   "1 week check of 2026-12-25 picks: 5 of 6 beat the 20. Best ASML (+4.91 pts), worst NVDA (-0.73 pts).",
+   "Findings: over six checked weeks (Dec 20-25), misses cluster in AI builders (avg -1.2 pts vs the 20, n=72) and Taiwan-linked chips (-1.3) while users and mixed names beat (+1.5 and +2.1); the worst repeat misses are MU (-6.5), ARM (-4.4) and MRVL (-4.2), all deep below their highs, and stocks within 20% of their high beat by +1.6, so the 1-week signal so far rewards momentum and quality rather than the analyst upside the 1-year list leans on (upside IC -0.37, down-from-high IC +0.50, only 2 days).",
+   "Correction b for 1 week holds at 0.58 (40 checks; analysts' implied moves about 40% too big), but no forecast has yet been scored with a learned b, so corrected and raw miss are still equal (2.6 and 3.1 pts); the first real test is the Dec 28 forecasts on Jan 4. The Buffett metric has no checked days yet (recorded from Dec 28), so owner vs public view cannot be judged; no model change proposed: too little evidence."
+  ]
  }
 ]

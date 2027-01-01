@@ -1,14 +1,14 @@
 {
- "as_of": "2026-12-31",
- "days_recorded": 13,
- "forecast_days": 6,
+ "as_of": "2027-01-01",
+ "days_recorded": 14,
+ "forecast_days": 7,
  "lists": {
   "score_1y": {
    "1 week": {
-    "days": 5,
-    "excess_pct": 0.86,
-    "hit_rate": 0.56,
-    "rank_ic": -0.197,
+    "days": 6,
+    "excess_pct": 0.99,
+    "hit_rate": 0.6,
+    "rank_ic": -0.131,
     "vs_qqq_pct": null
    },
    "1 month": {
@@ -42,10 +42,10 @@
   },
   "score_5y": {
    "1 week": {
-    "days": 5,
-    "excess_pct": 0.22,
-    "hit_rate": 0.56,
-    "rank_ic": -0.233,
+    "days": 6,
+    "excess_pct": 0.33,
+    "hit_rate": 0.6,
+    "rank_ic": -0.164,
     "vs_qqq_pct": null
    },
    "1 month": {
@@ -79,10 +79,10 @@
   },
   "score_10y": {
    "1 week": {
-    "days": 5,
-    "excess_pct": 0.22,
-    "hit_rate": 0.56,
-    "rank_ic": 0.042,
+    "days": 6,
+    "excess_pct": 0.33,
+    "hit_rate": 0.6,
+    "rank_ic": 0.136,
     "vs_qqq_pct": null
    },
    "1 month": {
@@ -609,7 +609,12 @@
    "date": "2026-12-27",
    "version": 2,
    "change": "Owner decision: added the Buffett metric (owner's answers on understanding and management) at a fixed 10% of every list; other weights scaled by 0.9. Unscored stocks sit at 50, so rankings barely move until scores are entered."
+  },
+  {
+   "date": "2027-01-01",
+   "version": 2,
+   "change": "Review: not enough evidence to change anything yet (need 20 days with a 1-month result)."
   }
  ],
- "status": "Collecting: 13 days recorded. First 1-week results from 2026-12-26, first 1-month results from 2027-01-18. The model can change only after 20 days have a 1-month result."
+ "status": "Collecting: 14 days recorded. First 1-week results from 2026-12-26, first 1-month results from 2027-01-18. The model can change only after 20 days have a 1-month result."
 }

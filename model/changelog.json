@@ -10,6 +10,11 @@
    "date": "2026-12-27",
    "version": 2,
    "change": "Owner decision: added the Buffett metric (owner's answers on understanding and management) at a fixed 10% of every list; other weights scaled by 0.9. Unscored stocks sit at 50, so rankings barely move until scores are entered."
+  },
+  {
+   "date": "2027-01-01",
+   "version": 2,
+   "change": "Review: not enough evidence to change anything yet (need 20 days with a 1-month result)."
   }
  ]
 }
