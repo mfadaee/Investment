@@ -1,14 +1,14 @@
 {
- "as_of": "2027-01-01",
- "days_recorded": 14,
- "forecast_days": 7,
+ "as_of": "2027-01-02",
+ "days_recorded": 15,
+ "forecast_days": 8,
  "lists": {
   "score_1y": {
    "1 week": {
-    "days": 6,
-    "excess_pct": 0.99,
-    "hit_rate": 0.6,
-    "rank_ic": -0.131,
+    "days": 7,
+    "excess_pct": 1.07,
+    "hit_rate": 0.629,
+    "rank_ic": -0.086,
     "vs_qqq_pct": null
    },
    "1 month": {
@@ -42,10 +42,10 @@
   },
   "score_5y": {
    "1 week": {
-    "days": 6,
-    "excess_pct": 0.33,
-    "hit_rate": 0.6,
-    "rank_ic": -0.164,
+    "days": 7,
+    "excess_pct": 0.4,
+    "hit_rate": 0.629,
+    "rank_ic": -0.121,
     "vs_qqq_pct": null
    },
    "1 month": {
@@ -79,10 +79,10 @@
   },
   "score_10y": {
    "1 week": {
-    "days": 6,
-    "excess_pct": 0.33,
-    "hit_rate": 0.6,
-    "rank_ic": 0.136,
+    "days": 7,
+    "excess_pct": 0.4,
+    "hit_rate": 0.629,
+    "rank_ic": 0.2,
     "vs_qqq_pct": null
    },
    "1 month": {
@@ -616,5 +616,5 @@
    "change": "Review: not enough evidence to change anything yet (need 20 days with a 1-month result)."
   }
  ],
- "status": "Collecting: 14 days recorded. First 1-week results from 2026-12-26, first 1-month results from 2027-01-18. The model can change only after 20 days have a 1-month result."
+ "status": "Collecting: 15 days recorded. First 1-week results from 2026-12-26, first 1-month results from 2027-01-18. The model can change only after 20 days have a 1-month result."
 }

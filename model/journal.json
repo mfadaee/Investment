@@ -42,5 +42,12 @@
    "Findings: over six checked weeks (Dec 20-25), misses cluster in AI builders (avg -1.2 pts vs the 20, n=72) and Taiwan-linked chips (-1.3) while users and mixed names beat (+1.5 and +2.1); the worst repeat misses are MU (-6.5), ARM (-4.4) and MRVL (-4.2), all deep below their highs, and stocks within 20% of their high beat by +1.6, so the 1-week signal so far rewards momentum and quality rather than the analyst upside the 1-year list leans on (upside IC -0.37, down-from-high IC +0.50, only 2 days).",
    "Correction b for 1 week holds at 0.58 (40 checks; analysts' implied moves about 40% too big), but no forecast has yet been scored with a learned b, so corrected and raw miss are still equal (2.6 and 3.1 pts); the first real test is the Dec 28 forecasts on Jan 4. The Buffett metric has no checked days yet (recorded from Dec 28), so owner vs public view cannot be judged; no model change proposed: too little evidence."
   ]
+ },
+ {
+  "date": "2027-01-02",
+  "notes": [
+   "1 week check of 2026-12-26 picks: 5 of 6 beat the 20. Best ASML (+4.85 pts), worst NVDA (-0.8 pts).",
+   "Findings: the 7 checked forecast days hold only 5 distinct price windows, because weekend and holiday rows repeat the last close (Dec 20 = Dec 21; Dec 25 = Dec 26, and both ended on the same Dec 31 closes), so today's 12-of-15 top-5 hit mostly repeats yesterday's and the 1-week evidence is about 30% thinner than the day count suggests. The pattern is unchanged: AI builders trail the 20 by 1.2 pts a week (n=84) while users and mixed names beat it by 1.6 and 1.9, Taiwan-linked chips trail by 1.1, stocks within 20% of their high beat far-from-high ones by 2.7 pts, and MU, ARM and MRVL remain the worst repeat misses; the 1-week correction b stays at 0.58, corrected and raw miss are still equal (no forecast scored with a learned b yet), the Buffett metric has no checked days, and no model change is justified."
+  ]
  }
 ]

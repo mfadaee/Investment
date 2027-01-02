@@ -1,12 +1,12 @@
 {
- "as_of": "2027-01-01",
+ "as_of": "2027-01-02",
  "window_days": 30,
- "report_days": 14,
+ "report_days": 15,
  "steady": [
   {
    "ticker": "GOOGL",
    "name": "Alphabet",
-   "acc": 72.6,
+   "acc": 72.7,
    "today": 74.0,
    "survivor": 90,
    "safety": 75,
@@ -17,7 +17,7 @@
   {
    "ticker": "MSFT",
    "name": "Microsoft",
-   "acc": 71.7,
+   "acc": 71.8,
    "today": 73.0,
    "survivor": 95,
    "safety": 80,
@@ -28,7 +28,7 @@
   {
    "ticker": "AMZN",
    "name": "Amazon",
-   "acc": 63.8,
+   "acc": 64.0,
    "today": 66.7,
    "survivor": 88,
    "safety": 75,
@@ -41,7 +41,7 @@
   {
    "ticker": "TSM",
    "name": "TSMC",
-   "acc": 84.9,
+   "acc": 85.0,
    "today": 86.3,
    "survivor": 80,
    "safety": 60,

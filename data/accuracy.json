@@ -1,8 +1,8 @@
 {
-"as_of": "2027-01-01",
+"as_of": "2027-01-02",
 "seal_ok": true,
 "seal_changed": [],
-"days": 14,
+"days": 15,
 "by_horizon": {
 "1w": {
 "name": "1 week",
@@ -24,8 +24,8 @@
 "picks": 6
 }
 ],
-"good": 54,
-"poor": 36
+"good": 66,
+"poor": 39
 },
 "1m": {
 "name": "1 month",
